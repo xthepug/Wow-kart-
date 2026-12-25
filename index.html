@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azeroth Kart</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud" hidden>
+  <div id="haze"></div>
+  <div id="pos"></div>
+  <div id="info"><span id="lap"></span><span id="time"></span></div>
+  <div id="slot"><div id="item"></div><span id="iname"></span></div>
+  <div id="order"></div>
+  <canvas id="mini" width="200" height="200"></canvas>
+  <div id="draft"><span>Rebufo</span><i></i></div>
+  <div id="spd"></div>
+  <div id="warn" hidden>¡Dirección contraria!</div>
+  <div id="msg" role="status"></div>
+  <div id="big"></div>
+</div>
+<div id="load"><span>Despertando a los campeones…</span></div>
+<main id="ui"></main>
+<div id="hint" aria-hidden="true"><b>A</b> Elegir <b>B</b> Volver</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/util.js"></script>
+<script src="js/wow.js"></script>
+<script src="js/racers.js"></script>
+<script src="js/setups.js"></script>
+<script src="js/tracks.js"></script>
+<script src="js/obstacles.js"></script>
+<script src="js/track.js"></script>
+<script src="js/ciudades.js"></script>
+<script src="js/items.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/race.js"></script>
+<script src="js/powers.js"></script>
+<script src="js/unlocks.js"></script>
+<script src="js/relics.js"></script>
+<script src="js/rogue.js"></script>
+<script src="js/pad.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/net.js"></script>
+<script src="js/lobby.js"></script>
+<script>
+  // Primero el paquete común (personajes, vehículos e iconos) y después el juego.
+  const aviso = (t, p) => { document.getElementById('load').hidden = true; const u = document.getElementById('ui'); u.className = 'on'; u.innerHTML = `<section class="panel"><h2>${t}</h2><p>${p}</p></section>`; };
+  if (!window.THREE) aviso('Falta el motor 3D', 'El juego descarga Three.js al abrirse. Comprueba tu conexión a internet y recarga la página.');
+  else Promise.all([WOW.load("core"), WOW.load("extra")]).then(() => { const s = document.createElement('script'); s.src = 'js/main.js'; document.body.append(s); }).catch(e => { console.error(e); aviso('Faltan los modelos', 'No se encuentra la carpeta assets con los datos de WoW junto a index.html.'); });
+</script>
+</body>
+</html>

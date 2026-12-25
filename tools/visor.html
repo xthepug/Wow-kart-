@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset="utf-8"><base href="../"><style>body{margin:0;background:#456;color:#fff;font:12px sans-serif}div{position:absolute;pointer-events:none}</style><canvas id="c"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script src="js/wow.js"></script>
+<script>
+// Hoja de contactos: visor.html?pack=test&clip=stand&ids=a,b&yaw=0.6&t=0.5
+const Q = new URLSearchParams(location.search), W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.setClearColor('#567'); r.setScissorTest(true);
+(async () => { for (const p of Q.get('pack').split(',')) await WOW.load(p);
+  const ids = Q.get('ids')?.split(',') || Object.keys(WOW.models), n = ids.length, cols = Math.ceil(Math.sqrt(n * W / H)), rows = Math.ceil(n / cols), w = W / cols, h = H / rows;
+  ids.forEach((id, i) => { const s = new THREE.Scene(), I = WOW.info(id); s.add(new THREE.HemisphereLight('#fff', '#665', 2)); const l = new THREE.DirectionalLight('#fff', 2); l.position.set(2, 3, 4); s.add(l);
+    let o; if (I.bones) { const a = WOW.actor(id), c = a.clips[Q.get('clip')] ? Q.get('clip') : 'stand'; a.play(c); a.update(+(Q.get('t') || .3)); o = a.root; } else o = WOW.mesh(id); s.add(o);
+    const [a, b] = I.box, c = a.map((v, k) => (v + b[k]) / 2), R = Q.get('size') ? +Q.get('size') : Math.hypot(...a.map((v, k) => b[k] - v)) * .5, cam = new THREE.PerspectiveCamera(30, w / h, R / 50, R * 20), y = +(Q.get('yaw') || .6);
+    cam.position.set(c[0] + Math.sin(y) * R * 3.6, c[1] + R * 1, c[2] + Math.cos(y) * R * 3.6); cam.lookAt(...c); if (Q.get('axes')) s.add(new THREE.AxesHelper(R));
+    const x = i % cols * w, z = Math.floor(i / cols) * h; r.setViewport(x, H - z - h, w, h); r.setScissor(x, H - z - h, w, h); r.render(s, cam);
+    const d = document.createElement('div'); d.style.cssText = `left:${x + 4}px;top:${z + 2}px`; d.textContent = `${id} ${a.map((v, k) => (b[k] - v).toFixed(1)).join('×')}`; document.body.append(d); });
+  document.title = 'listo'; })();
+</script>

@@ -1,0 +1,943 @@
+; Qué se saca del cliente de WoW. Cada bloque '# nombre' acaba en assets/nombre.js.
+
+# core
+m2 | trap | World/Goober/G_FrostTrap.m2
+m2 | iceblock | World/Goober/G_IceBlock.m2
+m2 | icespike | World/Kalimdor/Winterspring/PassiveDoodads/Rocks/WinterSpringRock08.m2
+m2 | crow | Creature/StormCrow/StormCrow.m2 | tex=Creature/StormCrow/StormCrowSkin.blp | clips=fly:5,stand:0
+display | sheep | 856 | clips=run:5,stand:0
+tex | pedestal | Tileset/Elwynn/ElwynnCobbleStoneBase.blp
+icon | bg | Interface/Glues/LoadingScreens/LoadScreenEasternKingdom.blp
+icon | bg2 | Interface/Glues/LoadingScreens/LoadScreenKalimdor.blp
+copy | fonts/morpheus.ttf | Fonts\MORPHEUS.TTF
+copy | fonts/frizqt.ttf | Fonts\FRIZQT__.TTF
+copy | snd/count.wav | Sound/interface/ReadyCheck.wav
+copy | snd/go.wav | Sound/Spells/PVPWarning.wav
+copy | snd/boost.wav | Sound/Doodad/PVP_Rune_speedCustom0.wav
+copy | snd/tier.wav | Sound/Spells/ShootWandLaunchLightning.wav
+copy | snd/box.wav | Sound/Doodad/ChestOpen.wav
+copy | snd/get.wav | Sound/interface/LootCoinSmall.wav
+copy | snd/hit.wav | Sound/Spells/FireBallImpactA.wav
+copy | snd/throw.wav | Sound/Spells/WhirlwindShort.wav
+copy | snd/shield.wav | Sound/Spells/DivineShield.wav
+copy | snd/bell.wav | Sound/Spells/SleepImpact.wav
+copy | snd/ice.wav | Sound/Spells/FrostNova.wav
+copy | snd/raven.wav | Sound/Creature/StormCrow/StormCrowAggro.wav
+copy | snd/boom.wav | Sound/Doodad/G_BarrelExplodeCustom0.wav
+copy | snd/ghost.wav | Sound/Spells/Stealth.wav
+copy | snd/blink.wav | Sound/Spells/Teleport.wav
+copy | snd/zap.wav | Sound/Spells/CallLightning.wav
+copy | snd/rage.wav | Sound/Spells/LevelUp.wav
+copy | snd/lap.wav | Sound/interface/iQuestUpdate.wav
+copy | snd/win.wav | Sound/Spells/PVPVictoryAlliance.wav
+copy | snd/winH.wav | Sound/Spells/PVPVictoryHorde.wav
+copy | snd/lose.wav | Sound/interface/igQuestFailed.wav
+copy | snd/ui.wav | Sound/interface/iUiInterfaceButtonA.wav
+copy | snd/sheep.wav | Sound/Spells/PolyMorphTarget.wav
+copy | snd/roots.wav | Sound/Spells/EntanglingRoots.wav
+copy | snd/coin.wav | Sound/interface/LootCoinLarge.wav
+copy | snd/relic.wav | Sound/interface/iQuestComplete.wav
+copy | snd/levelup.wav | Sound/interface/LevelUp.wav
+copy | snd/gong.wav | Sound/Doodad/G_GongTroll01.wav
+copy | snd/start.wav | Sound/interface/iQuestActivate.wav
+copy | snd/fire.wav | Sound/Doodad/G_FireworkBoomGeneral2.wav
+copy | snd/v_hogger.wav | Sound/Creature/Gnoll/mGnollAggro1.wav
+copy | snd/v_vancleef.wav | Sound/Creature/EdwinVanCleef/EdwinVanCleefAggro01.wav
+copy | snd/v_kelthuzad.wav | Sound/Creature/Kelthuzad/KEL_NAXX_AGGRO01.wav
+copy | snd/v_ragnaros.wav | Sound/Creature/Ragnaros/RagnarosArrival01.wav
+copy | snd/v_orc.wav | Sound/Character/Orc/OrcVocalMale/OrcMaleCheer01.wav
+copy | snd/v_tauren.wav | Sound/Character/PlayerRoars/CharacterRoarsTaurenMale.wav
+copy | snd/v_troll.wav | Sound/Character/PlayerRoars/CharacterRoarsTrollMale.wav
+copy | snd/v_undead.wav | Sound/Character/Scourge/ScourgeVocalFemale/UndeadFemaleCheer01.wav
+copy | snd/v_human.wav | Sound/Character/Human/HumanVocalMale/HumanMaleCheer01.wav
+copy | snd/v_humanf.wav | Sound/Character/Human/HumanVocalFemale/HumanFemaleCheer01.wav
+copy | snd/v_dwarf.wav | Sound/Character/Dwarf/DwarfVocalMale/DwarfMaleCheer01.wav
+copy | snd/v_gnome.wav | Sound/Character/Gnome/GnomeVocalMale/GnomeMaleCheer01.wav
+copy | snd/v_elf.wav | Sound/Character/NightElf/NightElfVocalFemale/NightElfFemaleCheer01.wav
+copy | mus/menu.mp3 | Sound/Music/GlueScreenMusic/wow_main_theme.mp3
+copy | mus/mapa.mp3 | Sound/Music/ZoneMusic/TavernAlliance/TavernAlliance01.mp3
+copy | mus/elwynn.mp3 | Sound/Music/ZoneMusic/Forest/DayForest01.mp3
+copy | mus/agujas.mp3 | Sound/Music/WorldEvents/DarkMoonFaire_2.mp3
+copy | mus/stv.mp3 | Sound/Music/ZoneMusic/Jungle/DayJungle01.mp3
+copy | mus/ardientes.mp3 | Sound/Music/ZoneMusic/Volcanic/DayVolcanic01.mp3
+copy | mus/invierno.mp3 | Sound/Music/ZoneMusic/Mountain/DayMountain02.mp3
+copy | mus/peste.mp3 | Sound/Music/ZoneMusic/CursedLand/CursedLand04.mp3
+copy | mus/elite.mp3 | Sound/Music/Musical Moments/battle/battle02.mp3
+copy | mus/jefe.mp3 | Sound/Music/Musical Moments/battle/battle06.mp3
+display | thrall | 4527 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | sylvanas | 11657 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | cairne | 4307 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | voljin | 10357 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | bolvar | 5566 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | jaina | 2970 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | magni | 3597 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | tyrande | 7274 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | meka | 7006 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | vancleef | 2029 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | gob1 | 6882 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | gob2 | 6946 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | gob3 | 7031 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | gob4 | 7032 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | gob5 | 7034 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | hogger | 384 | clips=stand:0,cast:16,wound:8,cheer:16
+display | kelthuzad | 15945 | clips=stand:0,cast:53,wound:8,cheer:16
+display | ragnaros | 11121 | clips=stand:0,cast:16,wound:8,cheer:16
+m2 | v_orc | World/Generic/Orc/Passive Doodads/Wagons/OrcWagon04.m2
+m2 | v_tauren | World/Kalimdor/Barrens/PassiveDoodads/Wagon/BarrensWagon02.m2
+m2 | v_troll | World/Generic/Goblin/PassiveDoodads/GoblinRocketCarts/GoblinRocketCart04.m2
+m2 | v_meat | World/Generic/Undead/Passive Doodads/MeatWagon/MeatWagon.m2
+m2 | v_goblin | World/Generic/Goblin/PassiveDoodads/GoblinRocketCarts/GoblinRocketCart01.m2
+m2 | v_ballista | World/Azeroth/Elwynn/PassiveDoodads/Ballista/Ballista.m2
+m2 | v_gem | World/Azeroth/Stranglethorn/PassiveDoodads/GemMineCar01/GemMineCar01.m2
+m2 | v_mine | World/Goober/G_MineCar.m2
+m2 | v_elf | World/Generic/NIGHTELF/PASSIVE DOODADS/Wagons/NightElfCart.m2
+m2 | v_fly | Creature/FlyingMachineCreature/FlyingMachineCreature.m2
+m2 | v_bomb | World/Goober/G_bombwagon.m2
+m2 | v_tnt | World/Generic/Goblin/PassiveDoodads/GoblinTNTWagon/GoblinWagonTNT_01.m2
+m2 | v_chariot | World/Lordaeron/Plagueland/PassiveDoodads/PlaguedChariot/PlagueChariot.m2
+m2 | v_catapult | World/Azeroth/Elwynn/PassiveDoodads/Catapult/Catapult.m2
+m2 | chest | World/Generic/ActiveDoodads/Chest02/Chest02.m2
+m2 | barrel | World/Generic/PassiveDoodads/Barrel/Barrel01.m2
+m2 | axe | Item/ObjectComponents/Weapon/Axe_1H_Horde_A_01.m2 | tex=Item/ObjectComponents/Weapon/Axe_1H_Horde_A_01Red.blp
+m2 | flag | World/Kalimdor/ThousandNeedles/PassiveDoodads/RacingFlags/RacingFlag01.m2
+m2 | bannerA | World/Generic/Human/Passive Doodads/Banners/StormwindGriffonBanner01.m2
+m2 | bannerH | World/Generic/Orc/Passive Doodads/Banners/ClanBanner01.m2
+icon | brebaje | Interface/Icons/INV_Potion_95.blp
+icon | trio | Interface/Icons/INV_Potion_54.blp
+icon | orbe | Interface/Icons/Spell_Arcane_StarFire.blp
+icon | zarza | Interface/Icons/Spell_Nature_Thorns.blp
+icon | egida | Interface/Icons/Spell_Holy_DivineIntervention.blp
+icon | campana | Interface/Icons/Spell_Nature_Sleep.blp
+icon | raiz | Interface/Icons/Spell_Nature_StrangleVines.blp
+icon | dagas | Interface/Icons/INV_Axe_01.blp
+icon | cuervo | Interface/Icons/Spell_Nature_RavenForm.blp
+icon | barril | Interface/Icons/INV_Misc_Bomb_05.blp
+icon | escarcha | Interface/Icons/Spell_Frost_FrostNova.blp
+icon | etereo | Interface/Icons/Ability_Vanish.blp
+icon | martillo | Interface/Icons/Spell_Nature_ThunderClap.blp
+icon | rayo | Interface/Icons/Spell_Nature_ChainLightning.blp
+icon | furia | Interface/Icons/Spell_Nature_BloodLust.blp
+icon | grieta | Interface/Icons/Spell_Arcane_Blink.blp
+icon | oveja | Interface/Icons/Spell_Nature_Polymorph.blp
+icon | meteoro | Interface/Icons/Spell_Fire_Fireball02.blp
+icon | r_speed | Interface/Icons/INV_Boots_05.blp
+icon | r_accel | Interface/Icons/Ability_Rogue_Sprint.blp
+icon | r_charge | Interface/Icons/INV_Boots_Cloth_03.blp
+icon | r_boost | Interface/Icons/Spell_Fire_Incinerate.blp
+icon | r_turn | Interface/Icons/Spell_Nature_Windfury.blp
+icon | r_offroad | Interface/Icons/Ability_Hunter_Pathfinding.blp
+icon | r_double | Interface/Icons/INV_Misc_Bag_10.blp
+icon | r_start | Interface/Icons/INV_Potion_83.blp
+icon | r_item | Interface/Icons/INV_Misc_Gear_01.blp
+icon | r_guard | Interface/Icons/INV_Jewelry_Amulet_07.blp
+icon | r_shield | Interface/Icons/INV_Shield_06.blp
+icon | r_trick | Interface/Icons/INV_Feather_01.blp
+icon | r_fury | Interface/Icons/Ability_Warrior_BattleShout.blp
+icon | r_lapItem | Interface/Icons/INV_Misc_PocketWatch_01.blp
+icon | r_gold | Interface/Icons/INV_Misc_Coin_02.blp
+icon | r_pirate | Interface/Icons/INV_Misc_Bag_11.blp
+icon | r_thorns | Interface/Icons/Spell_Holy_RetributionAura.blp
+icon | r_slip | Interface/Icons/Ability_Hunter_AspectOfTheMonkey.blp
+icon | r_mini | Interface/Icons/INV_Gizmo_02.blp
+icon | r_rage | Interface/Icons/Spell_Shadow_UnholyFrenzy.blp
+icon | r_phoenix | Interface/Icons/Spell_Fire_SearingTotem.blp
+icon | n_carrera | Interface/Icons/Ability_Mount_RidingHorse.blp
+icon | n_elite | Interface/Icons/INV_Misc_Bone_HumanSkull_01.blp
+icon | n_jefe | Interface/Icons/INV_Misc_Head_Dragon_01.blp
+icon | n_tienda | Interface/Icons/INV_Misc_Coin_01.blp
+icon | n_hoguera | Interface/Icons/Spell_Fire_Fire.blp
+icon | n_evento | Interface/Icons/INV_Misc_QuestionMark.blp
+icon | n_tesoro | Interface/Icons/INV_Box_02.blp
+icon | heart | Interface/Icons/INV_Potion_24.blp
+icon | gold | Interface/Icons/INV_Misc_Coin_01.blp
+icon | essence | Interface/Icons/INV_Misc_Gem_Bloodstone_01.blp
+
+# elwynn
+wmo | e_mage | World/wmo/Azeroth/Buildings/Magetower/magetower.wmo
+wmo | e_guard | World/wmo/Azeroth/Buildings/GuardTower/GuardTower.wmo
+wmo | e_farm | World/wmo/Azeroth/Buildings/human_farm/farm.wmo
+wmo | e_inn | World/wmo/Azeroth/Buildings/GoldshireInn/GoldshireInn.wmo
+tex | g_elwynn | Tileset/Elwynn/ElwynnGrassBase.blp
+tex | d_elwynn | Tileset/Elwynn/ElwynnDirtBase2.blp
+tex | r_elwynn | Tileset/Elwynn/ElwynnCobbleStoneBase.blp
+tex | k_elwynn | Tileset/Elwynn/ElwynnRockBase.blp
+m2 | e_canopy1 | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnTreeCanopy01.m2
+m2 | e_canopy2 | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnTreeCanopy02.m2
+m2 | e_canopy3 | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnTreeCanopy03.m2
+m2 | e_canopy4 | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnTreeCanopy04.m2
+m2 | e_mid | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnTreeMid01.m2
+m2 | e_pine1 | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnTree01/ElwynnPine01.m2
+m2 | e_fir | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnFirTree01.m2
+m2 | e_bush1 | World/Azeroth/Elwynn/PassiveDoodads/Bush/ElwynnBush01.m2
+m2 | e_bush3 | World/Azeroth/Elwynn/PassiveDoodads/Bush/ElwynnBush03.m2
+m2 | e_bush5 | World/Azeroth/Elwynn/PassiveDoodads/Bush/ElwynnBush05.m2
+m2 | e_bush7 | World/Azeroth/Elwynn/PassiveDoodads/Bush/ElwynnBush07.m2
+m2 | e_bush9 | World/Azeroth/Elwynn/PassiveDoodads/Bush/ElwynnBush09.m2
+m2 | e_cliff1 | World/Azeroth/Elwynn/PassiveDoodads/CliffRocks/ElwynnCliffRock01.m2
+m2 | e_cliff3 | World/Azeroth/Elwynn/PassiveDoodads/CliffRocks/ElwynnCliffRock03.m2
+m2 | e_cliff5 | World/Azeroth/Elwynn/PassiveDoodads/CliffRocks/ElwynnCliffRock05.m2
+m2 | e_rock1 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnRock1/ElwynnRock1.m2
+m2 | e_fence | World/Azeroth/Elwynn/PassiveDoodads/ElwynnFences/ElwynnStoneFence.m2
+m2 | e_fence2 | World/Azeroth/Elwynn/PassiveDoodads/ElwynnFences/ElwynnWoodFence01.m2
+m2 | e_fencep | World/Azeroth/Elwynn/PassiveDoodads/ElwynnFences/ElwynnStoneFencePost.m2
+m2 | e_lamp | World/Azeroth/Elwynn/PassiveDoodads/LampPost/LampPost.m2
+m2 | e_hay | World/Azeroth/Elwynn/PassiveDoodads/Haystacks/haystack01.m2
+m2 | e_hay2 | World/Azeroth/Elwynn/PassiveDoodads/Haystacks/haystack02.m2
+m2 | e_mush | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnMushroom01/ElwynnMushroom01.m2
+m2 | e_grass1 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnDetailGrass/ElwynnDetailGrass01.m2
+m2 | e_grass2 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnDetailGrass/ElwynnDetailGrass02.m2
+m2 | e_grass3 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnDetailGrass/ElwynnDetailGrass03.m2
+m2 | e_grass4 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnDetailGrass/ElwynnDetailGrass04.m2
+m2 | e_flow1 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnDetailFlowers/ElwynnDetailFlowers01.m2
+m2 | e_flow2 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnDetailFlowers/ElwynnDetailFlowers02.m2
+m2 | e_tower | World/Azeroth/Elwynn/Buildings/HumanWatchTower/HumanWatchTower.m2
+m2 | e_gate | World/Azeroth/Elwynn/Buildings/StormwindEntrance/StormwindGate.m2
+m2 | e_sign | World/Azeroth/Elwynn/PassiveDoodads/Signs/Directional/Goldshiredirectionalsign.m2
+m2 | e_garch | World/Generic/Human/Passive Doodads/Arches/GardenArch.m2
+m2 | e_fount | World/Azeroth/Elwynn/PassiveDoodads/RuinedFountain/RuinedFountain.m2
+display | boar | 377 | clips=run:5,stand:0
+
+# agujas
+wmo | a_hut | World/wmo/Kalimdor/Buildings/GoblinHut/GoblinHut.wmo
+tex | g_agujas | Tileset/ThousandNeedles/ThousandNeedlesSaltFlats.blp
+tex | d_agujas | Tileset/ThousandNeedles/ThousandNeedlesSaltFlats2.blp
+tex | r_agujas | Tileset/ThousandNeedles/ThousandNeedlesRoad.blp
+tex | k_agujas | Tileset/ThousandNeedles/ThousandNeedlesRock.blp
+m2 | a_blea1 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Bleachers/GnomeBleachers.m2
+m2 | a_blea2 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Bleachers/GoblinBleachers.m2
+m2 | a_hay1 | World/Kalimdor/ThousandNeedles/PassiveDoodads/HayBails/Straightaway01.m2
+m2 | a_salt1 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/SaltFlatRock_01.m2
+m2 | a_hay2 | World/Kalimdor/ThousandNeedles/PassiveDoodads/HayBails/Straightaway02.m2
+m2 | a_salt2 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/SaltFlatRock_02.m2
+m2 | a_hay3 | World/Kalimdor/ThousandNeedles/PassiveDoodads/HayBails/Straightaway03.m2
+m2 | a_salt3 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/SaltFlatRock_03.m2
+m2 | a_hay4 | World/Kalimdor/ThousandNeedles/PassiveDoodads/HayBails/Straightaway04.m2
+m2 | a_salt4 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/SaltFlatRock_04.m2
+m2 | a_rock01 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock01.m2
+m2 | a_rock02 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock02.m2
+m2 | a_rock03 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock03.m2
+m2 | a_rock05 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock05.m2
+m2 | a_rock07 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock07.m2
+m2 | a_rock09 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock09.m2
+m2 | a_rock11 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock11.m2
+m2 | a_rock13 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock13.m2
+m2 | a_rock15 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock15.m2
+m2 | a_tent1 | World/Generic/Goblin/PassiveDoodads/GoblinTents/GoblinTent01.m2
+m2 | a_cact1 | World/Kalimdor/Tanaris/PassiveDoodads/Cacti/TanarisCactus01.m2
+m2 | a_tent2 | World/Generic/Goblin/PassiveDoodads/GoblinTents/GoblinTent02.m2
+m2 | a_cact2 | World/Kalimdor/Tanaris/PassiveDoodads/Cacti/TanarisCactus02.m2
+m2 | a_tent3 | World/Generic/Goblin/PassiveDoodads/GoblinTents/GoblinTent03.m2
+m2 | a_cact3 | World/Kalimdor/Tanaris/PassiveDoodads/Cacti/TanarisCactus03.m2
+m2 | a_wt | World/Kalimdor/Tanaris/PassiveDoodads/WaterTower/TanarisWaterTower.m2
+m2 | a_crash1 | World/Generic/Goblin/PassiveDoodads/GoblinRocketCarts/CrashedGoblinRC.m2
+m2 | a_crash2 | World/Generic/Gnome/Passive Doodads/GnomeRocketCarts/CrashedGnomeRC.m2
+display | kodo | 1230 | clips=run:4,stand:0
+
+# stv
+wmo | s_zig | World/wmo/Azeroth/Buildings/Ziggurat/TrollZiggurat.wmo
+wmo | s_house | World/wmo/Azeroth/Buildings/Stranglethorn_BootyBay/BootyBay_house1.wmo
+tex | g_stv | Tileset/Stranglethorn/StrangleThornGrass.blp
+tex | d_stv | Tileset/Stranglethorn/StrangleThornDirt03.blp
+tex | r_stv | Tileset/Stranglethorn/StrangleThornCobbleStoneRoad.blp
+tex | k_stv | Tileset/Stranglethorn/StrangleThornRock05.blp
+m2 | s_tree1 | World/Azeroth/Stranglethorn/PassiveDoodads/Trees/StranglethornTree01/StranglethornTree01.m2
+m2 | s_tree2 | World/Azeroth/Stranglethorn/PassiveDoodads/Trees/StranglethornTree02/StranglethornTree02.m2
+m2 | s_tree4 | World/Azeroth/Stranglethorn/PassiveDoodads/Trees/StranglethornTree04/StranglethornTree04.m2
+m2 | s_bbtree | World/Azeroth/Stranglethorn/PassiveDoodads/Trees/BootyBayTree01.m2
+m2 | s_dead | World/Azeroth/Stranglethorn/PassiveDoodads/Trees/StrangleDeadTreeNoVine.m2
+m2 | s_rock1 | World/Azeroth/Stranglethorn/PassiveDoodads/Rocks/StranglethornCliffRock01.m2
+m2 | s_rock2 | World/Azeroth/Stranglethorn/PassiveDoodads/Rocks/StranglethornCliffRock02.m2
+m2 | s_rock3 | World/Azeroth/Stranglethorn/PassiveDoodads/Rocks/StranglethornCliffRock03.m2
+m2 | s_ruin01 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins01.m2
+m2 | s_ruin03 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins03.m2
+m2 | s_ruin05 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins05.m2
+m2 | s_ruin07 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins07.m2
+m2 | s_ruin09 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins09.m2
+m2 | s_ruin11 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins11.m2
+m2 | s_ruin13 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins13.m2
+m2 | s_ruin15 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins15.m2
+m2 | s_ruin17 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins17.m2
+m2 | s_ruin19 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins19.m2
+m2 | s_pylon | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/Stranglethornruins_pylon.m2
+m2 | s_tiki | World/Azeroth/Stranglethorn/PassiveDoodads/TrollShrine/stranglethorntikihead.m2
+m2 | s_jag | World/Azeroth/Stranglethorn/PassiveDoodads/Bridge/JaguarStatue.m2
+m2 | s_serp | World/Azeroth/Stranglethorn/PassiveDoodads/SerpentStatue02/SerpentStatue02.m2
+m2 | s_wall | World/Azeroth/Stranglethorn/PassiveDoodads/TrollDungeonBasin Wall/TrollDungeonBasinWall.m2
+m2 | s_aqua | World/Azeroth/Stranglethorn/PassiveDoodads/Aquaduct/aquaductstone_short.m2
+m2 | s_aqs | World/Azeroth/Stranglethorn/PassiveDoodads/Aquaduct/aquaductstone_straight.m2
+m2 | s_plant1 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornPlant01.m2
+m2 | s_plant2 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornPlant02.m2
+m2 | s_plant5 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornPlant05.m2
+m2 | s_fern1 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornFern01.m2
+m2 | s_fern5 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornFern05.m2
+m2 | s_fern6 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornFern06.m2
+m2 | s_pl06 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StranglePlant06.m2
+m2 | s_pl08 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StranglePlant08.m2
+m2 | s_pl10 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StranglePlant10.m2
+display | gorilla | 837 | clips=run:5,stand:0
+
+# ardientes
+wmo | b_dark | World/wmo/KhazModan/Buildings/SearingGorge/DarkIronTower.wmo
+wmo | b_tower | World/wmo/Kalimdor/Buildings/OrcTower/BlackrockOrcTower.wmo
+tex | g_ardientes | Tileset/BurningStepps/BurningSteppsAsh01.blp
+tex | d_ardientes | Tileset/BurningStepps/BurningSteppsCharcoal01.blp
+tex | r_ardientes | Tileset/BurningStepps/BurningSteppsBrick01.blp
+tex | k_ardientes | Tileset/BurningStepps/BurningSteppsRock02.blp
+m2 | b_cliff1 | World/Azeroth/BurningSteppes/PassiveDoodads/CliffRocks/BurningSteppsCliffRock01.m2
+m2 | b_lrock1 | World/Azeroth/BurningSteppes/PassiveDoodads/Rocks/LavaRock01.m2
+m2 | b_boul1 | World/Azeroth/BurningSteppes/PassiveDoodads/Rocks/BurningSteppesBoulders01.m2
+m2 | b_cliff3 | World/Azeroth/BurningSteppes/PassiveDoodads/CliffRocks/BurningSteppsCliffRock03.m2
+m2 | b_lrock3 | World/Azeroth/BurningSteppes/PassiveDoodads/Rocks/LavaRock03.m2
+m2 | b_boul3 | World/Azeroth/BurningSteppes/PassiveDoodads/Rocks/BurningSteppesBoulders03.m2
+m2 | b_cliff5 | World/Azeroth/BurningSteppes/PassiveDoodads/CliffRocks/BurningSteppsCliffRock05.m2
+m2 | b_lrock5 | World/Azeroth/BurningSteppes/PassiveDoodads/Rocks/LavaRock05.m2
+m2 | b_boul5 | World/Azeroth/BurningSteppes/PassiveDoodads/Rocks/BurningSteppesBoulders05.m2
+m2 | b_cliff6 | World/Azeroth/BurningSteppes/PassiveDoodads/CliffRocks/BurningSteppsCliffRock06.m2
+m2 | b_lrock6 | World/Azeroth/BurningSteppes/PassiveDoodads/Rocks/LavaRock06.m2
+m2 | b_boul6 | World/Azeroth/BurningSteppes/PassiveDoodads/Rocks/BurningSteppesBoulders06.m2
+m2 | b_ash1 | World/Azeroth/BurningSteppes/PassiveDoodads/Trees/AshTree01.m2
+m2 | b_mid1 | World/Azeroth/BurningSteppes/PassiveDoodads/Trees/BurningMidTree01.m2
+m2 | b_ash2 | World/Azeroth/BurningSteppes/PassiveDoodads/Trees/AshTree02.m2
+m2 | b_mid2 | World/Azeroth/BurningSteppes/PassiveDoodads/Trees/BurningMidTree02.m2
+m2 | b_ash3 | World/Azeroth/BurningSteppes/PassiveDoodads/Trees/AshTree03.m2
+m2 | b_mid3 | World/Azeroth/BurningSteppes/PassiveDoodads/Trees/BurningMidTree03.m2
+m2 | b_tree1 | World/Azeroth/BurningSteppes/PassiveDoodads/Trees/BurningSteppesTree01.m2
+m2 | b_fence | World/Azeroth/BurningSteppes/PassiveDoodads/Fences/BurningSteppesFence.m2
+m2 | b_fchain | World/Azeroth/BurningSteppes/PassiveDoodads/Fences/BurningSteppesFenceChain.m2
+m2 | b_fpost | World/Azeroth/BurningSteppes/PassiveDoodads/Fences/BurningSteppesFencePost.m2
+m2 | b_wheel | World/Azeroth/BurningSteppes/PassiveDoodads/BurningGiantWheel/BurningGiantWheel.m2
+m2 | b_lothar | World/Azeroth/BurningSteppes/PassiveDoodads/LotharStatue/LotharStatue.m2
+m2 | b_pike | World/Azeroth/BurningSteppes/PassiveDoodads/OgreHeadPike/OgreHeadPike.m2
+m2 | b_vent | World/Azeroth/BurningSteppes/PassiveDoodads/VolcanicVents/VolcanicVentLargeOff01.m2
+m2 | b_golem | World/Azeroth/BurningSteppes/PassiveDoodads/StoneGolemStatue/StoneGolemStatue1-9.m2
+m2 | b_shrine | World/Azeroth/BurningSteppes/PassiveDoodads/LavaShrine/LavaShrine01.m2
+m2 | b_pillar1 | World/Azeroth/BurningSteppes/PassiveDoodads/LavaPillar/LavaPillar01.m2
+m2 | b_pillar3 | World/Azeroth/BurningSteppes/PassiveDoodads/LavaPillar/LavaPillar03.m2
+m2 | b_tent | World/Azeroth/BurningSteppes/PassiveDoodads/OrcTents/OrcTent.m2
+m2 | b_brk | World/Azeroth/BurningSteppes/PassiveDoodads/StoneBrackets/StoneBracket01.m2
+m2 | b_people | World/Azeroth/BurningSteppes/PassiveDoodads/Ashpeople/AshPeople01.m2
+display | infernal | 169 | clips=run:5,stand:0
+
+# invierno
+wmo | w_etower | World/wmo/Kalimdor/Buildings/NightElfGuardTower/NightElfGuardTower.wmo
+wmo | w_hut | World/wmo/Kalimdor/Buildings/GoblinHut/GoblinHut.wmo
+tex | g_invierno | Tileset/Winterspring Grove/WinterspringSnowSolid.blp
+tex | d_invierno | Tileset/Winterspring Grove/WinterspringDirt.blp
+tex | r_invierno | Tileset/Winterspring Grove/WinterspringIceCracked.blp
+tex | k_invierno | Tileset/Winterspring Grove/WinterspringRockSnow.blp
+m2 | w_new1 | World/Kalimdor/Winterspring/PassiveDoodads/Trees/NewWinterspringTree01.m2
+m2 | w_new2 | World/Kalimdor/Winterspring/PassiveDoodads/Trees/NewWinterspringTree02.m2
+m2 | w_new5 | World/Kalimdor/Winterspring/PassiveDoodads/Trees/NewWinterspringTree05.m2
+m2 | w_tree1 | World/Kalimdor/Winterspring/PassiveDoodads/WinterspringTrees/WinterSpringTree01.m2
+m2 | w_fall1 | World/Kalimdor/Winterspring/PassiveDoodads/FrozenWaterFalls/FrozenWaterfall01.m2
+m2 | w_tree2 | World/Kalimdor/Winterspring/PassiveDoodads/WinterspringTrees/WinterSpringTree02.m2
+m2 | w_fall2 | World/Kalimdor/Winterspring/PassiveDoodads/FrozenWaterFalls/FrozenWaterfall02.m2
+m2 | w_tree3 | World/Kalimdor/Winterspring/PassiveDoodads/WinterspringTrees/WinterSpringTree03.m2
+m2 | w_fall3 | World/Kalimdor/Winterspring/PassiveDoodads/FrozenWaterFalls/FrozenWaterfall03.m2
+m2 | w_mid1 | World/Kalimdor/Winterspring/PassiveDoodads/Trees/NewWinterspringMidTree01.m2
+m2 | w_rock1 | World/Kalimdor/Winterspring/PassiveDoodads/Rocks/WinterSpringRock01.m2
+m2 | w_rock3 | World/Kalimdor/Winterspring/PassiveDoodads/Rocks/WinterSpringRock03.m2
+m2 | w_rock5 | World/Kalimdor/Winterspring/PassiveDoodads/Rocks/WinterSpringRock05.m2
+m2 | w_rock7 | World/Kalimdor/Winterspring/PassiveDoodads/Rocks/WinterSpringRock07.m2
+m2 | w_rock8 | World/Kalimdor/Winterspring/PassiveDoodads/Rocks/WinterSpringRock08.m2
+m2 | w_bush | World/Kalimdor/Winterspring/PassiveDoodads/WinterspringBushes/WinterSpringBush01.m2
+m2 | w_tent | World/Kalimdor/Winterspring/PassiveDoodads/FurbolgTent/FurbolgTentSnow.m2
+m2 | w_totem1 | World/Kalimdor/Winterspring/PassiveDoodads/FurbolgTotems/FurbolgTotemSnow01.m2
+m2 | w_totem2 | World/Kalimdor/Winterspring/PassiveDoodads/FurbolgTotems/FurbolgTotemSnow02.m2
+m2 | w_log | World/Kalimdor/Winterspring/PassiveDoodads/WinterspringFallenTrees/WinterSpringFallenTree01.m2
+m2 | w_altar | World/Kalimdor/Winterspring/ActiveDoodads/Altar/WinterspringAltar01.m2
+m2 | w_root1 | World/Kalimdor/Winterspring/PassiveDoodads/WorldTreeRoots/WinterSpringWorldTreeRoot01.m2
+m2 | w_root3 | World/Kalimdor/Winterspring/PassiveDoodads/WorldTreeRoots/WinterSpringWorldTreeRoot03.m2
+m2 | w_fence1 | World/KhazModan/Ironforge/PassiveDoodads/Fences/DunMoroghStoneFence01.m2
+m2 | w_fence2 | World/KhazModan/Ironforge/PassiveDoodads/Fences/DunMoroghStoneFence02.m2
+m2 | w_fence3 | World/KhazModan/Ironforge/PassiveDoodads/Fences/DunMoroghStoneFence03.m2
+m2 | w_fence4 | World/KhazModan/Ironforge/PassiveDoodads/Fences/DunMoroghStoneFence04.m2
+m2 | w_gate | World/Generic/NightElf/Passive Doodads/Gates/KalidarMoonGate.m2
+display | wendigo | 927 | clips=run:5,stand:0
+
+# peste
+wmo | p_inn | World/wmo/Azeroth/Buildings/DuskwoodAbandoned_Inn/AndorhalAbandoned_Inn.wmo
+wmo | p_zig | World/wmo/Lorderon/Buildings/EasternPlaguelands/UndeadZiggurat/UndeadZiggurat.wmo
+tex | g_peste | Tileset/PlagueLandsEast/EastPlaguedBaseGround.blp
+tex | d_peste | Tileset/PlagueLandsEast/EastPlaguedBaseDirt.blp
+tex | r_peste | Tileset/PlagueLandsEast/EastPlaguedRoadBase.blp
+tex | k_peste | Tileset/PlagueLandsEast/EastPlaguedBaseRock01.blp
+m2 | p_tree01 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandTree01.m2
+m2 | p_tree03 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandTree03.m2
+m2 | p_tree05 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandTree05.m2
+m2 | p_tree07 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandTree07.m2
+m2 | p_tree09 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandTree09.m2
+m2 | p_tree11 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandTree11.m2
+m2 | p_tree13 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandTree13.m2
+m2 | p_mush1 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandMushroom01.m2
+m2 | p_mush2 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandMushroom02.m2
+m2 | p_mush3 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandMushroom03.m2
+m2 | p_mush4 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandMushroom04.m2
+m2 | p_rock1 | World/Lordaeron/Plagueland/PassiveDoodads/rocks/PlaguelandRock01.m2
+m2 | p_rock3 | World/Lordaeron/Plagueland/PassiveDoodads/rocks/PlaguelandRock03.m2
+m2 | p_rock5 | World/Lordaeron/Plagueland/PassiveDoodads/rocks/PlaguelandRock05.m2
+m2 | p_rock7 | World/Lordaeron/Plagueland/PassiveDoodads/rocks/PlaguelandRock07.m2
+m2 | p_spike1 | World/Lordaeron/Plagueland/PassiveDoodads/BoneSpikes/BoneSpike_01.m2
+m2 | p_spike2 | World/Lordaeron/Plagueland/PassiveDoodads/BoneSpikes/BoneSpike_02.m2
+m2 | p_spike3 | World/Lordaeron/Plagueland/PassiveDoodads/BoneSpikes/BoneSpike_03.m2
+m2 | p_bwall | World/Lordaeron/Plagueland/PassiveDoodads/BoneWalls/BoneWall_01.m2
+m2 | p_uwall | World/Lordaeron/Plagueland/PassiveDoodads/Walls/UndeadWall_01.m2
+m2 | p_arch | World/Lordaeron/Plagueland/PassiveDoodads/ArcOfTriumph/ArcOfTriumphPlagued01.m2
+m2 | p_ban | World/Lordaeron/Plagueland/PassiveDoodads/ForsakenBanner/ForsakenBanner01.m2
+m2 | p_cage | World/Lordaeron/Plagueland/PassiveDoodads/Cages/PlaugelandsCage01.m2
+m2 | p_cauld | World/Lordaeron/Plagueland/PassiveDoodads/PlagueCauldron/PlagueCauldron.m2
+m2 | p_wagon | World/Lordaeron/Plagueland/PassiveDoodads/PlaguedWagons/PlagueWagon.m2
+m2 | p_fence | World/Generic/UNDEAD/PASSIVE DOODADS/StoneFence/UndeadStoneWroughtIronFence.m2
+m2 | p_fpost | World/Generic/UNDEAD/PASSIVE DOODADS/StoneFence/UndeadFencePost.m2
+m2 | p_fern1 | World/Lordaeron/Plagueland/PassiveDoodads/plants/PlaguelandFern01.m2
+m2 | p_puff1 | World/Lordaeron/Plagueland/PassiveDoodads/plants/PlaguelandPuffs01.m2
+m2 | p_fern3 | World/Lordaeron/Plagueland/PassiveDoodads/plants/PlaguelandFern03.m2
+m2 | p_puff3 | World/Lordaeron/Plagueland/PassiveDoodads/plants/PlaguelandPuffs03.m2
+m2 | p_bush1 | World/Lordaeron/Plagueland/PassiveDoodads/Bushes/PlaguelandwesternBush01.m2
+m2 | p_maus | World/Azeroth/Duskwood/PassiveDoodads/Mausoleum/DuskwoodMausoleum.m2
+m2 | p_tomb | World/Azeroth/Duskwood/PassiveDoodads/Tombs/TombStone05.m2
+m2 | p_tomb2 | World/Azeroth/Duskwood/PassiveDoodads/Tombs/TombStoneMonument01.m2
+display | abom | 1061 | clips=run:4,stand:0
+
+# corredores
+display | murloc | 617 | clips=stand:0,cast:16,wound:8,cheer:16
+display | kobold | 373 | clips=stand:0,cast:16,wound:8,cheer:16
+display | ogro | 3250 | clips=mount:97,stand:0,cast:53,wound:8,cheer:16,laugh:70
+display | jabali | 4653 | clips=stand:0,cast:53,wound:8,cheer:16
+display | furbolg | 937 | clips=mount:97,stand:0,cast:53,wound:8,cheer:16
+display | satiro | 2007 | clips=stand:0,cast:53,wound:8,cheer:16
+display | diablillo | 4449 | clips=stand:0,cast:53,wound:8,cheer:16
+display | esqueleto | 7550 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | huargen | 523 | clips=stand:0,cast:16,wound:8,cheer:16
+display | paria | 836 | clips=stand:0,cast:53,wound:8,cheer:16
+display | forestal | 4494 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | vil | 7970 | clips=stand:0,cast:53,wound:8,cheer:16
+icon | i_horse | Interface/Icons/Ability_Mount_RidingHorse.blp
+icon | i_war | Interface/Icons/Ability_Mount_Charger.blp
+icon | i_wolf | Interface/Icons/Ability_Mount_BlackDireWolf.blp
+icon | i_ram | Interface/Icons/Ability_Mount_MountainRam.blp
+icon | i_saber | Interface/Icons/Ability_Mount_WhiteTiger.blp
+icon | i_raptor | Interface/Icons/Ability_Mount_Raptor.blp
+icon | i_kodo | Interface/Icons/Ability_Mount_Kodo_03.blp
+icon | i_mecha | Interface/Icons/Ability_Mount_MechaStrider.blp
+icon | i_undead | Interface/Icons/Ability_Mount_Undeadhorse.blp
+icon | i_night | Interface/Icons/Ability_Mount_NightmareHorse.blp
+icon | i_qiraji | Interface/Icons/INV_Misc_QirajiCrystal_05.blp
+icon | i_turtle | Interface/Icons/Ability_Hunter_Pet_Turtle.blp
+icon | i_deer | Interface/Icons/INV_Holiday_Christmas_Present_01.blp
+icon | i_mule | Interface/Icons/INV_Misc_Bag_07.blp
+icon | i_tall | Interface/Icons/Ability_Hunter_Pet_TallStrider.blp
+icon | i_gryphon | Interface/Icons/Ability_Hunter_EagleEye.blp
+icon | i_wyvern | Interface/Icons/Ability_Hunter_Pet_WindSerpent.blp
+icon | i_hippo | Interface/Icons/INV_Feather_10.blp
+icon | i_drake | Interface/Icons/INV_Misc_Head_Dragon_Green.blp
+icon | i_spider | Interface/Icons/INV_Gizmo_04.blp
+copy | snd/v_murloc.wav | Sound/Creature/Murloc/mMurlocAggroOld.wav
+copy | snd/v_kobold.wav | Sound/Creature/Kobold/mKoboldAggroA.wav
+copy | snd/v_ogre.wav | Sound/Creature/OgreMage/mOgreMageAggro1.wav
+copy | snd/v_quil.wav | Sound/Creature/QuillBoar/QuillBoarAggro.wav
+copy | snd/v_satyr.wav | Sound/Creature/Satyr/SatyrAggroA.wav
+copy | snd/v_skeleton.wav | Sound/Creature/Skeleton/mArmoredSkeletonAggroA.wav
+copy | snd/v_worgen.wav | Sound/Creature/Worgen/mWorgenAggroA.wav
+copy | snd/v_leper.wav | Sound/Creature/Gnome/GnomeAggroA.wav
+copy | snd/horse.wav | Sound/Creature/Horse/mHorseAggroA.wav
+copy | snd/hoof1.wav | Sound/Creature/Horse/mFootStepsHorseDirt01.wav
+copy | snd/hoof2.wav | Sound/Creature/Horse/mFootStepsHorseDirt02.wav
+copy | snd/hoof3.wav | Sound/Creature/Horse/mFootStepsHorseDirt03.wav
+copy | snd/paw1.wav | Sound\Character\Footsteps\mFootMediumLargeDirtA.wav
+copy | snd/big1.wav | Sound\Character\Footsteps\mFootHugeDirtA.wav
+copy | snd/metal1.wav | Sound\Creature\GnomeSpiderTank\GnomeSpiderTankFootstepA.wav
+copy | snd/flap1.wav | Sound\Creature\WingFlaps\GiantWingFlap1.wav
+copy | snd/paw2.wav | Sound\Character\Footsteps\mFootMediumLargeDirtB.wav
+copy | snd/big2.wav | Sound\Character\Footsteps\mFootHugeDirtB.wav
+copy | snd/metal2.wav | Sound\Creature\GnomeSpiderTank\GnomeSpiderTankFootstepB.wav
+copy | snd/flap2.wav | Sound\Creature\WingFlaps\GiantWingFlap2.wav
+copy | snd/paw3.wav | Sound\Character\Footsteps\mFootMediumLargeDirtC.wav
+copy | snd/big3.wav | Sound\Character\Footsteps\mFootHugeDirtC.wav
+copy | snd/metal3.wav | Sound\Creature\GnomeSpiderTank\GnomeSpiderTankFootstepC.wav
+copy | snd/flap3.wav | Sound\Creature\WingFlaps\GiantWingFlap3.wav
+copy | snd/wind.wav | Sound/Item/Weapons/MissSwings/MissWhoosh2Handed.wav
+
+# vehiculos
+m2 | v_tank | World/KhazModan/Ironforge/PassiveDoodads/SteamTank/IronForgeSteamTank.m2
+m2 | v_gyro | World/Generic/Dwarf/Passive Doodads/Gyrocopter/gyrocopter.m2
+m2 | v_gypsy | World/Azeroth/Duskwood/Buildings/GypsyWagon/GypsyWagon.m2
+m2 | v_carni | World/ENVIRONMENT/DOODAD/Carnival/Carni_Wagon01.m2
+m2 | v_glaive | World/Generic/NIGHTELF/PASSIVE DOODADS/GlaiveThrower/NightElfGlaiveThrower_Doodad01.m2
+m2 | v_newagon | World/Generic/NIGHTELF/PASSIVE DOODADS/Wagons/NightElfWagon.m2
+m2 | v_twin | World/Generic/Goblin/PassiveDoodads/GoblinRocketCarts/GoblinRocketCart03.m2
+m2 | v_giant | World/Generic/Dwarf/Passive Doodads/MineCarts/MineCartGiant.m2
+m2 | v_hay | World/Azeroth/Westfall/PassiveDoodads/HayWagon/WestfallHayWagon.m2
+m2 | v_plague | World/Lordaeron/Plagueland/PassiveDoodads/PlaguedWagons/PlagueWagon02.m2
+m2 | v_barrel | World/Generic/Dwarf/Passive Doodads/ExcavationWaterWagon/ExcavationWaterWagon.m2
+m2 | v_kodo | World/Generic/Orc/Passive Doodads/Wagons/OrcWagon01.m2
+m2 | v_canoe | World/Generic/Tauren/Passive Doodads/TaurenCanoe/Taurencanoe.m2
+m2 | v_boat | World/Kalimdor/Darkshore/PassiveDoodads/Boats/DarkshoreBoat.m2
+m2 | v_barrow | World/Generic/PassiveDoodads/Misc/WheelBarrow/CaveMineWheelbarrow01.m2
+m2 | v_rocket2 | World/Generic/Goblin/PassiveDoodads/GoblinRocketCarts/GoblinRocketCart02.m2
+
+; Un paquete por montura (normal y de guerra): el juego solo descarga las que se usan.
+
+# m_horse
+display | m_horse | 2404 | skins=2402,2408,2409,2410 | clips=stand:0,walk:4,run:5
+display | m_horseP | 14583 | skins=14337,14338,14582 | clips=stand:0,walk:4,run:5
+
+# m_war
+display | m_war | 8469 | clips=stand:0,walk:4,run:5
+display | m_warP | 14584 | clips=stand:0,walk:4,run:5
+
+# m_wolf
+display | m_wolf | 2328 | skins=207,1166,2326,2327 | clips=stand:0,walk:4,run:5
+display | m_wolfP | 14573 | skins=14334,14335,14574 | clips=stand:0,walk:4,run:5
+
+# m_ram
+display | m_ram | 2785 | skins=2736,2784,2786,2787 | clips=stand:0,walk:4,run:5
+display | m_ramP | 14576 | skins=14346,14347,14777 | clips=stand:0,walk:4,run:5
+
+# m_saber
+display | m_saber | 6444 | skins=4805,6443,9991,10426 | clips=stand:0,walk:4,run:5
+display | m_saberP | 14331 | skins=14330,14333,15290 | clips=stand:0,walk:4,run:5
+
+# m_raptor
+display | m_raptor | 4806 | skins=6469,6471,6472,6473 | clips=stand:0,walk:4,run:5
+display | m_raptorP | 14341 | skins=14339,14340,14342 | clips=stand:0,walk:4,run:5
+
+# m_kodo
+display | m_kodo | 12246 | skins=11641,12240,12241,12242 | clips=stand:0,walk:4,run:5
+display | m_kodoP | 14578 | skins=14348,14349,14579 | clips=stand:0,walk:4,run:5
+
+# m_mecha
+display | m_mecha | 6569 | skins=9473,9474,9475,10667 | clips=stand:0,walk:4,run:5
+display | m_mechaP | 14373 | skins=14372,14374,14375 | clips=stand:0,walk:4,run:5
+
+# m_undead
+display | m_undead | 10671 | skins=5228,10670,10672 | clips=stand:0,walk:4,run:5
+display | m_undeadP | 10720 | skins=10718,10719,10721 | clips=stand:0,walk:4,run:5
+
+# m_night
+display | m_night | 2346 | clips=stand:0,walk:4,run:5
+display | m_nightP | 14554 | skins=14553 | clips=stand:0,walk:4,run:5
+
+# m_qiraji
+display | m_qiraji | 15681 | skins=15677,15678,15679,15680 | clips=stand:0,walk:4,run:5
+
+# m_turtle
+display | m_turtle | 17158 | clips=stand:0,walk:4,run:5
+
+# m_deer
+display | m_deer | 15902 | clips=stand:0,walk:4,run:5
+
+# m_mule
+display | m_mule | 14550 | skins=14546,14547,14548,14549 | clips=stand:0,walk:4,run:5
+
+# m_tall
+display | m_tall | 38 | skins=178,1220,1221,1281,1961 | clips=stand:0,walk:4,run:5
+
+# m_gryphon
+display | m_gryphon | 1147 | clips=stand:0,walk:4,run:5
+
+# m_wyvern
+display | m_wyvern | 2157 | skins=11011,11012 | clips=stand:0,walk:4,run:5
+
+# m_hippo
+display | m_hippo | 6756 | skins=479,3210,3212 | clips=stand:0,walk:4,run:5
+
+# m_drake
+display | m_drake | 5145 | skins=5645 | clips=stand:0,walk:4,run:5
+
+# m_spider
+display | m_spider | 6891 | skins=5926,6890,6915 | clips=stand:0,walk:4,run:5
+
+; Circuitos nuevos.
+
+# ventormenta
+wmo | v_house | World/wmo/Azeroth/Buildings/HumanTwoStory/HumanTwoStory.wmo
+wmo | v_smith | World/wmo/Azeroth/Buildings/GoldshireBlacksmith/goldshireblacksmith.wmo
+wmo | v_chapel | World/wmo/Azeroth/Buildings/Chapel/Chapel.wmo
+wmo | v_barr | World/wmo/Azeroth/Buildings/Human_Barracks/Human_Barracks.wmo
+wmo | v_abbey | World/wmo/Azeroth/Buildings/NSabbey/NSabbey.wmo
+wmo | v_mage | World/wmo/Azeroth/Buildings/Magetower/magetower.wmo
+wmo | v_guard | World/wmo/Azeroth/Buildings/GuardTower/GuardTower.wmo
+wmo | v_wall | World/wmo/Azeroth/Buildings/KeepWall/WallPiece01.wmo
+wmo | v_post | World/wmo/Azeroth/Buildings/KeepWall/WallPost01.wmo
+wmo | v_arch | World/wmo/Azeroth/Buildings/KeepWall/Gate01.wmo
+tex | g_ventormenta | Tileset/Elwynn/ElwynnGrassBase.blp
+tex | d_ventormenta | Tileset/Elwynn/ElwynnCobbleStoneBase.blp
+tex | r_ventormenta | Tileset/Duskwood/DuskwoodCobblestone.blp
+tex | k_ventormenta | Tileset/RedRidge/RedridgeRockBase.blp
+m2 | v_gate | World/Azeroth/Elwynn/Buildings/StormwindEntrance/StormwindGate.m2
+m2 | v_lamp | World/Generic/Human/Passive Doodads/Lamps/StormwindStreetlamp01.m2
+m2 | v_fount | World/Generic/Human/Passive Doodads/Fountains/StormwindFountain01.m2
+m2 | v_lion | World/Generic/Human/Passive Doodads/Statues/StatueLion.m2
+m2 | v_uther | World/Generic/Human/Passive Doodads/Statues/StatueTuralyon.m2
+m2 | v_khad | World/Generic/Human/Passive Doodads/Statues/StatueKhadgar.m2
+m2 | v_ban | World/Generic/Human/Passive Doodads/Banners/StormwindLionBanner.m2
+m2 | v_plant | World/Generic/Human/Passive Doodads/PlanterBoxes/StormwindPlanter.m2
+m2 | v_stall | World/Generic/Human/Passive Doodads/VendorTents/StormwindVendorTent01.m2
+m2 | v_crate | World/Generic/Human/Passive Doodads/Crates/StormwindCrate01.m2
+m2 | v_bench | World/Generic/Human/Passive Doodads/Benches/StormWindBench01.m2
+m2 | v_fence | World/Azeroth/Elwynn/PassiveDoodads/ElwynnFences/ElwynnStoneFence.m2
+m2 | v_tree1 | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnTreeMid01.m2
+m2 | v_tree2 | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnFirTree01.m2
+m2 | v_tree3 | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnTreeCanopy02.m2
+m2 | v_bush1 | World/Azeroth/Elwynn/PassiveDoodads/Bush/ElwynnBush01.m2
+m2 | v_bush5 | World/Azeroth/Elwynn/PassiveDoodads/Bush/ElwynnBush05.m2
+m2 | v_grass1 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnDetailGrass/ElwynnDetailGrass01.m2
+m2 | v_flow1 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnDetailFlowers/ElwynnDetailFlowers01.m2
+m2 | v_cannon | World/Generic/Human/Passive Doodads/Cannon/Cannon01.m2
+display | v_horse | 2404 | clips=run:5,stand:0
+copy | mus/ventormenta.mp3 | Sound/Music/CityMusic/Stormwind/stormwind04-zone.mp3
+
+# orgrimmar
+wmo | o_hall | World/wmo/Kalimdor/Buildings/OrcGreatHall/OrcGreatHall.wmo
+wmo | o_fort | World/wmo/Kalimdor/Buildings/OrcFortress/OrcFortress.wmo
+wmo | o_barr | World/wmo/Kalimdor/Buildings/OrcBarracks/OrcBarracks.wmo
+wmo | o_smith | World/wmo/Kalimdor/Buildings/OrcBlacksmith/orcblacksmith.wmo
+wmo | o_hut | World/wmo/Kalimdor/Buildings/OrcHut/OrcHut.wmo
+wmo | o_two | World/wmo/Kalimdor/Buildings/OrcTwoStory/OrcTwoStory.wmo
+wmo | o_inn | World/wmo/Kalimdor/Buildings/OrcInn/OrcInn.wmo
+wmo | o_tower | World/wmo/Kalimdor/Buildings/OrcTower/OrcTower.wmo
+wmo | o_mage | World/wmo/Kalimdor/Buildings/OrcMageTower/OrcMageTower.wmo
+wmo | o_zep | World/wmo/Kalimdor/Buildings/OrcZeppelinHouse/OrcZeppelinHouse.wmo
+tex | g_orgrimmar | Tileset/Durotar/DurotarDirtSmooth.blp
+tex | d_orgrimmar | Tileset/Durotar/DurotarDirt.blp
+tex | r_orgrimmar | Tileset/Durotar/DurotarRoad.blp
+tex | k_orgrimmar | Tileset/Durotar/DurotarRock.blp
+m2 | o_fence | World/Generic/Orc/Passive Doodads/OrcFence/OrcFence.m2
+m2 | o_fpost | World/Generic/Orc/Passive Doodads/OrcFence/OrcFencePost.m2
+m2 | o_lamp | World/Generic/Orc/Passive Doodads/LampPosts/OrcBrazierStreetLamp.m2
+m2 | o_mano | World/Kalimdor/Orgrimmar/PassiveDoodads/ManarothTree/manerothTree.m2
+m2 | o_fire | World/Kalimdor/Orgrimmar/PassiveDoodads/OrgrimmarBonfire/OrgrimmarBonFire01.m2
+m2 | o_fall | World/Kalimdor/Orgrimmar/PassiveDoodads/Waterfalls/Orgrimmar_WaterfallA.m2
+m2 | o_drag | World/Kalimdor/ORGRIMMAR/PASSIVEDOODADS/OnyxiaTrophyPost/HordeOnyxiaTrophyPost.m2
+m2 | o_cliff1 | World/Kalimdor/Durotar/PassiveDoodads/Rocks/DurotarCliffRock01.m2
+m2 | o_cliff3 | World/Kalimdor/Durotar/PassiveDoodads/Rocks/DurotarCliffRock03.m2
+m2 | o_cliff5 | World/Kalimdor/Durotar/PassiveDoodads/Rocks/DurotarCliffRock05.m2
+m2 | o_rock1 | World/Kalimdor/Durotar/PassiveDoodads/Rocks/DurotarRock01.m2
+m2 | o_rock3 | World/Kalimdor/Durotar/PassiveDoodads/Rocks/DurotarRock03.m2
+m2 | o_rock5 | World/Kalimdor/Durotar/PassiveDoodads/Rocks/DurotarRock05.m2
+m2 | o_tree1 | World/Kalimdor/Durotar/PassiveDoodads/Trees/DurotarTree01.m2
+m2 | o_tree3 | World/Kalimdor/Durotar/PassiveDoodads/Trees/DurotarTree03.m2
+m2 | o_palm1 | World/Kalimdor/Durotar/PassiveDoodads/Trees/DurotarPalm01.m2
+m2 | o_palm2 | World/Kalimdor/Durotar/PassiveDoodads/Trees/DurotarPalm02.m2
+m2 | o_bush1 | World/Kalimdor/Durotar/PassiveDoodads/Bushes/DurotarBush01.m2
+m2 | o_bush2 | World/Kalimdor/Durotar/PassiveDoodads/Bushes/DurotarBush02.m2
+m2 | o_bush3 | World/Kalimdor/Durotar/PassiveDoodads/Bushes/DurotarBush03.m2
+m2 | o_tent1 | World/Generic/Orc/Passive Doodads/Tents/DurotarOrcTent01.m2
+m2 | o_crate1 | World/Generic/Orc/Passive Doodads/BarrelsandCrates/OrcCrate01.m2
+m2 | o_crate6 | World/Generic/Orc/Passive Doodads/BarrelsandCrates/OrcCrate06.m2
+m2 | o_ban1 | World/Generic/Orc/Passive Doodads/HordeBanners/HordeBanner01.m2
+m2 | o_ban3 | World/Generic/Orc/Passive Doodads/HordeBanners/HordeBanner03.m2
+m2 | o_skull | World/Generic/Orc/Passive Doodads/AnimalSkulls/CarnosaurSkull.m2
+display | o_wolf | 2328 | clips=run:5,stand:0
+copy | mus/orgrimmar.mp3 | Sound/Music/CityMusic/Orgrimmar/orgrimmar01-zone.mp3
+
+# dunmorogh
+wmo | f_tower | World/wmo/KhazModan/Buildings/Dwarven_SnowTower/Dwarven_SnowTower.wmo
+wmo | f_inn | World/wmo/KhazModan/Buildings/Dwarven_Inn/snow_Inn/Snow_Inn.wmo
+wmo | f_barr | World/wmo/KhazModan/Buildings/Dwarven_Barracks/snow_barracks/snow_dwarfbarracks.wmo
+wmo | f_smith | World/wmo/KhazModan/Buildings/Dwarven_Blacksmith/Snow_Blacksmith/snow_blacksmith.wmo
+wmo | f_tav | World/wmo/KhazModan/Buildings/Dwarven_Tavern/snow_tavern/Snow_Tavern.wmo
+tex | g_dunmorogh | Tileset/IronForge/IronForgeSnow01solid.blp
+tex | d_dunmorogh | Tileset/IronForge/IronForgeSnow04Rock.blp
+tex | r_dunmorogh | Tileset/IronForge/IronForgeRock06road2.blp
+tex | k_dunmorogh | Tileset/IronForge/IronForgeRock07mountain.blp
+m2 | f_pine1 | World/KhazModan/Ironforge/PassiveDoodads/Trees/IronForgePine01.m2
+m2 | f_pine2 | World/KhazModan/Ironforge/PassiveDoodads/Trees/IronForgePine02.m2
+m2 | f_tree1 | World/KhazModan/Ironforge/PassiveDoodads/Trees/IronForgeTree01.m2
+m2 | f_tree3 | World/KhazModan/Ironforge/PassiveDoodads/Trees/IronForgeTree03.m2
+m2 | f_tree5 | World/KhazModan/Ironforge/PassiveDoodads/Trees/IronForgeSnowTree01.m2
+m2 | f_win1 | World/KhazModan/Ironforge/PassiveDoodads/Trees/WinterTree01.m2
+m2 | f_win3 | World/KhazModan/Ironforge/PassiveDoodads/Trees/WinterTree03.m2
+m2 | f_mid1 | World/KhazModan/Ironforge/PassiveDoodads/Trees/WinterMidTree01.m2
+m2 | f_sm1 | World/KhazModan/Ironforge/PassiveDoodads/Trees/WinterSmallTree01.m2
+m2 | f_bush | World/KhazModan/Ironforge/PassiveDoodads/Bush/IronForgeSnowyBush02.m2
+m2 | f_cliff1 | World/KhazModan/Ironforge/PassiveDoodads/Rocks/IronForgeCliff01.m2
+m2 | f_cliff3 | World/KhazModan/Ironforge/PassiveDoodads/Rocks/IronForgeCliff03.m2
+m2 | f_rock1 | World/KhazModan/Ironforge/PassiveDoodads/Rocks/SnowyTowerRock01.m2
+m2 | f_rock2 | World/KhazModan/Ironforge/PassiveDoodads/Rocks/SnowyTowerRock02.m2
+m2 | f_statue | World/KhazModan/Ironforge/PassiveDoodads/Statues/IronforgeStatue_01.m2
+m2 | f_tank | World/KhazModan/Ironforge/PassiveDoodads/SteamTank/IronForgeSteamTankRuined01.m2
+m2 | f_fence | World/KhazModan/Ironforge/PassiveDoodads/Fences/DunMoroghStoneFence02.m2
+m2 | f_lamp | World/Generic/Dwarf/Passive Doodads/LampPosts/AnvilmarLampPost.m2
+m2 | f_ban | World/Generic/Dwarf/Passive Doodads/Banners/IronForgeBanner01.m2
+m2 | f_gear | World/KhazModan/Ironforge/PassiveDoodads/GnomeArea/GnomeKingGear.m2
+display | f_yeti | 865 | clips=run:5,stand:0
+copy | mus/dunmorogh.mp3 | Sound/Music/ZoneMusic/Mountain/DayMountain01.mp3
+
+# tanaris
+wmo | t_b1 | World/wmo/Kalimdor/Buildings/GoblinHut/KL_Tanaris_GoblinBld_A.wmo
+wmo | t_b2 | World/wmo/Kalimdor/Buildings/GoblinHut/KL_Tanaris_GoblinBld_B.wmo
+wmo | t_b3 | World/wmo/Kalimdor/Buildings/GoblinHut/KL_Tanaris_GoblinBld_C.wmo
+wmo | t_b4 | World/wmo/Kalimdor/Buildings/GoblinHut/KL_Tanaris_GoblinBld_D.wmo
+tex | g_tanaris | Tileset/Tanaris/TanarisSandBase01.blp
+tex | d_tanaris | Tileset/Tanaris/TanarisSandStones.blp
+tex | r_tanaris | Tileset/Tanaris/TanarisCrackedGround.blp
+tex | k_tanaris | Tileset/Tanaris/TanarisRockBase01.blp
+m2 | t_cact1 | World/Kalimdor/Tanaris/PassiveDoodads/Cacti/TanarisCactus01.m2
+m2 | t_cact2 | World/Kalimdor/Tanaris/PassiveDoodads/Cacti/TanarisCactus02.m2
+m2 | t_cact4 | World/Kalimdor/Tanaris/PassiveDoodads/Cacti/TanarisCactus04.m2
+m2 | t_cact6 | World/Kalimdor/Tanaris/PassiveDoodads/Cacti/TanarisCactus06.m2
+m2 | t_rock1 | World/Kalimdor/Tanaris/PassiveDoodads/Rocks/TanarisRock01.m2
+m2 | t_rock2 | World/Kalimdor/Tanaris/PassiveDoodads/Rocks/TanarisRock02.m2
+m2 | t_rock3 | World/Kalimdor/Tanaris/PassiveDoodads/Rocks/TanarisRock03.m2
+m2 | t_rock5 | World/Kalimdor/Tanaris/PassiveDoodads/Rocks/TanarisRock05.m2
+m2 | t_rock6 | World/Kalimdor/Tanaris/PassiveDoodads/Rocks/TanarisRock06.m2
+m2 | t_rock7 | World/Kalimdor/Tanaris/PassiveDoodads/Rocks/TanarisRock07.m2
+m2 | t_wall | World/Kalimdor/Tanaris/PassiveDoodads/Goblin/TanarisGoblinWall01.m2
+m2 | t_gate | World/Kalimdor/Tanaris/PassiveDoodads/Goblin/TanarisGoblinWallGateBigBits.m2
+m2 | t_wt | World/Kalimdor/Tanaris/PassiveDoodads/WaterTower/TanarisWaterTower.m2
+m2 | t_bone1 | World/Kalimdor/Barrens/PassiveDoodads/Bones/KotoBeastBone01.m2
+m2 | t_bone2 | World/Kalimdor/Barrens/PassiveDoodads/Bones/KotoBeastBone02.m2
+m2 | t_bone3 | World/Kalimdor/Barrens/PassiveDoodads/Bones/KotoBeastBone03.m2
+m2 | t_palm1 | World/Kalimdor/Durotar/PassiveDoodads/Trees/DurotarPalm03.m2
+m2 | t_tent1 | World/Generic/Goblin/PassiveDoodads/GoblinTents/GoblinTent04.m2
+m2 | t_tent2 | World/Generic/Goblin/PassiveDoodads/GoblinTents/GoblinTent06.m2
+m2 | t_hay | World/Kalimdor/ThousandNeedles/PassiveDoodads/HayBails/Straightaway03.m2
+display | t_scorp | 2414 | clips=run:5,stand:0
+copy | mus/tanaris.mp3 | Sound/Music/ZoneMusic/Desert/DayDesert01.mp3
+
+# frondavil
+tex | g_frondavil | Tileset/Felwood/FelwoodMoss.blp
+tex | d_frondavil | Tileset/Felwood/FelwoodCorruptSlimeSolid.blp
+tex | r_frondavil | Tileset/Felwood/FelwoodRoad.blp
+tex | k_frondavil | Tileset/Felwood/FelwoodRock.blp
+m2 | l_tree1 | World/Kalimdor/Felwood/PassiveDoodads/Tree/FelwoodTree01.m2
+m2 | l_tree2 | World/Kalimdor/Felwood/PassiveDoodads/Tree/FelwoodTree02.m2
+m2 | l_tree4 | World/Kalimdor/Felwood/PassiveDoodads/Tree/FelwoodTree04.m2
+m2 | l_tree6 | World/Kalimdor/Felwood/PassiveDoodads/Tree/FelwoodTree06.m2
+m2 | l_sub1 | World/Kalimdor/Felwood/PassiveDoodads/Tree/FelwoodTreeSub01.m2
+m2 | l_sub3 | World/Kalimdor/Felwood/PassiveDoodads/Tree/FelwoodTreeSub03.m2
+m2 | l_stump | World/Kalimdor/Felwood/PassiveDoodads/Tree/FelwoodTreeStump01.m2
+m2 | l_bush1 | World/Kalimdor/Felwood/PassiveDoodads/Bush/FelwoodBush01.m2
+m2 | l_bush3 | World/Kalimdor/Felwood/PassiveDoodads/Bush/FelwoodBush03.m2
+m2 | l_mush1 | World/Kalimdor/Felwood/PassiveDoodads/FelwoodMushrooms/FelwoodMushroom01.m2
+m2 | l_mush2 | World/Kalimdor/Felwood/PassiveDoodads/FelwoodMushrooms/FelwoodMushroom02.m2
+m2 | l_root1 | World/Kalimdor/Felwood/PassiveDoodads/Roots/FelwoodRoots01.m2
+m2 | l_root3 | World/Kalimdor/Felwood/PassiveDoodads/Roots/FelwoodRoots03.m2
+m2 | l_lamp | World/Kalimdor/Felwood/PassiveDoodads/Lamp/FelwoodLamp01.m2
+m2 | l_ent | World/Kalimdor/Felwood/PassiveDoodads/TreeEants/PetrifiedTreant01.m2
+m2 | l_ent2 | World/Kalimdor/Felwood/PassiveDoodads/TreeEants/PetrifiedTreant02.m2
+m2 | l_arch | World/Kalimdor/Ashenvale/PassiveDoodads/SatyrRuins/RuinsSatyrArch.m2
+m2 | l_pil1 | World/Kalimdor/Ashenvale/PassiveDoodads/SatyrRuins/RuinsSatyrPillar01.m2
+m2 | l_pil2 | World/Kalimdor/Ashenvale/PassiveDoodads/SatyrRuins/RuinsSatyrPillar02.m2
+m2 | l_wall1 | World/Kalimdor/Ashenvale/PassiveDoodads/SatyrRuins/RuinsSatyrWall01.m2
+m2 | l_wall3 | World/Kalimdor/Ashenvale/PassiveDoodads/SatyrRuins/RuinsSatyrWall03.m2
+m2 | l_tot1 | World/Kalimdor/Ashenvale/PassiveDoodads/SatyrTotem/AshenSatyrTotem01.m2
+m2 | l_tot3 | World/Kalimdor/Ashenvale/PassiveDoodads/SatyrTotem/AshenSatyrTotem03.m2
+display | l_bear | 820 | clips=run:5,stand:0
+copy | mus/frondavil.mp3 | Sound/Music/ZoneMusic/EvilForest/DayEvilForest01.mp3
+
+# ungoro
+tex | g_ungoro | Tileset/UnGoro/UnGoroMossroot.blp
+tex | d_ungoro | Tileset/UnGoro/UnGoroPlants.blp
+tex | r_ungoro | Tileset/UnGoro/UnGoroDirt.blp
+tex | k_ungoro | Tileset/UnGoro/UnGoroRock.blp
+m2 | u_arch | World/Kalimdor/UnGoro/PassiveDoodads/Archway/UngoroArchway01.m2
+m2 | u_pyl | World/Kalimdor/UnGoro/PassiveDoodads/Crystals/UngoroCrystalPylon01.m2
+m2 | u_cb | World/Kalimdor/UnGoro/PassiveDoodads/Crystals/UngoroCrystal_Blue01.m2
+m2 | u_cg | World/Kalimdor/UnGoro/PassiveDoodads/Crystals/UngoroCrystal_Green01.m2
+m2 | u_cr | World/Kalimdor/UnGoro/PassiveDoodads/Crystals/UngoroCrystal_Red01.m2
+m2 | u_cy | World/Kalimdor/UnGoro/PassiveDoodads/Crystals/UngoroCrystal_Yellow01.m2
+m2 | u_gey | World/Kalimdor/UnGoro/PassiveDoodads/Geyser/UngoroGeyser01.m2
+m2 | u_rock6 | World/Kalimdor/UnGoro/PassiveDoodads/Rocks/UngoroRock06.m2
+m2 | u_rock8 | World/Kalimdor/UnGoro/PassiveDoodads/Rocks/UngoroRock08.m2
+m2 | u_rock10 | World/Kalimdor/UnGoro/PassiveDoodads/Rocks/UngoroRock10.m2
+m2 | u_rock12 | World/Kalimdor/UnGoro/PassiveDoodads/Rocks/UngoroRock12.m2
+m2 | u_rock14 | World/Kalimdor/UnGoro/PassiveDoodads/Rocks/UngoroRock14.m2
+m2 | u_corpse | World/Kalimdor/UnGoro/PassiveDoodads/ThreshadonCorpse/UngoroThreshadonCorpse.m2
+m2 | u_bite | World/Kalimdor/UnGoro/PassiveDoodads/Trees/UngoroTreeBite.m2
+m2 | u_tree1 | World/Azeroth/Stranglethorn/PassiveDoodads/Trees/StranglethornTree01/StranglethornTree01.m2
+m2 | u_tree2 | World/Azeroth/Stranglethorn/PassiveDoodads/Trees/StranglethornTree02/StranglethornTree02.m2
+m2 | u_tree4 | World/Azeroth/Stranglethorn/PassiveDoodads/Trees/StranglethornTree04/StranglethornTree04.m2
+m2 | u_fern5 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornFern05.m2
+m2 | u_fern6 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornFern06.m2
+m2 | u_fern1 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornFern01.m2
+m2 | u_plant2 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornPlant02.m2
+m2 | u_wall | World/Azeroth/Stranglethorn/PassiveDoodads/Aquaduct/aquaductstone_straight.m2
+display | u_rex | 5305 | clips=run:5,stand:0
+display | u_raptor | 787 | clips=run:5,stand:0
+copy | mus/ungoro.mp3 | Sound/Music/ZoneMusic/Jungle/DayJungle03.mp3
+
+# vallefresno
+wmo | h_house | World/wmo/Kalimdor/Buildings/NightElfSmallHouse/NightElfSmallHouse.wmo
+wmo | h_two | World/wmo/Kalimdor/Buildings/NightElf2Story/NightElf2Story.wmo
+wmo | h_well | World/wmo/Kalimdor/Buildings/NightElfMoonWell/NightElfMoonWellOrnate.wmo
+wmo | h_tower | World/wmo/Kalimdor/Buildings/NightElfGuardTower/NightElfGuardTower.wmo
+wmo | h_temple | World/wmo/Kalimdor/Buildings/ClassicalElfRuins/ClassicalElfTemple.wmo
+wmo | h_ruin1 | World/wmo/Kalimdor/Buildings/ClassicalElfRuins/ClassicalElfRuin01.wmo
+wmo | h_ruin4 | World/wmo/Kalimdor/Buildings/ClassicalElfRuins/ClassicalElfRuin04.wmo
+tex | g_vallefresno | Tileset/Ashenvale/AshenvaleGrass.blp
+tex | d_vallefresno | Tileset/Ashenvale/AshenvaleMossBase.blp
+tex | r_vallefresno | Tileset/Ashenvale/AshenvaleRoad.blp
+tex | k_vallefresno | Tileset/Ashenvale/AshenvaleRock.blp
+m2 | h_tree1 | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleTrees/AshenvaleTree01.m2
+m2 | h_tree2 | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleTrees/AshenvaleTree02.m2
+m2 | h_tree3 | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleTrees/AshenvaleTree03.m2
+m2 | h_tree5 | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleTrees/AshenvaleTree05.m2
+m2 | h_stump | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleStumps/AshenvaleStump01.m2
+m2 | h_log | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleTreeLogs/AshenvaleTreeLog01.m2
+m2 | h_root1 | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleRoots/AshenvaleRoots01.m2
+m2 | h_rock1 | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleRocks/AshenvaleRock01.m2
+m2 | h_rock3 | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleRocks/AshenvaleRock03.m2
+m2 | h_star | World/Kalimdor/Ashenvale/PassiveDoodads/Bush/AshenvalePlantStardust.m2
+m2 | h_shrine | World/Kalimdor/Ashenvale/PassiveDoodads/Shrines/DryadShrine01.m2
+m2 | h_neshr | World/Kalimdor/Ashenvale/PassiveDoodads/Shrines/NEShrine.m2
+m2 | h_lamp | World/Generic/NightElf/Passive Doodads/Lamps/KalidarStreetLamp01.m2
+m2 | h_gate | World/Generic/NightElf/Passive Doodads/Gates/KalidarMoonGate.m2
+m2 | h_owl | World/Generic/NightElf/Passive Doodads/Banners/NightElfOwlBanner01.m2
+m2 | h_pries | World/Generic/NightElf/Passive Doodads/Statues/StatueNEPriestess.m2
+m2 | h_bush | World/Kalimdor/Felwood/PassiveDoodads/Bush/FelwoodBush02.m2
+m2 | h_fence | World/Azeroth/Elwynn/PassiveDoodads/ElwynnFences/ElwynnWoodFence01.m2
+display | h_bear | 865 | clips=run:5,stand:0
+copy | mus/vallefresno.mp3 | Sound/Music/ZoneMusic/EnchantedForest/EnchantedForest01.mp3
+
+# ocaso
+wmo | c_house | World/wmo/Azeroth/Buildings/Duskwood_HumanTwoStory/Duskwood_HumanTwoStory.wmo
+wmo | c_inn | World/wmo/Azeroth/Buildings/Duskwood_Inn/Duskwood_Inn.wmo
+wmo | c_chapel | World/wmo/Azeroth/Buildings/Chapel/DuskwoodChapel.wmo
+wmo | c_barn | World/wmo/Azeroth/Buildings/DuskwoodAbandoned_Barn/DuskwoodAbandoned_Barn.wmo
+wmo | c_mage | World/wmo/Azeroth/Buildings/Duskwood_MageTower/Duskwood_MageTower.wmo
+tex | g_ocaso | Tileset/Duskwood/DUSKWOODGRASSBASE.blp
+tex | d_ocaso | Tileset/Duskwood/DuskwoodDirt.blp
+tex | r_ocaso | Tileset/Duskwood/DuskwoodCobblestone2.blp
+tex | k_ocaso | Tileset/Duskwood/DuskwoodRock.blp
+m2 | c_spook1 | World/Azeroth/Duskwood/PassiveDoodads/Trees/DuskwoodSpookyTree01.m2
+m2 | c_spook2 | World/Azeroth/Duskwood/PassiveDoodads/Trees/DuskwoodSpookyTree02.m2
+m2 | c_spook3 | World/Azeroth/Duskwood/PassiveDoodads/Trees/DuskwoodSpookyTree03.m2
+m2 | c_tree6 | World/Azeroth/Duskwood/PassiveDoodads/Trees/DuskwoodTree06.m2
+m2 | c_tree7 | World/Azeroth/Duskwood/PassiveDoodads/Trees/DuskwoodTree07.m2
+m2 | c_can1 | World/Azeroth/Duskwood/PassiveDoodads/Trees/DuskwoodTreeCanopy01.m2
+m2 | c_can2 | World/Azeroth/Duskwood/PassiveDoodads/Trees/DuskwoodTreeCanopy02.m2
+m2 | c_white | World/Azeroth/Duskwood/PassiveDoodads/Trees/DuskwoodWhiteTree.m2
+m2 | c_bush1 | World/Azeroth/Duskwood/PassiveDoodads/Bush/DuskwoodBush01.m2
+m2 | c_bush4 | World/Azeroth/Duskwood/PassiveDoodads/Bush/DuskwoodBush04.m2
+m2 | c_pump | World/Azeroth/Duskwood/PassiveDoodads/Bush/Pumpkin01.m2
+m2 | c_patch | World/Azeroth/Duskwood/PassiveDoodads/Bush/PumpkinPatch01.m2
+m2 | c_crow | World/Azeroth/Duskwood/PassiveDoodads/DuskwoodScarecrow/DuskScarecrow.m2
+m2 | c_hearse | World/Azeroth/Duskwood/PassiveDoodads/DuskwoodHearse/DuskwoodHearse.m2
+m2 | c_maus | World/Azeroth/Duskwood/PassiveDoodads/Mausoleum/DuskwoodMausoleum.m2
+m2 | c_tomb5 | World/Azeroth/Duskwood/PassiveDoodads/Tombs/TombStone05.m2
+m2 | c_tomb7 | World/Azeroth/Duskwood/PassiveDoodads/Tombs/TombStone07.m2
+m2 | c_monu | World/Azeroth/Duskwood/PassiveDoodads/Tombs/TombStoneMonument02.m2
+m2 | c_cross | World/Azeroth/Duskwood/PassiveDoodads/Tombs/WoodCross01.m2
+m2 | c_gate | World/Azeroth/Duskwood/PassiveDoodads/Gates/DuskWoodTallCemetaryGate.m2
+m2 | c_rock1 | World/Azeroth/Duskwood/PassiveDoodads/Rocks/DuskwoodBoulder01.m2
+m2 | c_rock3 | World/Azeroth/Duskwood/PassiveDoodads/Rocks/DuskwoodBoulder03.m2
+m2 | c_fence | World/Azeroth/Duskwood/PassiveDoodads/IronGate/GateSegment01.m2
+m2 | c_lamp | World/Generic/Human/Passive Doodads/LampPosts/DuskwoodLamppost.m2
+m2 | c_grass | World/Azeroth/Duskwood/PassiveDoodads/Detail/DuskwoodGrass01/DuskwoodGrass01.m2
+display | c_ghoul | 547 | clips=run:5,stand:0
+copy | mus/ocaso.mp3 | Sound/Music/Musical Moments/haunted/haunted01.mp3
+
+; Obstáculos, iconos de objetos nuevos y de reliquias nuevas. Se carga junto a core.
+
+# extra
+m2 | x_ball | World/Generic/Human/Passive Doodads/CatapultRuins/CatapultBall01.m2
+m2 | x_crate | World/Generic/PassiveDoodads/Crate01/Crate01.m2
+m2 | x_crate2 | World/Generic/PassiveDoodads/Crate02/Crate02.m2
+m2 | x_mine | World/Goober/LandMineAlteracValley.m2
+m2 | x_axe | Item/ObjectComponents/Weapon/Axe_2H_Horde_D_01.m2 | tex=Item/ObjectComponents/Weapon/Axe_2H_Horde_D_01Black.blp
+m2 | x_trunk | World/Generic/Human/Passive Doodads/CatapultRuins/CatapultTrunk01.m2
+m2 | x_totem | Creature/Spells/AirElementalTotem.m2
+m2 | x_totem2 | World/Kalimdor/Winterspring/PassiveDoodads/FurbolgTotems/FurbolgTotemSnow01.m2
+m2 | x_cannon | World/Generic/Human/Passive Doodads/Cannon/Cannon01.m2
+icon | cohete | Interface/Icons/INV_Gizmo_RocketBoot_01.blp
+icon | invocacion | Interface/Icons/Spell_Shadow_Twilight.blp
+icon | ventisca | Interface/Icons/Spell_Frost_IceStorm.blp
+icon | reloj | Interface/Icons/INV_Misc_PocketWatch_02.blp
+icon | intercambio | Interface/Icons/Spell_Nature_AstralRecal.blp
+icon | titanes | Interface/Icons/INV_Potion_62.blp
+icon | bomba | Interface/Icons/INV_Misc_Bomb_08.blp
+icon | tornado | Interface/Icons/Spell_Nature_Cyclone.blp
+icon | serpientes | Interface/Icons/Spell_Nature_GuardianWard.blp
+icon | aceite | Interface/Icons/INV_Cask_02.blp
+icon | mina | Interface/Icons/INV_Misc_Bomb_04.blp
+icon | muro | Interface/Icons/Spell_Frost_Frost.blp
+icon | totem | Interface/Icons/Spell_Nature_StrengthOfEarthTotem02.blp
+icon | reflejo | Interface/Icons/Spell_Shadow_AntiShadow.blp
+icon | silencio | Interface/Icons/Spell_Frost_IceShock.blp
+icon | bolsa | Interface/Icons/INV_Misc_Bag_15.blp
+icon | grifo | Interface/Icons/Ability_Hunter_EagleEye.blp
+icon | gigante | Interface/Icons/Ability_Racial_Avatar.blp
+icon | encoger | Interface/Icons/INV_Gizmo_08.blp
+icon | guja | Interface/Icons/Ability_UpgradeMoonGlaive.blp
+icon | fuego | Interface/Icons/Spell_Fire_FlameBolt.blp
+icon | estatica | Interface/Icons/Spell_Nature_LightningShield.blp
+icon | luz | Interface/Icons/Spell_Holy_HolyBolt.blp
+icon | ceguera | Interface/Icons/Spell_Shadow_MindSteal.blp
+icon | r_lider | Interface/Icons/INV_Crown_02.blp
+icon | r_ultima | Interface/Icons/INV_Misc_PocketWatch_02.blp
+icon | r_salto | Interface/Icons/INV_Gizmo_RocketBoot_Destroyed_02.blp
+icon | r_viento | Interface/Icons/INV_BannerPVP_02.blp
+icon | r_runas | Interface/Icons/INV_Misc_Rune_01.blp
+icon | r_maestro | Interface/Icons/INV_Gauntlets_04.blp
+icon | r_cuesta | Interface/Icons/Ability_Mount_MountainRam.blp
+icon | r_titan | Interface/Icons/INV_Gizmo_MithrilCasing_01.blp
+icon | r_carga | Interface/Icons/INV_Misc_Bag_07.blp
+icon | r_eco | Interface/Icons/Spell_Holy_MagicalSentry.blp
+icon | r_suerte | Interface/Icons/INV_Misc_Flower_02.blp
+icon | r_nova | Interface/Icons/Spell_Holy_HolyNova.blp
+icon | r_zapper | Interface/Icons/Spell_Nature_StormReach.blp
+icon | r_ladron | Interface/Icons/Ability_Rogue_Disguise.blp
+icon | r_ram | Interface/Icons/Ability_Warrior_Charge.blp
+icon | r_hielo | Interface/Icons/Spell_Frost_FrostArmor02.blp
+icon | r_egida2 | Interface/Icons/INV_Shield_05.blp
+icon | r_evasion | Interface/Icons/INV_Misc_Cape_18.blp
+icon | r_temple | Interface/Icons/Ability_Warrior_ShieldWall.blp
+icon | r_venganza | Interface/Icons/Ability_Racial_BloodRage.blp
+icon | r_rabia | Interface/Icons/Spell_Nature_AncestralGuardian.blp
+icon | r_botas | Interface/Icons/Spell_Frost_WindWalkOn.blp
+icon | r_vuelta | Interface/Icons/Spell_Magic_GreaterBlessingofKings.blp
+icon | r_banco | Interface/Icons/INV_Misc_Coin_06.blp
+icon | r_cupon | Interface/Icons/INV_Misc_Note_01.blp
+icon | r_catalejo | Interface/Icons/INV_Misc_Spyglass_02.blp
+icon | r_podio | Interface/Icons/INV_Jewelry_TrinketPVP_02.blp
+icon | r_corazon | Interface/Icons/Spell_Nature_Regeneration.blp
+icon | r_pacto | Interface/Icons/Spell_Shadow_LifeDrain.blp
+icon | r_dado | Interface/Icons/INV_Misc_PunchCards_Red.blp
+icon | r_mascara | Interface/Icons/INV_Mask_01.blp
+icon | r_libro | Interface/Icons/INV_Misc_Book_09.blp
+icon | r_sulfuras | Interface/Icons/INV_Hammer_Unique_Sulfuras.blp
+icon | r_atiesh | Interface/Icons/INV_Staff_Medivh.blp
+icon | r_trueno | Interface/Icons/INV_Sword_39.blp
+icon | r_crematoria | Interface/Icons/INV_Sword_48.blp
+icon | r_cenarius | Interface/Icons/INV_Misc_Horn_02.blp
+icon | n_duelo | Interface/Icons/Ability_DualWield.blp
+
+; Jefes nuevos del modo roguelike.
+
+# jefes
+display | arugal | 2353 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | termochufe | 6980 | clips=stand:0,cast:16,wound:8,cheer:16
+display | rivendare | 10729 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
+display | hakkar | 15295 | clips=stand:0,cast:53,wound:8,cheer:16
+display | kazzak | 12449 | clips=stand:0,cast:53,wound:8,cheer:16
+display | nefarian | 11380 | clips=stand:0,cast:53,wound:8,cheer:16
+
+# Ciudades enteras por las que pasan dos circuitos (el recorrido sale de js/ciudades.js).
+# ciudad_sw
+ciudad | sw | World\wmo\Azeroth\Buildings\Stormwind\Stormwind.wmo | map=Azeroth | mundo=-8900,600 | margen=150 | campo=90 | ruta=ruta_sw.txt
+
+# ciudad_og
+ciudad | og | World\wmo\Kalimdor\Ogrimmar\Ogrimmar.wmo | map=Kalimdor | mundo=1600,-4400 | margen=150 | campo=90 | ruta=ruta_og.txt
+
+# motores
+bucle | piedra | Sound\Creature\ElementalEarth\ElementalEarthLoop.wav
+bucle | molino | Sound\Doodad\WindMillWestFallLoopStand-Speedup.wav
+bucle | tauren | Sound\Doodad\TaurenWindMilRegularlLoop.wav
+bucle | tanque | Sound\Doodad\SteamTankDrive.wav
+bucle | vapor | Sound\Doodad\SteamLoop.wav
+bucle | metro | Sound\Doodad\SubwayLoop.wav
+bucle | cohete | Sound\Spells\Missile\FireMissileLoop.wav
+bucle | tritura | Sound\Creature\GoblinShredder\GoblinShredderLoop.wav
+bucle | tonk | Sound\Creature\SteamTonk\SteamTonk.wav
+bucle | zepelin | Sound\Creature\Zippelin\ZippelinLoop.wav
+bucle | mecha | Sound\Doodad\TorchFireLoop.wav
+bucle | llama | Sound\Doodad\CampFireLargeLoop.wav
+bucle | ascensor | Sound\Doodad\UndeadElevatorMovementLoop.wav
+bucle | luna | Sound\Doodad\MoonWellLightLoop.wav
+bucle | agua | Sound\Creature\WaterElemental\WaterElementalLoop.wav
+bucle | zancudo | Sound\Creature\MechaStrider\MechaStriderLoop.wav
+bucle | arana | Sound\Creature\GnomeSpiderTank\GnomeSpiderTankLoop.wav
+bucle | viento | Sound\Spells\EnvelopingWindLoop.wav

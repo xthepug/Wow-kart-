@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset="utf-8"><title>garaje</title><style>body{margin:0;background:#567;font:12px sans-serif;color:#fff}canvas{display:block}div{position:absolute}</style>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><base href="../">
+<script src="js/util.js"></script><script src="js/wow.js"></script><script src="js/racers.js"></script><script src="js/setups.js"></script>
+<script>
+// Hoja de contactos. ?que=vehiculos | monturas | tiro | corredores | corredoresm, y yaw, cols, h, ids, racer, marcas=0, v (velocidad para la animación).
+(async()=>{ const q=new URLSearchParams(location.search), que=q.get('que')||'vehiculos', yaw=+(q.get('yaw')??.7), rr=q.get('racer')||'thrall';
+ let L={ vehiculos:()=>VEHICLES.map(v=>[v.name,setupFor(rr,{veh:v.id})]), tiro:()=>VEHICLES.map((v,i)=>[v.name,setupFor(rr,{mode:'vm',veh:v.id,mount:MOUNTS[i%MOUNTS.length].id})]), monturas:()=>MOUNTS.map(m=>[m.name,setupFor(rr,{mode:'m',mount:m.id})]), colores:()=>MOUNTS.flatMap(m=>m.skins.map((k,i)=>[m.name+' '+k[2],setupFor(rr,{mode:'m',mount:m.id,skin:i})])),
+  corredores:()=>RACERS.map(r=>[r.name,setupFor(r.id)]), corredoresm:()=>RACERS.map((r,i)=>[r.name,setupFor(r.id,{mode:'m',mount:MOUNTS[i%6].id})]) }[que]();
+ if(q.get('ids')){ const w=q.get('ids').split(','); L=L.filter(([,s])=>w.includes(que.startsWith('corredores')?s.racer:que==='monturas'||que==='colores'?s.mount:s.veh)); }
+ const n=L.length, C=Math.min(+(q.get('cols')||5),n), W=innerWidth, H=Math.ceil(n/C)*(q.get('h')||180), D=+(q.get('d')||15);
+ await WOW.load('core'); await loadSetups(L.map(x=>x[1])); const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(W,H); document.body.append(r.domElement); r.setScissorTest(true); r.autoClear=false; window.M=[];
+ L.forEach(([name,set],i)=>{ const s=new THREE.Scene(); s.background=new THREE.Color(i%2?'#5a6a78':'#4e5d6a'); s.add(new THREE.HemisphereLight('#fff','#665',2)); const l=new THREE.DirectionalLight('#fff',2.4); l.position.set(3,6,5); s.add(l,new THREE.GridHelper(8,8)); const m=makeKartModel(set); M.push(m); m.run(.3,+(q.get('v')||0)); s.add(m.root); if(q.get('marcas')!=='0') for(const w of [...m.wheels,...m.blades]){ const e=new THREE.Mesh(new THREE.TorusGeometry(w.userData.r||1,.04,6,24),new THREE.MeshBasicMaterial({color:'#0f0',depthTest:false})); if(w.userData.ax==='y') e.rotation.x=Math.PI/2; else if(w.userData.ax!=='z') e.rotation.y=Math.PI/2; w.add(e); }
+  const w=W/C,h=H/Math.ceil(n/C),c=new THREE.PerspectiveCamera(30,w/h,.1,100), x=i%C*w, y=Math.floor(i/C)*h; c.position.set(Math.sin(yaw)*D,+(q.get('cy')||5),Math.cos(yaw)*D); c.lookAt(0,1.9,que==='tiro'?2:0); r.setViewport(x,H-y-h,w,h); r.setScissor(x,H-y-h,w,h); r.clear(); r.render(s,c); const t=document.createElement('div'); t.style.cssText=`left:${x+4}px;top:${y+2}px`; t.textContent=name; document.body.append(t); }); document.title='listo'; })();
+</script>
