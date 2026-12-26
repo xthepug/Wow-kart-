@@ -179,5 +179,5 @@ const TRACKS = [
 ];
 // Punto de partida para los circuitos de los jugadores: aspecto de una zona sin su trazado.
 // Paquete que necesita un circuito: el de su zona.
-const loadTrack = t => Promise.all([WOW.load(t.zone || t.id), t.city && WOW.load('ciudad_' + t.city)]);
+const loadTrack = t => Promise.all([PUB_READY, WOW.load(t.zone || t.id), t.city && WOW.load('ciudad_' + t.city)]);
 const findTrack = id => TRACKS.find(t => t.id === id) || Customs.get(id);

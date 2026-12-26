@@ -4,7 +4,7 @@ class Track {
     this.wide = def.wide || 1; setWidth(this.wide);
     this.def = def; this.scene = scene; this.mirror = mirror; this.absent = absent; this.zone = def.zone || def.id; this.solids = [];
     this.animated = []; this.actors = []; this.time = 0; this.R = rng(def.seed);
-    this.buildPath(); this.placeFeatures(); this.buildSky(); this.buildRoad(); this.buildTerrain(); this.buildFeatures(); this.buildDecor(); this.buildCrowd();
+    this.buildPath(); this.placeFeatures(); this.buildSky(); this.buildRoad(); this.buildTerrain(); this.buildFeatures(); this.buildDecor(); this.buildCrowd(); this.party = racingDecor(this);
   }
 
   buildPath() {
