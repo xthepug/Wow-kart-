@@ -1,6 +1,6 @@
 // Simulación de carrera: física, rivales, objetos, efectos y cámara.
 const SAMPLE = STEP;
-const BOX_BACK = 1.5;      // segundos que tarda en volver un cofre de objetos
+const BOX_BACK = .6;       // segundos que tarda en volver un cofre de objetos
 const GHOST = new THREE.MeshStandardMaterial({ color: '#8fd0e0', emissive: '#2f7088', emissiveIntensity: .6, transparent: true, opacity: .4, depthWrite: false });
 
 const LEVELS = {
@@ -77,9 +77,9 @@ class Race {
     const def = findTrack(opt.track); this.grav = opt.mutator === 'gravedad' ? 17 : 34; this.strikes = []; this.massT = 0;
     this.track = new (def.city ? CityTrack : Track)(opt.mutator === 'peligros' ? { ...def, obst: [...def.obst || [], ...EXTRA_DANGER] } : def, this.scene, opt.mirror, RACERS.filter(r => !r.boss && !r.pack && !opt.grid.some(e => e.setup.racer === r.id)).map(r => r.id));
     if (opt.mutator === 'niebla') { this.scene.fog.near = 20; this.scene.fog.far = 170; }
-    this.fx = this.track.fx = new Particles(this.scene); this.time = 0; this.count = 3.6; this.state = 'count'; this.karts = []; this.shots = []; this.traps = []; this.vines = []; this.auto = false; this.shake = 0; this.input = {}; this.gasAt = null; this.order = [];
+    this.fx = this.track.fx = new Particles(this.scene, 2600); this.time = 0; this.count = 3.6; this.state = 'count'; this.karts = []; this.shots = []; this.traps = []; this.vines = []; this.auto = false; this.shake = 0; this.input = {}; this.gasAt = null; this.order = [];
     opt.grid.forEach((e, n) => {
-      const k = new Kart(e), prog = this.track.N - 4 - n * 1.7, lat = this.track.fit(prog, n % 2 ? 4.5 : -4.5, 1.6), p = this.track.point(prog, lat);
+      const k = new Kart(e), prog = this.track.N - 4 - n * 1.7, lat = this.track.fit(prog, (n % 2 ? 4.5 : -4.5) * this.track.wide, 1.6), p = this.track.point(prog, lat);
       Object.assign(k, { x: p.x, y: p.y, z: p.z, h: p.a, mv: p.a, i: Math.floor(prog), prog, lat, lane: lat, skill: LEVELS[opt.level].skill + (opt.extra || 0) + (opt.mutator === 'furia' ? .02 : 0) - n * .006 + .02, seed: Math.random() * 9 });
       this.scene.add(k.model.root); this.karts.push(k); if (k.isPlayer) this.player = k; else if (k.human) k.model.root.add(this.label(k.name));
     });
@@ -290,7 +290,7 @@ class Race {
   // ---------- Rivales ----------
   think(k, dt) {
     const T = this.track, N = T.N, look = 4 + Math.max(0, k.v) * .17;
-    if ((k.laneT -= dt) < 0) { k.laneT = 1.5 + Math.random() * 2.5; k.lane = (Math.random() - .5) * 13; const row = T.itemRows.find(i => { const d = (i - k.i + N) % N; return d > 3 && d < 45; }); if (row !== undefined && !k.item) k.lane = T.slot(row, Math.floor(Math.random() * 5)); }
+    if ((k.laneT -= dt) < 0) { k.laneT = 1.5 + Math.random() * 2.5; k.lane = (Math.random() - .5) * 13 * T.wide; const row = T.itemRows.find(i => { const d = (i - k.i + N) % N; return d > 3 && d < 45; }); if (row !== undefined && !k.item) k.lane = T.slot(row, Math.floor(Math.random() * T.per)); }
     let lane = this.dodgeLane(k, T.fit(k.prog + look, k.lane + T.curv[(k.i + 10) % N] * 190, 2)); lane = T.fit(k.prog + look, lane, 1); if (k.blind > 0) lane += Math.sin(this.time * 2.3 + k.seed) * 8;
     const t = T.point(k.prog + look, lane), diff = wrapA(Math.atan2(t.x - k.x, t.z - k.z) - k.h);
     let c = 0; for (let j = 0; j < 14; j++) c = Math.max(c, Math.abs(T.curv[(k.i + j) % N]));
@@ -406,7 +406,8 @@ class Race {
   effects(k, off, dt) {
     const s = Math.sin(k.h), c = Math.cos(k.h), r = () => Math.random() - .5, near = Math.abs(k.x - this.player.x) + Math.abs(k.z - this.player.z) < 140; if (!near || k.air) return;
     if (k.drift) { const col = ['#fff6e0', '#5ff2d6', '#ffb52e', '#ff5fb0'][k.tier]; for (const q of [1.2, -1.2]) this.fx.emit(k.x - s * 1.6 + c * q, k.y + .3, k.z - c * 1.6 - s * q, r() * 6, 2 + Math.random() * 4, r() * 6, col, k.tier ? .55 : .35, .3, -9); }
-    if (k.boost > 0 || k.pull > 0 || k.rage > 0 || k.rocket > 0) for (let n = 0; n < 2; n++) this.fx.emit(k.x - s * 2.4 + r(), k.y + 1.2, k.z - c * 2.4 + r(), -s * 9 + r() * 3, r() * 2 + 1, -c * 9 + r() * 3, Math.random() < .5 ? '#ffcf5c' : '#ff7a3c', .95, .3);
+    if (k.boost > 0 || k.pull > 0 || k.rage > 0 || k.rocket > 0) for (let n = 0; n < 2; n++) this.fx.emit(k.x - s * 2.4 + r(), k.y + 1.2, k.z - c * 2.4 + r(), -s * 9 + r() * 3, r() * 2 + 1, -c * 9 + r() * 3, pick(flameOf(k.model.look)), .95, .3);
+    if (k.v > 10 && k.sheep <= 0) trailFx(this.fx, k.model.look, k, s, c);
     // Estelas de viento al ir a rebufo.
     if (k.drafting && k.draft > .15 && Math.random() < k.draft * .9) { const q = Math.random() < .5 ? 1.9 : -1.9; this.fx.emit(k.x + s * 3 + c * q, k.y + .8 + Math.random() * 2.4, k.z + c * 3 - s * q, -s * 26, 0, -c * 26, '#dff4ff', .28 + k.draft * .22, .32); }
     if (off && k.v > 12 && Math.random() < .6) this.fx.emit(k.x - s * 1.8 + r() * 2, k.y + .4, k.z - c * 1.8 + r() * 2, r() * 3, 2, r() * 3, this.track.def.shoulder, 1.1, .5);

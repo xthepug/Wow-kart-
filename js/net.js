@@ -1,7 +1,7 @@
 // Partidas privadas entre navegadores (WebRTC con PeerJS). Quien crea la sala ejecuta la carrera en su ordenador;
 // el servicio público de PeerJS solo pone en contacto a los jugadores con el código.
 const NET = {
-  lib: 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js', prefix: 'azeroth-kart-1-', version: 2, max: 8, abc: 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789',
+  lib: 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js', prefix: 'azeroth-kart-1-', version: 5, max: 8, abc: 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789',
   // Si algunos amigos no logran conectar, añade aquí un servidor TURN propio: { urls: 'turn:...', username: '...', credential: '...' }.
   ice: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }],
 };

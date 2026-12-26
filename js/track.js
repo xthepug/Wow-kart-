@@ -1,6 +1,7 @@
 // Construye un circuito jugable: trazado, terreno, decorado y peligros.
 class Track {
   constructor(def, scene, mirror = false, absent = []) {
+    this.wide = def.wide || 1; setWidth(this.wide);
     this.def = def; this.scene = scene; this.mirror = mirror; this.absent = absent; this.zone = def.zone || def.id; this.solids = [];
     this.animated = []; this.actors = []; this.time = 0; this.R = rng(def.seed);
     this.buildPath(); this.placeFeatures(); this.buildSky(); this.buildRoad(); this.buildTerrain(); this.buildFeatures(); this.buildDecor(); this.buildCrowd();
@@ -35,13 +36,14 @@ class Track {
   }
 
   at(i) { return this.p[((Math.floor(i) % this.N) + this.N) % this.N]; }
-  // Hasta dónde se puede ir a cada lado (en las ciudades cambia con la calle) y altura del suelo en ese punto.
+  // Hasta dónde se puede ir a cada lado y altura del suelo en ese punto.
   lim() { return EDGE - 1.6; }
   fit(prog, lat, m = 0) { const a = Math.min(HALF, this.lim(prog, 1)) - m, b = m - Math.min(HALF, this.lim(prog, -1)); return a < b ? (a + b) / 2 : clamp(lat, b, a); }
   high(i) { return this.at(i).y; }
   offroad(lat) { return Math.abs(lat) > HALF + .5; }
-  // Sitio de cada uno de los cinco cofres de una fila.
-  slot(i, j) { return this.fit(i, (j - 2) * Math.min(4, (this.lim(i, 1) + this.lim(i, -1) - 3) / 4), 1.5); }
+  // Cofres por fila (más en las calles anchas) y sitio de cada uno.
+  get per() { return this.wide > 1 ? 7 : 5; }
+  slot(i, j) { const n = this.per - 1, mid = (Math.min(HALF, this.lim(i, 1)) - Math.min(HALF, this.lim(i, -1))) / 2 * (this.wide > 1); return this.fit(i, mid + (j - n / 2) * Math.min(4 * this.wide, (this.lim(i, 1) + this.lim(i, -1) - 3) / n), 1.5); }
   // Punto a una distancia fraccionaria y desplazamiento lateral.
   point(prog, lat = 0) {
     const a = this.at(prog), b = this.at(prog + 1), f = prog - Math.floor(prog);
@@ -67,9 +69,9 @@ class Track {
   }
 
   placeFeatures() {
-    const used = [], snap = f => {
+    const used = [], snap = (f, reach = 28) => {
       const c = Math.round(f * this.N); let best = c, score = 1e9;
-      for (let j = -28; j <= 28; j++) {
+      for (let j = -reach; j <= reach; j++) {
         const i = (c + j + this.N) % this.N; let k = 0; for (let q = -2; q < 9; q++) k = Math.max(k, Math.abs(this.curv[(i + q + this.N) % this.N]));
         const near = used.some(u => Math.abs(u - i) < 15) || i < 12 || i > this.N - 25, s = k * 100 + Math.abs(j) * .012 + (near ? 50 : 0);
         if (s < score) { score = s; best = i; }
@@ -77,12 +79,12 @@ class Track {
       used.push(best); return best;
     };
     // Un elemento es una fracción de vuelta o [fracción, lateral]. En los circuitos de jugadores (exact) se queda justo donde se puso.
-    const R = this.R, d = this.def, at = f => { const v = Array.isArray(f) ? f[0] : f; return d.exact ? ((Math.round(v * this.N) % this.N) + this.N) % this.N : snap(v); }, side = (f, l) => Array.isArray(f) && f.length > 1 ? f[1] * (this.mirror ? -1 : 1) : l;
+    const R = this.R, d = this.def, at = (f, reach) => { const v = Array.isArray(f) ? f[0] : f; return d.exact ? ((Math.round(v * this.N) % this.N) + this.N) % this.N : snap(v, reach); }, side = (f, l) => Array.isArray(f) && f.length > 1 ? f[1] * (this.mirror ? -1 : 1) : l;
     this.ramps = d.ramps.map(f => ({ i: at(f), lat: side(f, (R() - .5) * 6) }));
     this.boosts = d.boosts.map((f, n) => ({ i: at(f), lat: side(f, (n % 2 ? 1 : -1) * (3 + R() * 3)) }));
-    this.itemRows = d.items.map(at);
+    this.itemRows = d.items.map(f => at(f, d.city ? 12 : 28)); // En las ciudades hay muchas filas: se mueven poco para quedar repartidas.
     this.hazards = (d.hazards || []).map((f, n) => ({ kind: 'bestia', i: at(f), w: .8 + n * .2, ph: n * 2 }));
-    (d.obst || []).forEach(([kind, f, lat], n) => { if (OBSTACLES[kind]) this.hazards.push({ kind, i: at(f), w: .8 + (n % 3) * .2, ph: n * 1.7 + 1, ...(lat === undefined ? {} : { lat: this.mirror ? -lat : lat }) }); });
+    (d.obst || []).forEach(([kind, f, lat], n) => { if (OBSTACLES[kind] && (d.foe || !OBSTACLES[kind].city)) this.hazards.push({ kind, i: at(f), w: .8 + (n % 3) * .2, ph: n * 1.7 + 1, ...(lat === undefined ? {} : { lat: this.mirror ? -lat : lat }) }); });
   }
 
   buildSky() {
@@ -127,7 +129,7 @@ class Track {
         ${road ? `float a=abs(vM.x)+(n-.5)*2.6; vec3 c=mix(d,g,smoothstep(${(EDGE - 2).toFixed(1)},${(EDGE + 3).toFixed(1)},a)); vec3 r=texture2D(tR,vec2(vM.x/6.,vM.y)).rgb; c=mix(r*(.92+.16*n),c*mix(.72,1.,smoothstep(${HALF - .2},${HALF + 2.5},a)),smoothstep(${HALF - .7},${HALF + .5},a));`
         : 'vec3 c=mix(g,d,clamp(vM.x+smoothstep(.52,.66,big)*.8,0.,1.)); c=mix(c,texture2D(tK,vec2(vP.x+vP.z,vP.y*1.4)/14.).rgb,vM.y); c=mix(c,vec3(.9,.25,.05),vM.z);'}
         diffuseColor.rgb*=c*(.8+.4*big);`);
-    }; m.customProgramCacheKey = () => 'soil' + road; return m;
+    }; m.customProgramCacheKey = () => 'soil' + road + HALF; return m;
   }
 
   buildRoad() {
@@ -174,8 +176,13 @@ class Track {
     g.setAttribute('mixer', new THREE.BufferAttribute(mix, 3)); const m = new THREE.Mesh(g, this.soil(false)); m.receiveShadow = true; this.scene.add(m); this.bounds = [x0, x1, z0, z1];
   }
 
+  // Las listas largas se reparten por zonas del circuito: así solo se dibujan las que caen a la vista.
   instances(id, list, shadow = true) {
-    if (!list.length || !WOW.models[id]) return; const m = new THREE.InstancedMesh(WOW.geometry(id), WOW.materials(id), list.length), o = new THREE.Object3D();
+    if (!list.length || !WOW.models[id]) return;
+    if (list.length > 24) { const G = new Map(); for (const t of list) { const k = Math.floor(t.x / 170) + ',' + Math.floor(t.z / 170); G.has(k) ? G.get(k).push(t) : G.set(k, [t]); } for (const g of G.values()) for (let i = 0; i < g.length; i += 400) this.batch(id, g.slice(i, i + 400), shadow); } else this.batch(id, list, shadow);
+  }
+  batch(id, list, shadow) {
+    const m = new THREE.InstancedMesh(WOW.geometry(id), WOW.materials(id), list.length), o = new THREE.Object3D();
     list.forEach((t, i) => { o.position.set(t.x, t.y, t.z); o.rotation.set(t.rx || 0, t.ry || 0, t.rz || 0, 'YXZ'); o.scale.set(t.sx || t.s, t.sy || t.s, t.sz || t.s); o.updateMatrix(); m.setMatrixAt(i, o.matrix); });
     m.castShadow = shadow; m.receiveShadow = true; m.computeBoundingSphere(); this.scene.add(m);
   }
@@ -196,8 +203,8 @@ class Track {
       this.instances('barrel', [L1, R1].map((q, i) => ({ x: q.x, y: q.y, z: q.z, s: 2.6, ry: i })));
     }
     // Cofres con objetos
-    this.boxes = []; for (const i of this.itemRows) for (let k = 0; k < 5; k++) { const c = this.point(i, this.slot(i, k)), m = new THREE.Group(), b = WOW.mesh('chest'); b.scale.setScalar(2.5); b.position.y = -1; m.add(b, halo('#ffd060', 5)); m.position.set(c.x, c.y + 1.9, c.z); this.scene.add(m); this.boxes.push({ m, x: c.x, z: c.z, i, off: 0 }); }
-    this.animated.push(t => { for (const b of this.boxes) { b.m.visible = b.off <= 0; b.m.rotation.y = t * 1.6 + b.i; } });
+    this.boxes = []; for (const i of this.itemRows) for (let k = 0; k < this.per; k++) { const c = this.point(i, this.slot(i, k)), m = new THREE.Group(), b = WOW.mesh('chest'); b.scale.setScalar(2.5); b.position.y = -1; m.add(b, halo('#ffd060', 5)); m.position.set(c.x, c.y + 1.9, c.z); this.scene.add(m); this.boxes.push({ m, x: c.x, z: c.z, i, off: 0 }); }
+    this.animated.push(t => { for (const b of this.boxes) { b.m.visible = b.off <= 0 && (!this.eye || (b.x - this.eye.x) ** 2 + (b.z - this.eye.z) ** 2 < 90000); b.m.rotation.y = t * 1.6 + b.i; } });
     for (const h of this.hazards) { OBSTACLES[h.kind].make(this, h); h.tick?.(0); }
     this.animated.push(t => { for (const h of this.hazards) h.tick?.(t); });
   }
@@ -212,13 +219,15 @@ class Track {
 
   buildDecor() {
     const d = this.def; this.taken = [];
+    // Puertas que cruzan la calzada [modelo, fracción, ancho, alto, fondo]: se aparta el sitio que ocupan a los lados.
+    for (const [id, f, sx] of d.gates || []) { const q = this.at(f * this.N), w = WOW.info(id).box[1][0] * sx; for (let l = EDGE + 6; l < w; l += 14) for (const s of [1, -1]) this.taken.push({ x: q.x + q.nx * l * s, z: q.z + q.nz * l * s, r: 14 }); }
     // Edificios: si el sitio pisa otro tramo, prueba al otro lado y más lejos.
     for (const [id, f, s, dist, sc, ry = 0] of d.marks) { if (!WOW.models[id]) continue; const i = WOW.info(id), b = WOW.geometry(id); b.boundingSphere || b.computeBoundingSphere(); const q = this.at(f * this.N), r = dist * .8;
       for (const [sd, ex] of [[s, 0], [-s, 0], [s, 14], [-s, 14], [s, 30], [-s, 30]]) { const l = (EDGE + dist + ex) * sd * (this.mirror ? -1 : 1), x = q.x + q.nx * l, z = q.z + q.nz * l, g = this.groundAt(x, z); if (g.d < EDGE + dist - 3 || this.taken.some(t => (t.x - x) ** 2 + (t.z - z) ** 2 < (t.r + r) ** 2)) continue; this.taken.push({ x, z, r }); this.instances(id, [{ x, y: Math.max(g.y, -1) - .3, z, s: sc, ry: q.a + ry + (sd > 0 ? 0 : Math.PI) }]); break; } }
-    // Calles: edificios pegados a ambos lados entre dos fracciones de vuelta [modelos, desde, hasta, separación, distancia, escala, giro].
-    for (const [ids, f0, f1, step, dist, sc, ry = 0] of d.street || []) { let n = 0; const L = {}; for (let i = f0 * this.N; i < f1 * this.N; i += step) for (const s of [1, -1]) { const q = this.at(i + (s < 0 ? step / 2 : 0)), l = (EDGE + dist) * s, x = q.x + q.nx * l, z = q.z + q.nz * l, r = dist * .72, g = this.groundAt(x, z); if (g.d < EDGE + dist - 3 || this.taken.some(t => (t.x - x) ** 2 + (t.z - z) ** 2 < (t.r + r) ** 2)) continue; this.taken.push({ x, z, r }); const id = ids[n++ % ids.length]; (L[id] ||= []).push({ x, y: Math.min(...[[0, 0], [9, 0], [-9, 0], [0, 9], [0, -9]].map(([a, b]) => this.groundAt(x + a, z + b).y)) + .6, z, s: sc, ry: q.a + ry + (s > 0 ? 0 : Math.PI) }); } for (const id in L) this.instances(id, L[id]); }
+    // Calles: edificios pegados a ambos lados entre dos fracciones de vuelta [modelos, desde, hasta, separación, distancia, escala, giro, radio que ocupan].
+    for (const [ids, f0, f1, step, dist, sc, ry = 0, r = dist * .72] of d.street || []) { let n = 0; const L = {}; for (let i = f0 * this.N; i < f1 * this.N; i += step) for (const s of [1, -1]) { const q = this.at(i + (s < 0 ? step / 2 : 0)), l = (EDGE + dist) * s, x = q.x + q.nx * l, z = q.z + q.nz * l, g = this.groundAt(x, z); if (g.d < EDGE + dist - 3 || this.taken.some(t => (t.x - x) ** 2 + (t.z - z) ** 2 < (t.r + r) ** 2)) continue; this.taken.push({ x, z, r }); const id = ids[n++ % ids.length]; (L[id] ||= []).push({ x, y: Math.min(...[[0, 0], [9, 0], [-9, 0], [0, 9], [0, -9]].map(([a, b]) => this.groundAt(x + a, z + b).y)) + .6, z, s: sc, ry: q.a + ry + (s > 0 ? 0 : Math.PI) }); } for (const id in L) this.instances(id, L[id]); }
     for (const [id, f, dist, sc] of d.pairs) this.instances(id, [1, -1].map(s => { const q = this.at(f * this.N), l = (EDGE + dist + .8) * s; return { x: q.x + q.nx * l, y: q.y - .1, z: q.z + q.nz * l, s: sc, ry: q.a + Math.PI }; }).filter(() => sc));
-    for (const [id, f, sx, sy] of [['flag', 0, 4.4, 2.6]]) { const q = this.at(f * this.N); this.instances(id, [{ x: q.x, y: q.y - .2, z: q.z, ry: q.a, sx, sy, sz: 2.4 }]); }
+    for (const [id, f, sx, sy, sz = 2.4] of [['flag', 0, 4.4 * (EDGE + .5) / 17.5, 2.6 * (this.wide > 1 ? 1.4 : 1)], ...d.gates || []]) { const q = this.at(f * this.N); this.instances(id, [{ x: q.x, y: q.y - .2, z: q.z, ry: q.a, sx, sy, sz }]); }
     // Costillares que se arquean sobre la pista.
     for (const [id, f, n] of d.ribs || []) this.instances(id, Array.from({ length: n * 2 }, (_, j) => { const s = j % 2 ? 1 : -1, q = this.at(f * this.N + (j >> 1) * 4), l = (EDGE + 11) * s; return { x: q.x + q.nx * l, y: q.y - 2, z: q.z + q.nz * l, s: 1.5, ry: Math.atan2(q.nx * s, q.nz * s) + Math.PI }; }));
     if (d.lamp) { const [id, s, step] = d.lamp, L = []; for (let i = step / 2; i < this.N - 4; i += step) { const o = (i / step | 0) % 2 ? 1 : -1, q = this.at(i), l = (EDGE + 1.3) * o; L.push({ x: q.x + q.nx * l, y: q.y, z: q.z + q.nz * l, s, ry: Math.atan2(-q.nz * -o, q.nx * -o) }); } this.instances(id, L); }

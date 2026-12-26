@@ -585,7 +585,9 @@ name = "wow-kart-export"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "benilla-blp",
  "benilla-formats",
+ "flate2",
  "image",
  "serde_json",
 ]

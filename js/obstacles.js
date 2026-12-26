@@ -34,7 +34,7 @@ const OBSTACLES = {
   } },
   pinchos: { name: 'Trampa de pinchos', text: 'Tres placas que suben por turnos', make(T, h) {
     const cone = new THREE.ConeGeometry(.42, 2.5, 6), metal = lambert('#b9b4a8'), plate = lambert('#3d3630');
-    h.pts = [-7.4, 0, 7.4].map((lat, n) => { const p = { r: 3.7, eff: 'hit', n }, g = new THREE.Group(), b = box(7, .16, 6, plate), I = new THREE.InstancedMesh(cone, metal, 20), o = new THREE.Object3D(); T.put(p, h.i, lat); for (let i = 0; i < 20; i++) { o.position.set((i % 5) * 1.35 - 2.7, 0, Math.floor(i / 5) * 1.5 - 2.25); o.updateMatrix(); I.setMatrixAt(i, o.matrix); } I.castShadow = true; b.position.y = .06; g.add(b, I); g.position.set(p.x, p.y, p.z); g.rotation.set(-Math.atan(T.at(h.i).slope), T.at(h.i).a, 0, 'YXZ'); T.scene.add(g); p.m = I; return p; });
+    h.pts = (T.wide > 1 ? [-14.8, -7.4, 0, 7.4, 14.8] : [-7.4, 0, 7.4]).map((lat, n) => { const p = { r: 3.7, eff: 'hit', n }, g = new THREE.Group(), b = box(7, .16, 6, plate), I = new THREE.InstancedMesh(cone, metal, 20), o = new THREE.Object3D(); T.put(p, h.i, lat); for (let i = 0; i < 20; i++) { o.position.set((i % 5) * 1.35 - 2.7, 0, Math.floor(i / 5) * 1.5 - 2.25); o.updateMatrix(); I.setMatrixAt(i, o.matrix); } I.castShadow = true; b.position.y = .06; g.add(b, I); g.position.set(p.x, p.y, p.z); g.rotation.set(-Math.atan(T.at(h.i).slope), T.at(h.i).a, 0, 'YXZ'); T.scene.add(g); p.m = I; return p; });
     h.tick = t => { for (const p of h.pts) { const u = (t * .36 + h.ph * .2 + p.n / 3) % 1; p.on = u > .62; p.soon = u > .45; p.m.position.y = p.on ? 1.2 * Math.min(1, (u - .62) * 16) * Math.min(1, (1 - u) * 12) : p.soon ? -.85 : -1.3; } };
   } },
   torbellino: { name: 'Torbellino', text: 'Vaga por la pista y te levanta', make(T, h) {

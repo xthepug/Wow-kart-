@@ -2,7 +2,7 @@
 // n rivales con equipamientos variados; el jefe ocupa la última plaza con el suyo. Como mucho tres monturas distintas por carrera, para no cargar de más.
 function rivals(n, taken, boss) {
   const who = shuffle(RACERS.filter(r => !taken.includes(r.id) && r.id !== boss && (!r.boss || Unlocks.owned('r', r.id)))).slice(0, n - (boss ? 1 : 0)), herd = shuffle([...MOUNTS]).slice(0, 3);
-  const list = who.map(r => { const u = Math.random(), M = pick(herd); return setupFor(r.id, { mode: u < .55 ? 'v' : u < .78 ? 'vm' : 'm', veh: Math.random() < .6 ? r.veh : pick(VEHICLES.filter(v => !v.boss)).id, mount: M.id, skin: Math.floor(Math.random() * M.skins.length) }); });
+  const list = who.map(r => { const u = Math.random(), M = pick(herd); return setupFor(r.id, { form: Math.floor(Math.random() * 2), mode: u < .55 ? 'v' : u < .78 ? 'vm' : 'm', veh: Math.random() < .6 ? r.veh : pick(VEHICLES.filter(v => !v.boss)).id, mount: M.id, skin: Math.floor(Math.random() * M.skins.length), look: Cos.random(r.id) }); });
   return boss ? [...list, setupFor(boss)] : list;
 }
 
@@ -22,7 +22,7 @@ const Rogue = {
   goto(screen) { S.run.at = screen; this.save(); go(screen); },
   save() { store.set('run', S.run); },
   saved() { const r = store.get('run', null); return r && Array.isArray(r.rows) && r.rows.length === BOSSES.length * STAGES.length && r.rows.flat().every(n => !n.track || TRACKS.some(t => t.id === n.track)) && Object.keys(r.own || {}).every(relic) ? r : null; },
-  resume() { const r = this.saved(); if (!r) return; S.run = r; S.mode = 'run'; S.setup = setupFor(r.setup?.racer, r.setup || {}); r.at === 'after' ? this.after() : go(['map', 'brief', 'reward', 'shop', 'camp', 'event'].includes(r.at) ? r.at : 'map'); },
+  resume() { const r = this.saved(); if (!r) return; S.run = r; S.mode = 'run'; S.setup = Cos.dress(setupFor(r.setup?.racer, r.setup || {})); r.at === 'after' ? this.after() : go(['map', 'brief', 'reward', 'shop', 'camp', 'event'].includes(r.at) ? r.at : 'map'); },
   act: (row = Math.max(0, S.run.row)) => Math.min(BOSSES.length - 1, Math.floor(row / STAGES.length)),
   node: () => S.run.rows[S.run.row][S.run.col],
   open(row, col) { const r = S.run; if (row !== r.row + 1) return false; if (r.row < 0) return true; const a = r.rows[r.row].length, b = r.rows[row].length; if (a === 1 || b === 1) return true; return Math.abs(col / (b - 1) - r.col / (a - 1)) <= .5; },

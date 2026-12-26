@@ -32,7 +32,7 @@ pub fn ciudad(pk: &mut Pack, c: &mut Chain, id: &str, path: &str, opt: &HashMap<
         }
         let subs: Vec<_> = wmo_group_submeshes(&gb, &root)?; if subs.is_empty() { continue; } let inner = subs.iter().all(|s| s.interior); if inner && away > num("dentro", 12.) { continue; }
         for q in 0..3 { lo[q] = lo[q].min(a[q].min(b[q])); hi[q] = hi[q].max(a[q].max(b[q])); }
-        let name = format!("{id}_{g:03}"); write_model(pk, c, &name, subs.into_iter().map(|sub| Extra { sub, tex: None, alts: vec![] }).collect(), Look { bytes: None, clips: vec![] })?;
+        let name = format!("{id}_{g:03}"); write_model(pk, c, &name, subs.into_iter().map(|sub| Extra { sub, tex: None, alts: vec![] }).collect(), Look { rig: None, names: vec![] })?;
         groups.push(json!([name, inner as u8]));
     }
     // Adornos: los del conjunto 0 y los del que se pida.
@@ -86,10 +86,10 @@ pub fn ciudad(pk: &mut Pack, c: &mut Chain, id: &str, path: &str, opt: &HashMap<
         let Ok(subs) = load_m2_mesh(c, &p) else { eprintln!("  adorno {p}: no se lee"); continue };
         // Lo pequeño solo se ve de cerca.
         let r = subs.iter().flat_map(|s| s.positions.iter()).map(|q| (q[0] * q[0] + q[1] * q[1] + q[2] * q[2]).sqrt()).fold(0f32, f32::max);
-        let v: Vec<f32> = v.chunks(8).filter(|o| ruta.is_empty() || gap([o[0], o[1], o[2]], [o[0], o[1], o[2]]) < 14. + r * o[7] * 14.).flatten().copied().collect(); if v.is_empty() { continue; } let r = write_model(pk, c, &name, subs.into_iter().map(|sub| Extra { sub, tex: None, alts: vec![] }).collect(), Look { bytes: None, clips: vec![] }); if r.is_err() || !pk.models.contains_key(&name) { continue; }
+        let v: Vec<f32> = v.chunks(8).filter(|o| ruta.is_empty() || gap([o[0], o[1], o[2]], [o[0], o[1], o[2]]) < 14. + r * o[7] * 14.).flatten().copied().collect(); if v.is_empty() { continue; } let r = write_model(pk, c, &name, subs.into_iter().map(|sub| Extra { sub, tex: None, alts: vec![] }).collect(), Look { rig: None, names: vec![] }); if r.is_err() || !pk.models.contains_key(&name) { continue; }
         places.insert(name, json!({ "p": p, "n": v.len() / 8, "at": pk.f32s(v) })); }
     let ws = world.iter().map(|w| w[0].as_str().unwrap().to_string()).collect::<std::collections::BTreeSet<_>>(); let mut wn = HashMap::new();
-    for (i, p) in ws.into_iter().enumerate() { if ban.iter().any(|b| p.contains(b.as_str())) { continue; } let name = format!("{id}_w{i}"); let Ok(s) = load_wmo(c, &p) else { continue }; write_model(pk, c, &name, s.into_iter().filter(|s| !s.interior).map(|sub| Extra { sub, tex: None, alts: vec![] }).collect(), Look { bytes: None, clips: vec![] })?; if pk.models.contains_key(&name) { wn.insert(p, name); } }
+    for (i, p) in ws.into_iter().enumerate() { if ban.iter().any(|b| p.contains(b.as_str())) { continue; } let name = format!("{id}_w{i}"); let Ok(s) = load_wmo(c, &p) else { continue }; write_model(pk, c, &name, s.into_iter().filter(|s| !s.interior).map(|sub| Extra { sub, tex: None, alts: vec![] }).collect(), Look { rig: None, names: vec![] })?; if pk.models.contains_key(&name) { wn.insert(p, name); } }
     let world: Vec<Value> = world.into_iter().filter_map(|w| wn.get(w[0].as_str().unwrap()).map(|n| json!([n, w[1], w[2], w[3], w[4], w[0]]))).collect();
     pk.city.insert("groups".into(), json!(groups)); pk.city.insert("water".into(), json!(water)); pk.city.insert("props".into(), places.into()); pk.city.insert("world".into(), json!(world)); Ok(())
 }

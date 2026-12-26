@@ -1,7 +1,8 @@
 // Constantes de la pista y utilidades compartidas.
-const HALF = 11;        // semiancho de la calzada
+let HALF = 11;          // semiancho de la calzada (setWidth lo cambia en los circuitos anchos)
 const SHOULDER = 6;     // arcén lento antes de la valla
-const EDGE = HALF + SHOULDER;
+let EDGE = HALF + SHOULDER;
+const setWidth = (w = 1) => { HALF = 11 * w; EDGE = HALF + SHOULDER; };
 const STEP = 3;         // metros entre muestras
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };

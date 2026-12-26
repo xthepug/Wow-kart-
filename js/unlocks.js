@@ -22,7 +22,7 @@ const Unlocks = {
   code(t) {
     const c = String(t).toUpperCase().replace(/[^A-Z]/g, '');
     if (c === 'MRGLGLGL') { store.set('dev', !this.dev()); return this.dev() ? 'Todo desbloqueado. Repite el código para volver a tu progreso.' : 'Código desactivado. Tu progreso sigue intacto.'; }
-    if (c === 'ORODEAZEROTH') { const m = Rogue.meta(); m.esencia += 500; store.set('meta', m); return `Recibes 500 de esencia. Tienes ${m.esencia}.`; }
+    if (c === 'ORODEAZEROTH') { const m = Rogue.meta(); m.esencia += 500; store.set('meta', m); Vales.add(100); return `Recibes 500 de esencia y 100 vales de la Feria. Tienes ${m.esencia} de esencia.`; }
     return null;
   },
 };

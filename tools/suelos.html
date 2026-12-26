@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset="utf-8"><base href="../"><style>body{margin:0;background:#222;color:#fff;font:10px sans-serif;display:flex;flex-wrap:wrap}figure{margin:1px;width:104px}canvas{width:104px;height:88px;display:block}</style>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script src="js/wow.js"></script>
+<script>
+// Hoja con las imágenes sueltas de un paquete (texturas de suelo): suelos.html?pack=elwynn
+(async () => { await WOW.load(new URLSearchParams(location.search).get('pack')); for (const [k, i] of Object.entries(WOW.images)) { const f = document.createElement('figure'), c = document.createElement('canvas'); c.width = i.width; c.height = i.height; c.getContext('2d').drawImage(i, 0, 0); f.append(c, k); document.body.append(f); } document.title = 'listo'; })();
+</script>

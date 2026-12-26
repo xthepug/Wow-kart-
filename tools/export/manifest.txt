@@ -1,11 +1,12 @@
 ; Qué se saca del cliente de WoW. Cada bloque '# nombre' acaba en assets/nombre.js.
+; Las líneas 'mod' salen del cliente moderno (retail): hace falta la variable WOW_RETAIL con la carpeta de instalación, por ejemplo E:\blizzard\World of Warcraft.
 
 # core
 m2 | trap | World/Goober/G_FrostTrap.m2
 m2 | iceblock | World/Goober/G_IceBlock.m2
 m2 | icespike | World/Kalimdor/Winterspring/PassiveDoodads/Rocks/WinterSpringRock08.m2
 m2 | crow | Creature/StormCrow/StormCrow.m2 | tex=Creature/StormCrow/StormCrowSkin.blp | clips=fly:5,stand:0
-display | sheep | 856 | clips=run:5,stand:0
+mod | sheep | 856 | clips=run:5,stand:0
 tex | pedestal | Tileset/Elwynn/ElwynnCobbleStoneBase.blp
 icon | bg | Interface/Glues/LoadingScreens/LoadScreenEasternKingdom.blp
 icon | bg2 | Interface/Glues/LoadingScreens/LoadScreenKalimdor.blp
@@ -64,24 +65,24 @@ copy | mus/invierno.mp3 | Sound/Music/ZoneMusic/Mountain/DayMountain02.mp3
 copy | mus/peste.mp3 | Sound/Music/ZoneMusic/CursedLand/CursedLand04.mp3
 copy | mus/elite.mp3 | Sound/Music/Musical Moments/battle/battle02.mp3
 copy | mus/jefe.mp3 | Sound/Music/Musical Moments/battle/battle06.mp3
-display | thrall | 4527 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | sylvanas | 11657 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | cairne | 4307 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | voljin | 10357 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | bolvar | 5566 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | jaina | 2970 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | magni | 3597 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | tyrande | 7274 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | meka | 7006 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | vancleef | 2029 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | gob1 | 6882 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | gob2 | 6946 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | gob3 | 7031 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | gob4 | 7032 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | gob5 | 7034 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | hogger | 384 | clips=stand:0,cast:16,wound:8,cheer:16
-display | kelthuzad | 15945 | clips=stand:0,cast:53,wound:8,cheer:16
-display | ragnaros | 11121 | clips=stand:0,cast:16,wound:8,cheer:16
+mod | thrall | 112017 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | sylvanas | 102134 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | cairne | 4307 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8,laugh:70 | sin=1701
+mod | voljin | 10357 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8,laugh:70 | sin=1701
+mod | bolvar | 95194 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | jaina | 80015 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | magni | 117842 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | tyrande | 101941 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | meka | 7006 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8,laugh:70 | sin=1701
+mod | vancleef | 2029 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8,laugh:70 | sin=1701
+mod | gob1 | 6882 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8,laugh:70 | sin=1701
+mod | gob2 | 121049 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | gob3 | 7031 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8,laugh:70 | sin=1701
+mod | gob4 | 7032 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8,laugh:70 | sin=1701
+mod | gob5 | 7034 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8,laugh:70 | sin=1701
+mod | hogger | 108956 | clips=stand:0,cast:53/16,wound:8/9,cheer:68/16
+mod | kelthuzad | 98523 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | ragnaros | 37875 | clips=stand:0,cast:53/16,wound:8/9,cheer:68/16
 m2 | v_orc | World/Generic/Orc/Passive Doodads/Wagons/OrcWagon04.m2
 m2 | v_tauren | World/Kalimdor/Barrens/PassiveDoodads/Wagon/BarrensWagon02.m2
 m2 | v_troll | World/Generic/Goblin/PassiveDoodads/GoblinRocketCarts/GoblinRocketCart04.m2
@@ -153,194 +154,194 @@ icon | gold | Interface/Icons/INV_Misc_Coin_01.blp
 icon | essence | Interface/Icons/INV_Misc_Gem_Bloodstone_01.blp
 
 # elwynn
-wmo | e_mage | World/wmo/Azeroth/Buildings/Magetower/magetower.wmo
-wmo | e_guard | World/wmo/Azeroth/Buildings/GuardTower/GuardTower.wmo
-wmo | e_farm | World/wmo/Azeroth/Buildings/human_farm/farm.wmo
-wmo | e_inn | World/wmo/Azeroth/Buildings/GoldshireInn/GoldshireInn.wmo
-tex | g_elwynn | Tileset/Elwynn/ElwynnGrassBase.blp
-tex | d_elwynn | Tileset/Elwynn/ElwynnDirtBase2.blp
-tex | r_elwynn | Tileset/Elwynn/ElwynnCobbleStoneBase.blp
-tex | k_elwynn | Tileset/Elwynn/ElwynnRockBase.blp
-m2 | e_canopy1 | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnTreeCanopy01.m2
-m2 | e_canopy2 | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnTreeCanopy02.m2
-m2 | e_canopy3 | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnTreeCanopy03.m2
-m2 | e_canopy4 | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnTreeCanopy04.m2
-m2 | e_mid | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnTreeMid01.m2
-m2 | e_pine1 | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnTree01/ElwynnPine01.m2
-m2 | e_fir | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnFirTree01.m2
-m2 | e_bush1 | World/Azeroth/Elwynn/PassiveDoodads/Bush/ElwynnBush01.m2
-m2 | e_bush3 | World/Azeroth/Elwynn/PassiveDoodads/Bush/ElwynnBush03.m2
-m2 | e_bush5 | World/Azeroth/Elwynn/PassiveDoodads/Bush/ElwynnBush05.m2
-m2 | e_bush7 | World/Azeroth/Elwynn/PassiveDoodads/Bush/ElwynnBush07.m2
-m2 | e_bush9 | World/Azeroth/Elwynn/PassiveDoodads/Bush/ElwynnBush09.m2
-m2 | e_cliff1 | World/Azeroth/Elwynn/PassiveDoodads/CliffRocks/ElwynnCliffRock01.m2
-m2 | e_cliff3 | World/Azeroth/Elwynn/PassiveDoodads/CliffRocks/ElwynnCliffRock03.m2
-m2 | e_cliff5 | World/Azeroth/Elwynn/PassiveDoodads/CliffRocks/ElwynnCliffRock05.m2
-m2 | e_rock1 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnRock1/ElwynnRock1.m2
-m2 | e_fence | World/Azeroth/Elwynn/PassiveDoodads/ElwynnFences/ElwynnStoneFence.m2
-m2 | e_fence2 | World/Azeroth/Elwynn/PassiveDoodads/ElwynnFences/ElwynnWoodFence01.m2
-m2 | e_fencep | World/Azeroth/Elwynn/PassiveDoodads/ElwynnFences/ElwynnStoneFencePost.m2
-m2 | e_lamp | World/Azeroth/Elwynn/PassiveDoodads/LampPost/LampPost.m2
-m2 | e_hay | World/Azeroth/Elwynn/PassiveDoodads/Haystacks/haystack01.m2
-m2 | e_hay2 | World/Azeroth/Elwynn/PassiveDoodads/Haystacks/haystack02.m2
-m2 | e_mush | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnMushroom01/ElwynnMushroom01.m2
-m2 | e_grass1 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnDetailGrass/ElwynnDetailGrass01.m2
-m2 | e_grass2 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnDetailGrass/ElwynnDetailGrass02.m2
-m2 | e_grass3 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnDetailGrass/ElwynnDetailGrass03.m2
-m2 | e_grass4 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnDetailGrass/ElwynnDetailGrass04.m2
-m2 | e_flow1 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnDetailFlowers/ElwynnDetailFlowers01.m2
-m2 | e_flow2 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnDetailFlowers/ElwynnDetailFlowers02.m2
-m2 | e_tower | World/Azeroth/Elwynn/Buildings/HumanWatchTower/HumanWatchTower.m2
-m2 | e_gate | World/Azeroth/Elwynn/Buildings/StormwindEntrance/StormwindGate.m2
+modwmo | e_mage | 892819 | cap=256 | k=2.0364 | centro=1
+modwmo | e_guard | 892174 | cap=256 | k=1.3157 | centro=1
+modwmo | e_farm | 902309 | cap=256 | k=1.0428 | centro=1
+modwmo | e_inn | 3718980 | cap=256 | lod=1 | k=0.9546 | centro=1
+modtex | g_elwynn | 3741067 | cap=512
+modtex | d_elwynn | 949565 | cap=512
+modtex | r_elwynn | 996340 | cap=512
+modtex | k_elwynn | 982413 | cap=512
+mod | e_canopy1 | 0 | file=968131 | cap=512 | k=1.4753
+mod | e_canopy2 | 0 | file=968133 | cap=512 | k=1.3496
+mod | e_canopy3 | 0 | file=968131 | cap=512 | k=1.6238
+mod | e_canopy4 | 0 | file=968137 | cap=512 | k=1.2339
+mod | e_mid | 0 | file=978832 | cap=512 | k=0.3343
+mod | e_pine1 | 0 | file=1545660 | cap=512 | k=0.8462
+mod | e_fir | 0 | file=1545660 | cap=512 | k=3.4432
+mod | e_bush1 | 0 | file=1559761 | cap=256 | k=2.2773
+mod | e_bush3 | 0 | file=1580753 | cap=256 | k=3.2422
+mod | e_bush5 | 0 | file=971299 | cap=256 | k=0.9465
+mod | e_bush7 | 0 | file=1843854 | cap=256 | k=0.9480
+mod | e_bush9 | 0 | file=968430 | cap=256 | k=1.9770
+mod | e_cliff1 | 0 | file=1574744 | cap=256 | k=2.2913
+mod | e_cliff3 | 0 | file=1574744 | cap=256 | k=4.3186
+mod | e_cliff5 | 0 | file=1710781 | cap=256 | k=7.9858
+mod | e_rock1 | 0 | file=1574739 | cap=256 | k=0.0622
+mod | e_fence | 0 | file=1602434 | cap=256 | valla=1
+mod | e_fence2 | 0 | file=1706991 | cap=256 | valla=1
+mod | e_fencep | 0 | file=2428720 | cap=256 | k=0.2690
+mod | e_lamp | 0 | file=1591496 | cap=256 | k=0.5759
+mod | e_hay | 0 | file=1709762 | cap=256 | k=0.3517
+mod | e_hay2 | 0 | file=969748 | cap=256 | k=1.0518
+mod | e_mush | 0 | file=1087672 | cap=256 | k=0.1090
+mod | e_grass1 | 0 | file=1686592 | cap=256 | k=0.2108
+mod | e_grass2 | 0 | file=2203740 | cap=256 | k=0.1550
+mod | e_grass3 | 0 | file=1821206 | cap=256 | k=0.3425
+mod | e_grass4 | 0 | file=2205148 | cap=256 | k=0.1773
+mod | e_flow1 | 0 | file=1915347 | cap=256 | k=0.3595
+mod | e_flow2 | 0 | file=1581228 | cap=256 | k=0.1717
+modwmo | e_tower | 1839036 | cap=256 | lod=1 | k=0.9148 | centro=1
+modwmo | e_gate | 1016231 | cap=256 | lod=1 | k=2.8580 | centro=1
 m2 | e_sign | World/Azeroth/Elwynn/PassiveDoodads/Signs/Directional/Goldshiredirectionalsign.m2
 m2 | e_garch | World/Generic/Human/Passive Doodads/Arches/GardenArch.m2
 m2 | e_fount | World/Azeroth/Elwynn/PassiveDoodads/RuinedFountain/RuinedFountain.m2
-display | boar | 377 | clips=run:5,stand:0
+mod | boar | 377 | clips=run:5,stand:0
 
 # agujas
-wmo | a_hut | World/wmo/Kalimdor/Buildings/GoblinHut/GoblinHut.wmo
-tex | g_agujas | Tileset/ThousandNeedles/ThousandNeedlesSaltFlats.blp
-tex | d_agujas | Tileset/ThousandNeedles/ThousandNeedlesSaltFlats2.blp
-tex | r_agujas | Tileset/ThousandNeedles/ThousandNeedlesRoad.blp
-tex | k_agujas | Tileset/ThousandNeedles/ThousandNeedlesRock.blp
+modwmo | a_hut | 319102 | cap=256 | k=1.8543 | centro=1
+modtex | g_agujas | 1332949 | cap=512
+modtex | d_agujas | 1543892 | cap=512
+modtex | r_agujas | 987398 | cap=512
+modtex | k_agujas | 841269 | cap=512
 m2 | a_blea1 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Bleachers/GnomeBleachers.m2
 m2 | a_blea2 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Bleachers/GoblinBleachers.m2
 m2 | a_hay1 | World/Kalimdor/ThousandNeedles/PassiveDoodads/HayBails/Straightaway01.m2
-m2 | a_salt1 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/SaltFlatRock_01.m2
+mod | a_salt1 | 0 | file=1719965 | cap=256 | k=1.8408
 m2 | a_hay2 | World/Kalimdor/ThousandNeedles/PassiveDoodads/HayBails/Straightaway02.m2
 m2 | a_salt2 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/SaltFlatRock_02.m2
 m2 | a_hay3 | World/Kalimdor/ThousandNeedles/PassiveDoodads/HayBails/Straightaway03.m2
 m2 | a_salt3 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/SaltFlatRock_03.m2
 m2 | a_hay4 | World/Kalimdor/ThousandNeedles/PassiveDoodads/HayBails/Straightaway04.m2
 m2 | a_salt4 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/SaltFlatRock_04.m2
-m2 | a_rock01 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock01.m2
-m2 | a_rock02 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock02.m2
-m2 | a_rock03 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock03.m2
-m2 | a_rock05 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock05.m2
-m2 | a_rock07 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock07.m2
-m2 | a_rock09 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock09.m2
-m2 | a_rock11 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock11.m2
-m2 | a_rock13 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock13.m2
-m2 | a_rock15 | World/Kalimdor/ThousandNeedles/PassiveDoodads/Rocks/ThousandRock15.m2
-m2 | a_tent1 | World/Generic/Goblin/PassiveDoodads/GoblinTents/GoblinTent01.m2
-m2 | a_cact1 | World/Kalimdor/Tanaris/PassiveDoodads/Cacti/TanarisCactus01.m2
-m2 | a_tent2 | World/Generic/Goblin/PassiveDoodads/GoblinTents/GoblinTent02.m2
-m2 | a_cact2 | World/Kalimdor/Tanaris/PassiveDoodads/Cacti/TanarisCactus02.m2
-m2 | a_tent3 | World/Generic/Goblin/PassiveDoodads/GoblinTents/GoblinTent03.m2
-m2 | a_cact3 | World/Kalimdor/Tanaris/PassiveDoodads/Cacti/TanarisCactus03.m2
-m2 | a_wt | World/Kalimdor/Tanaris/PassiveDoodads/WaterTower/TanarisWaterTower.m2
+mod | a_rock01 | 0 | file=851285 | cap=256 | k=2.4512
+mod | a_rock02 | 0 | file=953073 | cap=256 | k=0.6845
+mod | a_rock03 | 0 | file=953067 | cap=256 | k=1.2332
+mod | a_rock05 | 0 | file=953075 | cap=256 | k=2.0630
+mod | a_rock07 | 0 | file=953069 | cap=256 | k=4.0723
+mod | a_rock09 | 0 | file=851287 | cap=256 | k=0.4133
+mod | a_rock11 | 0 | file=851289 | cap=256 | k=0.3329
+mod | a_rock13 | 0 | file=851282 | cap=256 | k=0.5004
+mod | a_rock15 | 0 | file=851285 | cap=256 | k=0.5346
+mod | a_tent1 | 0 | file=309267 | cap=256 | k=1.8016
+mod | a_cact1 | 0 | file=841377 | cap=256 | k=1.0221
+mod | a_tent2 | 0 | file=308847 | cap=256 | k=0.8757
+mod | a_cact2 | 0 | file=841542 | cap=256 | k=1.3779
+mod | a_tent3 | 0 | file=319828 | cap=256 | k=0.3361
+mod | a_cact3 | 0 | file=841544 | cap=256 | k=0.9120
+modwmo | a_wt | 314508 | cap=256 | k=0.8926 | centro=1
 m2 | a_crash1 | World/Generic/Goblin/PassiveDoodads/GoblinRocketCarts/CrashedGoblinRC.m2
 m2 | a_crash2 | World/Generic/Gnome/Passive Doodads/GnomeRocketCarts/CrashedGnomeRC.m2
-display | kodo | 1230 | clips=run:4,stand:0
+mod | kodo | 1230 | clips=run:4,stand:0
 
 # stv
-wmo | s_zig | World/wmo/Azeroth/Buildings/Ziggurat/TrollZiggurat.wmo
-wmo | s_house | World/wmo/Azeroth/Buildings/Stranglethorn_BootyBay/BootyBay_house1.wmo
-tex | g_stv | Tileset/Stranglethorn/StrangleThornGrass.blp
-tex | d_stv | Tileset/Stranglethorn/StrangleThornDirt03.blp
-tex | r_stv | Tileset/Stranglethorn/StrangleThornCobbleStoneRoad.blp
-tex | k_stv | Tileset/Stranglethorn/StrangleThornRock05.blp
-m2 | s_tree1 | World/Azeroth/Stranglethorn/PassiveDoodads/Trees/StranglethornTree01/StranglethornTree01.m2
-m2 | s_tree2 | World/Azeroth/Stranglethorn/PassiveDoodads/Trees/StranglethornTree02/StranglethornTree02.m2
-m2 | s_tree4 | World/Azeroth/Stranglethorn/PassiveDoodads/Trees/StranglethornTree04/StranglethornTree04.m2
-m2 | s_bbtree | World/Azeroth/Stranglethorn/PassiveDoodads/Trees/BootyBayTree01.m2
-m2 | s_dead | World/Azeroth/Stranglethorn/PassiveDoodads/Trees/StrangleDeadTreeNoVine.m2
-m2 | s_rock1 | World/Azeroth/Stranglethorn/PassiveDoodads/Rocks/StranglethornCliffRock01.m2
-m2 | s_rock2 | World/Azeroth/Stranglethorn/PassiveDoodads/Rocks/StranglethornCliffRock02.m2
-m2 | s_rock3 | World/Azeroth/Stranglethorn/PassiveDoodads/Rocks/StranglethornCliffRock03.m2
-m2 | s_ruin01 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins01.m2
-m2 | s_ruin03 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins03.m2
-m2 | s_ruin05 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins05.m2
-m2 | s_ruin07 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins07.m2
-m2 | s_ruin09 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins09.m2
+modwmo | s_zig | 1543612 | cap=256 | k=2.9099 | centro=1
+modwmo | s_house | 1536755 | cap=256 | lod=1 | k=0.4371 | centro=1
+modtex | g_stv | 953585 | cap=512
+modtex | d_stv | 1088341 | cap=512
+modtex | r_stv | 1785370 | cap=512
+modtex | k_stv | 3619400 | cap=512
+mod | s_tree1 | 0 | file=848997 | cap=512 | k=1.5728
+mod | s_tree2 | 0 | file=982429 | cap=512 | k=0.4047
+mod | s_tree4 | 0 | file=978245 | cap=512 | k=1.0003
+mod | s_bbtree | 0 | file=978245 | cap=512 | k=0.9869
+mod | s_dead | 0 | file=1109282 | cap=512 | k=1.3314
+mod | s_rock1 | 0 | file=1538632 | cap=256 | k=6.3642
+mod | s_rock2 | 0 | file=1538665 | cap=256 | k=4.1897
+mod | s_rock3 | 0 | file=1538664 | cap=256 | k=6.9130
+mod | s_ruin01 | 0 | file=1558959 | cap=256 | k=0.2892
+mod | s_ruin03 | 0 | file=1558960 | cap=256 | k=0.3263
+mod | s_ruin05 | 0 | file=1559007 | cap=256 | k=0.1534
+mod | s_ruin07 | 0 | file=2200420 | cap=256 | k=0.4130
+mod | s_ruin09 | 0 | file=1559010 | cap=256 | k=1.4435
 m2 | s_ruin11 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins11.m2
 m2 | s_ruin13 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins13.m2
-m2 | s_ruin15 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins15.m2
-m2 | s_ruin17 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins17.m2
+mod | s_ruin15 | 0 | file=1561753 | cap=256 | k=0.6920
+mod | s_ruin17 | 0 | file=1559008 | cap=256 | k=0.8431
 m2 | s_ruin19 | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/StranglethornRuins19.m2
-m2 | s_pylon | World/Azeroth/Stranglethorn/PassiveDoodads/Ruins/Stranglethornruins_pylon.m2
-m2 | s_tiki | World/Azeroth/Stranglethorn/PassiveDoodads/TrollShrine/stranglethorntikihead.m2
-m2 | s_jag | World/Azeroth/Stranglethorn/PassiveDoodads/Bridge/JaguarStatue.m2
-m2 | s_serp | World/Azeroth/Stranglethorn/PassiveDoodads/SerpentStatue02/SerpentStatue02.m2
+mod | s_pylon | 0 | file=1559023 | cap=256 | k=1.2769
+mod | s_tiki | 0 | file=1593048 | cap=256 | k=1.1134
+mod | s_jag | 0 | file=2342265 | cap=256 | k=0.2483
+mod | s_serp | 0 | file=2342263 | cap=256 | k=0.2420
 m2 | s_wall | World/Azeroth/Stranglethorn/PassiveDoodads/TrollDungeonBasin Wall/TrollDungeonBasinWall.m2
 m2 | s_aqua | World/Azeroth/Stranglethorn/PassiveDoodads/Aquaduct/aquaductstone_short.m2
-m2 | s_aqs | World/Azeroth/Stranglethorn/PassiveDoodads/Aquaduct/aquaductstone_straight.m2
-m2 | s_plant1 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornPlant01.m2
-m2 | s_plant2 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornPlant02.m2
-m2 | s_plant5 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornPlant05.m2
-m2 | s_fern1 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornFern01.m2
-m2 | s_fern5 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornFern05.m2
-m2 | s_fern6 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornFern06.m2
-m2 | s_pl06 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StranglePlant06.m2
-m2 | s_pl08 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StranglePlant08.m2
-m2 | s_pl10 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StranglePlant10.m2
-display | gorilla | 837 | clips=run:5,stand:0
+mod | s_aqs | 0 | file=1595718 | cap=256 | valla=1
+mod | s_plant1 | 0 | file=1658566 | cap=256 | k=0.4602
+mod | s_plant2 | 0 | file=1689922 | cap=256 | k=0.3198
+mod | s_plant5 | 0 | file=1688286 | cap=256 | k=0.7607
+mod | s_fern1 | 0 | file=1673145 | cap=256 | k=0.5552
+mod | s_fern5 | 0 | file=1676128 | cap=256 | k=2.6263
+mod | s_fern6 | 0 | file=1090375 | cap=256 | k=2.5717
+mod | s_pl06 | 0 | file=1969842 | cap=256 | k=2.2577
+mod | s_pl08 | 0 | file=1689862 | cap=256 | k=0.6319
+mod | s_pl10 | 0 | file=1658566 | cap=256 | k=0.4059
+mod | gorilla | 837 | clips=run:5,stand:0
 
 # ardientes
-wmo | b_dark | World/wmo/KhazModan/Buildings/SearingGorge/DarkIronTower.wmo
-wmo | b_tower | World/wmo/Kalimdor/Buildings/OrcTower/BlackrockOrcTower.wmo
-tex | g_ardientes | Tileset/BurningStepps/BurningSteppsAsh01.blp
-tex | d_ardientes | Tileset/BurningStepps/BurningSteppsCharcoal01.blp
-tex | r_ardientes | Tileset/BurningStepps/BurningSteppsBrick01.blp
-tex | k_ardientes | Tileset/BurningStepps/BurningSteppsRock02.blp
-m2 | b_cliff1 | World/Azeroth/BurningSteppes/PassiveDoodads/CliffRocks/BurningSteppsCliffRock01.m2
-m2 | b_lrock1 | World/Azeroth/BurningSteppes/PassiveDoodads/Rocks/LavaRock01.m2
-m2 | b_boul1 | World/Azeroth/BurningSteppes/PassiveDoodads/Rocks/BurningSteppesBoulders01.m2
-m2 | b_cliff3 | World/Azeroth/BurningSteppes/PassiveDoodads/CliffRocks/BurningSteppsCliffRock03.m2
-m2 | b_lrock3 | World/Azeroth/BurningSteppes/PassiveDoodads/Rocks/LavaRock03.m2
-m2 | b_boul3 | World/Azeroth/BurningSteppes/PassiveDoodads/Rocks/BurningSteppesBoulders03.m2
-m2 | b_cliff5 | World/Azeroth/BurningSteppes/PassiveDoodads/CliffRocks/BurningSteppsCliffRock05.m2
-m2 | b_lrock5 | World/Azeroth/BurningSteppes/PassiveDoodads/Rocks/LavaRock05.m2
-m2 | b_boul5 | World/Azeroth/BurningSteppes/PassiveDoodads/Rocks/BurningSteppesBoulders05.m2
-m2 | b_cliff6 | World/Azeroth/BurningSteppes/PassiveDoodads/CliffRocks/BurningSteppsCliffRock06.m2
-m2 | b_lrock6 | World/Azeroth/BurningSteppes/PassiveDoodads/Rocks/LavaRock06.m2
-m2 | b_boul6 | World/Azeroth/BurningSteppes/PassiveDoodads/Rocks/BurningSteppesBoulders06.m2
-m2 | b_ash1 | World/Azeroth/BurningSteppes/PassiveDoodads/Trees/AshTree01.m2
-m2 | b_mid1 | World/Azeroth/BurningSteppes/PassiveDoodads/Trees/BurningMidTree01.m2
-m2 | b_ash2 | World/Azeroth/BurningSteppes/PassiveDoodads/Trees/AshTree02.m2
-m2 | b_mid2 | World/Azeroth/BurningSteppes/PassiveDoodads/Trees/BurningMidTree02.m2
-m2 | b_ash3 | World/Azeroth/BurningSteppes/PassiveDoodads/Trees/AshTree03.m2
-m2 | b_mid3 | World/Azeroth/BurningSteppes/PassiveDoodads/Trees/BurningMidTree03.m2
-m2 | b_tree1 | World/Azeroth/BurningSteppes/PassiveDoodads/Trees/BurningSteppesTree01.m2
-m2 | b_fence | World/Azeroth/BurningSteppes/PassiveDoodads/Fences/BurningSteppesFence.m2
+modwmo | b_dark | 971449 | cap=256 | k=0.5445 | centro=1
+modwmo | b_tower | 1103602 | cap=256 | k=0.8284 | centro=1
+modtex | g_ardientes | 3619400 | cap=512
+modtex | d_ardientes | 841272 | cap=512
+modtex | r_ardientes | 2735324 | cap=512
+modtex | k_ardientes | 3742170 | cap=512
+mod | b_cliff1 | 0 | file=1313879 | cap=256 | k=1.6259
+mod | b_lrock1 | 0 | file=3851532 | cap=256 | k=0.4890
+mod | b_boul1 | 0 | file=1324699 | cap=256 | k=0.3531
+mod | b_cliff3 | 0 | file=1313878 | cap=256 | k=2.1068
+mod | b_lrock3 | 0 | file=3851530 | cap=256 | k=0.9099
+mod | b_boul3 | 0 | file=840713 | cap=256 | k=0.3282
+mod | b_cliff5 | 0 | file=1313877 | cap=256 | k=3.9861
+mod | b_lrock5 | 0 | file=840651 | cap=256 | k=3.7130
+mod | b_boul5 | 0 | file=840651 | cap=256 | k=2.6523
+mod | b_cliff6 | 0 | file=1313876 | cap=256 | k=3.4770
+mod | b_lrock6 | 0 | file=3851532 | cap=256 | k=1.1098
+mod | b_boul6 | 0 | file=796415 | cap=256 | k=5.0695
+mod | b_ash1 | 0 | file=937054 | cap=512 | k=0.4794
+mod | b_mid1 | 0 | file=2265148 | cap=512 | k=0.1555
+mod | b_ash2 | 0 | file=937099 | cap=512 | k=0.4033
+mod | b_mid2 | 0 | file=939268 | cap=512 | k=0.2209
+mod | b_ash3 | 0 | file=2265146 | cap=512 | k=0.1613
+mod | b_mid3 | 0 | file=1802979 | cap=512 | k=0.2323
+mod | b_tree1 | 0 | file=1802977 | cap=512 | k=2.4082
+mod | b_fence | 0 | file=850391 | cap=256 | valla=1
 m2 | b_fchain | World/Azeroth/BurningSteppes/PassiveDoodads/Fences/BurningSteppesFenceChain.m2
 m2 | b_fpost | World/Azeroth/BurningSteppes/PassiveDoodads/Fences/BurningSteppesFencePost.m2
 m2 | b_wheel | World/Azeroth/BurningSteppes/PassiveDoodads/BurningGiantWheel/BurningGiantWheel.m2
 m2 | b_lothar | World/Azeroth/BurningSteppes/PassiveDoodads/LotharStatue/LotharStatue.m2
-m2 | b_pike | World/Azeroth/BurningSteppes/PassiveDoodads/OgreHeadPike/OgreHeadPike.m2
-m2 | b_vent | World/Azeroth/BurningSteppes/PassiveDoodads/VolcanicVents/VolcanicVentLargeOff01.m2
+mod | b_pike | 0 | file=937497 | cap=256 | k=0.0492
+mod | b_vent | 0 | file=3851530 | cap=256 | k=0.1358
 m2 | b_golem | World/Azeroth/BurningSteppes/PassiveDoodads/StoneGolemStatue/StoneGolemStatue1-9.m2
-m2 | b_shrine | World/Azeroth/BurningSteppes/PassiveDoodads/LavaShrine/LavaShrine01.m2
-m2 | b_pillar1 | World/Azeroth/BurningSteppes/PassiveDoodads/LavaPillar/LavaPillar01.m2
-m2 | b_pillar3 | World/Azeroth/BurningSteppes/PassiveDoodads/LavaPillar/LavaPillar03.m2
-m2 | b_tent | World/Azeroth/BurningSteppes/PassiveDoodads/OrcTents/OrcTent.m2
+mod | b_shrine | 0 | file=969778 | cap=256 | k=29.9259
+mod | b_pillar1 | 0 | file=966212 | cap=256 | k=2.0785
+mod | b_pillar3 | 0 | file=2024292 | cap=256 | k=2.8306
+mod | b_tent | 0 | file=878882 | cap=256 | k=0.6886
 m2 | b_brk | World/Azeroth/BurningSteppes/PassiveDoodads/StoneBrackets/StoneBracket01.m2
 m2 | b_people | World/Azeroth/BurningSteppes/PassiveDoodads/Ashpeople/AshPeople01.m2
 display | infernal | 169 | clips=run:5,stand:0
 
 # invierno
-wmo | w_etower | World/wmo/Kalimdor/Buildings/NightElfGuardTower/NightElfGuardTower.wmo
-wmo | w_hut | World/wmo/Kalimdor/Buildings/GoblinHut/GoblinHut.wmo
-tex | g_invierno | Tileset/Winterspring Grove/WinterspringSnowSolid.blp
-tex | d_invierno | Tileset/Winterspring Grove/WinterspringDirt.blp
-tex | r_invierno | Tileset/Winterspring Grove/WinterspringIceCracked.blp
-tex | k_invierno | Tileset/Winterspring Grove/WinterspringRockSnow.blp
-m2 | w_new1 | World/Kalimdor/Winterspring/PassiveDoodads/Trees/NewWinterspringTree01.m2
-m2 | w_new2 | World/Kalimdor/Winterspring/PassiveDoodads/Trees/NewWinterspringTree02.m2
-m2 | w_new5 | World/Kalimdor/Winterspring/PassiveDoodads/Trees/NewWinterspringTree05.m2
-m2 | w_tree1 | World/Kalimdor/Winterspring/PassiveDoodads/WinterspringTrees/WinterSpringTree01.m2
+modwmo | w_etower | 1265895 | cap=256 | k=0.8550 | centro=1
+modwmo | w_hut | 314816 | cap=256 | k=0.9301 | centro=1
+modtex | g_invierno | 1594664 | cap=512
+modtex | d_invierno | 1592975 | cap=512
+modtex | r_invierno | 1601061 | cap=512
+modtex | k_invierno | 3742164 | cap=512
+mod | w_new1 | 0 | file=196027 | cap=512 | k=0.7160
+mod | w_new2 | 0 | file=202858 | cap=256
+mod | w_new5 | 0 | file=196104 | cap=512 | k=0.0951
+mod | w_tree1 | 0 | file=196027 | cap=512 | k=1.2715
 m2 | w_fall1 | World/Kalimdor/Winterspring/PassiveDoodads/FrozenWaterFalls/FrozenWaterfall01.m2
-m2 | w_tree2 | World/Kalimdor/Winterspring/PassiveDoodads/WinterspringTrees/WinterSpringTree02.m2
+mod | w_tree2 | 0 | file=196028 | cap=512 | k=2.2553
 m2 | w_fall2 | World/Kalimdor/Winterspring/PassiveDoodads/FrozenWaterFalls/FrozenWaterfall02.m2
-m2 | w_tree3 | World/Kalimdor/Winterspring/PassiveDoodads/WinterspringTrees/WinterSpringTree03.m2
+mod | w_tree3 | 0 | file=1795474 | cap=512 | k=9.4009
 m2 | w_fall3 | World/Kalimdor/Winterspring/PassiveDoodads/FrozenWaterFalls/FrozenWaterfall03.m2
-m2 | w_mid1 | World/Kalimdor/Winterspring/PassiveDoodads/Trees/NewWinterspringMidTree01.m2
-m2 | w_rock1 | World/Kalimdor/Winterspring/PassiveDoodads/Rocks/WinterSpringRock01.m2
-m2 | w_rock3 | World/Kalimdor/Winterspring/PassiveDoodads/Rocks/WinterSpringRock03.m2
-m2 | w_rock5 | World/Kalimdor/Winterspring/PassiveDoodads/Rocks/WinterSpringRock05.m2
-m2 | w_rock7 | World/Kalimdor/Winterspring/PassiveDoodads/Rocks/WinterSpringRock07.m2
-m2 | w_rock8 | World/Kalimdor/Winterspring/PassiveDoodads/Rocks/WinterSpringRock08.m2
-m2 | w_bush | World/Kalimdor/Winterspring/PassiveDoodads/WinterspringBushes/WinterSpringBush01.m2
+mod | w_mid1 | 0 | file=1795474 | cap=512 | k=4.3960
+mod | w_rock1 | 0 | file=194313 | cap=256 | k=1.8961
+mod | w_rock3 | 0 | file=194313 | cap=256 | k=1.9257
+mod | w_rock5 | 0 | file=194313 | cap=256 | k=0.7851
+mod | w_rock7 | 0 | file=194313 | cap=256 | k=0.2068
+mod | w_rock8 | 0 | file=194313 | cap=256 | k=0.2489
+mod | w_bush | 0 | file=4078311 | cap=256 | k=0.5089
 m2 | w_tent | World/Kalimdor/Winterspring/PassiveDoodads/FurbolgTent/FurbolgTentSnow.m2
 m2 | w_totem1 | World/Kalimdor/Winterspring/PassiveDoodads/FurbolgTotems/FurbolgTotemSnow01.m2
 m2 | w_totem2 | World/Kalimdor/Winterspring/PassiveDoodads/FurbolgTotems/FurbolgTotemSnow02.m2
@@ -348,70 +349,70 @@ m2 | w_log | World/Kalimdor/Winterspring/PassiveDoodads/WinterspringFallenTrees/
 m2 | w_altar | World/Kalimdor/Winterspring/ActiveDoodads/Altar/WinterspringAltar01.m2
 m2 | w_root1 | World/Kalimdor/Winterspring/PassiveDoodads/WorldTreeRoots/WinterSpringWorldTreeRoot01.m2
 m2 | w_root3 | World/Kalimdor/Winterspring/PassiveDoodads/WorldTreeRoots/WinterSpringWorldTreeRoot03.m2
-m2 | w_fence1 | World/KhazModan/Ironforge/PassiveDoodads/Fences/DunMoroghStoneFence01.m2
+mod | w_fence1 | 0 | file=1083637 | cap=256 | valla=1
 m2 | w_fence2 | World/KhazModan/Ironforge/PassiveDoodads/Fences/DunMoroghStoneFence02.m2
 m2 | w_fence3 | World/KhazModan/Ironforge/PassiveDoodads/Fences/DunMoroghStoneFence03.m2
 m2 | w_fence4 | World/KhazModan/Ironforge/PassiveDoodads/Fences/DunMoroghStoneFence04.m2
-m2 | w_gate | World/Generic/NightElf/Passive Doodads/Gates/KalidarMoonGate.m2
+mod | w_gate | 0 | file=1247980 | cap=256 | k=0.8456
 display | wendigo | 927 | clips=run:5,stand:0
 
 # peste
-wmo | p_inn | World/wmo/Azeroth/Buildings/DuskwoodAbandoned_Inn/AndorhalAbandoned_Inn.wmo
+modwmo | p_inn | 317380 | cap=256 | k=1.4516 | centro=1
 wmo | p_zig | World/wmo/Lorderon/Buildings/EasternPlaguelands/UndeadZiggurat/UndeadZiggurat.wmo
-tex | g_peste | Tileset/PlagueLandsEast/EastPlaguedBaseGround.blp
-tex | d_peste | Tileset/PlagueLandsEast/EastPlaguedBaseDirt.blp
-tex | r_peste | Tileset/PlagueLandsEast/EastPlaguedRoadBase.blp
-tex | k_peste | Tileset/PlagueLandsEast/EastPlaguedBaseRock01.blp
-m2 | p_tree01 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandTree01.m2
-m2 | p_tree03 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandTree03.m2
-m2 | p_tree05 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandTree05.m2
-m2 | p_tree07 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandTree07.m2
-m2 | p_tree09 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandTree09.m2
-m2 | p_tree11 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandTree11.m2
-m2 | p_tree13 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandTree13.m2
-m2 | p_mush1 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandMushroom01.m2
-m2 | p_mush2 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandMushroom02.m2
-m2 | p_mush3 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandMushroom03.m2
-m2 | p_mush4 | World/Lordaeron/Plagueland/PassiveDoodads/Trees/PlaguelandMushroom04.m2
-m2 | p_rock1 | World/Lordaeron/Plagueland/PassiveDoodads/rocks/PlaguelandRock01.m2
-m2 | p_rock3 | World/Lordaeron/Plagueland/PassiveDoodads/rocks/PlaguelandRock03.m2
-m2 | p_rock5 | World/Lordaeron/Plagueland/PassiveDoodads/rocks/PlaguelandRock05.m2
-m2 | p_rock7 | World/Lordaeron/Plagueland/PassiveDoodads/rocks/PlaguelandRock07.m2
+modtex | g_peste | 3041882 | cap=512
+modtex | d_peste | 841800 | cap=512
+modtex | r_peste | 2735324 | cap=512
+modtex | k_peste | 841132 | cap=512
+mod | p_tree01 | 0 | file=1004968 | cap=512 | k=4.3918
+mod | p_tree03 | 0 | file=1004971 | cap=512 | k=2.2299
+mod | p_tree05 | 0 | file=1004972 | cap=512 | k=2.2821
+mod | p_tree07 | 0 | file=1802969 | cap=512 | k=1.6908
+mod | p_tree09 | 0 | file=1566830 | cap=512 | k=3.4624
+mod | p_tree11 | 0 | file=1624162 | cap=512 | k=0.9369
+mod | p_tree13 | 0 | file=1802975 | cap=512 | k=2.1699
+mod | p_mush1 | 0 | file=3056853 | cap=256 | k=2.0371
+mod | p_mush2 | 0 | file=3028726 | cap=256 | k=4.4145
+mod | p_mush3 | 0 | file=3056853 | cap=256 | k=1.4852
+mod | p_mush4 | 0 | file=3038713 | cap=256 | k=3.2053
+mod | p_rock1 | 0 | file=3015536 | cap=256 | k=0.4097
+mod | p_rock3 | 0 | file=3015537 | cap=256 | k=1.1468
+mod | p_rock5 | 0 | file=3015535 | cap=256 | k=0.8625
+mod | p_rock7 | 0 | file=3015534 | cap=256 | k=1.1929
 m2 | p_spike1 | World/Lordaeron/Plagueland/PassiveDoodads/BoneSpikes/BoneSpike_01.m2
 m2 | p_spike2 | World/Lordaeron/Plagueland/PassiveDoodads/BoneSpikes/BoneSpike_02.m2
 m2 | p_spike3 | World/Lordaeron/Plagueland/PassiveDoodads/BoneSpikes/BoneSpike_03.m2
 m2 | p_bwall | World/Lordaeron/Plagueland/PassiveDoodads/BoneWalls/BoneWall_01.m2
 m2 | p_uwall | World/Lordaeron/Plagueland/PassiveDoodads/Walls/UndeadWall_01.m2
 m2 | p_arch | World/Lordaeron/Plagueland/PassiveDoodads/ArcOfTriumph/ArcOfTriumphPlagued01.m2
-m2 | p_ban | World/Lordaeron/Plagueland/PassiveDoodads/ForsakenBanner/ForsakenBanner01.m2
+mod | p_ban | 0 | file=1587589 | cap=256 | k=0.9194
 m2 | p_cage | World/Lordaeron/Plagueland/PassiveDoodads/Cages/PlaugelandsCage01.m2
-m2 | p_cauld | World/Lordaeron/Plagueland/PassiveDoodads/PlagueCauldron/PlagueCauldron.m2
+mod | p_cauld | 0 | file=3036664 | cap=256 | k=11.6603
 m2 | p_wagon | World/Lordaeron/Plagueland/PassiveDoodads/PlaguedWagons/PlagueWagon.m2
-m2 | p_fence | World/Generic/UNDEAD/PASSIVE DOODADS/StoneFence/UndeadStoneWroughtIronFence.m2
+mod | p_fence | 0 | file=3192537 | cap=256 | valla=1
 m2 | p_fpost | World/Generic/UNDEAD/PASSIVE DOODADS/StoneFence/UndeadFencePost.m2
-m2 | p_fern1 | World/Lordaeron/Plagueland/PassiveDoodads/plants/PlaguelandFern01.m2
-m2 | p_puff1 | World/Lordaeron/Plagueland/PassiveDoodads/plants/PlaguelandPuffs01.m2
-m2 | p_fern3 | World/Lordaeron/Plagueland/PassiveDoodads/plants/PlaguelandFern03.m2
-m2 | p_puff3 | World/Lordaeron/Plagueland/PassiveDoodads/plants/PlaguelandPuffs03.m2
-m2 | p_bush1 | World/Lordaeron/Plagueland/PassiveDoodads/Bushes/PlaguelandwesternBush01.m2
-m2 | p_maus | World/Azeroth/Duskwood/PassiveDoodads/Mausoleum/DuskwoodMausoleum.m2
-m2 | p_tomb | World/Azeroth/Duskwood/PassiveDoodads/Tombs/TombStone05.m2
-m2 | p_tomb2 | World/Azeroth/Duskwood/PassiveDoodads/Tombs/TombStoneMonument01.m2
+mod | p_fern1 | 0 | file=3046489 | cap=256 | k=1.1602
+mod | p_puff1 | 0 | file=3046492 | cap=256 | k=2.1426
+mod | p_fern3 | 0 | file=3041570 | cap=256 | k=1.0132
+mod | p_puff3 | 0 | file=3055941 | cap=256 | k=0.6621
+mod | p_bush1 | 0 | file=1779302 | cap=256 | k=1.0864
+modwmo | p_maus | 3009170 | cap=256 | k=1.2711 | centro=1
+mod | p_tomb | 0 | file=2835342 | cap=256 | k=0.3920
+mod | p_tomb2 | 0 | file=1694545 | cap=256 | k=3.2527
 display | abom | 1061 | clips=run:4,stand:0
 
 # corredores
-display | murloc | 617 | clips=stand:0,cast:16,wound:8,cheer:16
-display | kobold | 373 | clips=stand:0,cast:16,wound:8,cheer:16
-display | ogro | 3250 | clips=mount:97,stand:0,cast:53,wound:8,cheer:16,laugh:70
-display | jabali | 4653 | clips=stand:0,cast:53,wound:8,cheer:16
-display | furbolg | 937 | clips=mount:97,stand:0,cast:53,wound:8,cheer:16
-display | satiro | 2007 | clips=stand:0,cast:53,wound:8,cheer:16
-display | diablillo | 4449 | clips=stand:0,cast:53,wound:8,cheer:16
-display | esqueleto | 7550 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | huargen | 523 | clips=stand:0,cast:16,wound:8,cheer:16
+mod | murloc | 617 | clips=stand:0,cast:53/16,wound:8/9,cheer:68/16
+mod | kobold | 114508 | clips=stand:0,cast:53/16,wound:8/9,cheer:68/16
+mod | ogro | 54329 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8,laugh:70
+mod | jabali | 4645 | clips=stand:0,cast:53/16,wound:8/9,cheer:68/16
+mod | furbolg | 101445 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | satiro | 2007 | clips=stand:0,cast:53/16,wound:8/9,cheer:68/16
+mod | diablillo | 4449 | clips=stand:0,cast:53/16,wound:8/9,cheer:68/16
+mod | esqueleto | 81667 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | huargen | 31177 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
 display | paria | 836 | clips=stand:0,cast:53,wound:8,cheer:16
-display | forestal | 4494 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | vil | 7970 | clips=stand:0,cast:53,wound:8,cheer:16
+mod | forestal | 118056 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | vil | 7970 | clips=stand:0,cast:53/16,wound:8/9,cheer:68/16
 icon | i_horse | Interface/Icons/Ability_Mount_RidingHorse.blp
 icon | i_war | Interface/Icons/Ability_Mount_Charger.blp
 icon | i_wolf | Interface/Icons/Ability_Mount_BlackDireWolf.blp
@@ -482,41 +483,87 @@ m2 | v_rocket2 | World/Generic/Goblin/PassiveDoodads/GoblinRocketCarts/GoblinRoc
 display | m_horse | 2404 | skins=2402,2408,2409,2410 | clips=stand:0,walk:4,run:5
 display | m_horseP | 14583 | skins=14337,14338,14582 | clips=stand:0,walk:4,run:5
 
+# n_horse
+mod | n_horse | 2325 | skins=76855,237,238,76859 | clips=stand:0,walk:4,run:5
+mod | n_horseP | 74148 | skins=74149,74150,74151 | clips=stand:0,walk:4,run:5
+
 # m_war
 display | m_war | 8469 | clips=stand:0,walk:4,run:5
 display | m_warP | 14584 | clips=stand:0,walk:4,run:5
+
+# n_war
+mod | n_war | 82727 | clips=stand:0,walk:4,run:5
+mod | n_warP | 91388 | clips=stand:0,walk:4,run:5
 
 # m_wolf
 display | m_wolf | 2328 | skins=207,1166,2326,2327 | clips=stand:0,walk:4,run:5
 display | m_wolfP | 14573 | skins=14334,14335,14574 | clips=stand:0,walk:4,run:5
 
+# n_wolf
+mod | n_wolf | 54130 | skins=54132,53236,54131,67111 | clips=stand:0,walk:4,run:5
+mod | n_wolfP | 92901 | clips=stand:0,walk:4,run:5
+mod | n_wolfQ | 53511 | clips=stand:0,walk:4,run:5
+mod | n_wolfR | 84468 | clips=stand:0,walk:4,run:5
+mod | n_wolfS | 91389 | clips=stand:0,walk:4,run:5
+
 # m_ram
 display | m_ram | 2785 | skins=2736,2784,2786,2787 | clips=stand:0,walk:4,run:5
 display | m_ramP | 14576 | skins=14346,14347,14777 | clips=stand:0,walk:4,run:5
+
+# n_ram
+mod | n_ram | 94287 | skins=10002,10001,10003,26205 | clips=stand:0,walk:4,run:5
+mod | n_ramP | 85394 | skins=85395 | clips=stand:0,walk:4,run:5
+mod | n_ramQ | 60574 | clips=stand:0,walk:4,run:5
+mod | n_ramR | 93396 | clips=stand:0,walk:4,run:5
 
 # m_saber
 display | m_saber | 6444 | skins=4805,6443,9991,10426 | clips=stand:0,walk:4,run:5
 display | m_saberP | 14331 | skins=14330,14333,15290 | clips=stand:0,walk:4,run:5
 
+# n_saber
+mod | n_saber | 89248 | skins=89249,89246,89247 | clips=stand:0,walk:4,run:5
+mod | n_saberN | 62591 | clips=stand:0,walk:4,run:5
+mod | n_saberP | 51037 | skins=88753,88754,88755 | clips=stand:0,walk:4,run:5
+
 # m_raptor
 display | m_raptor | 4806 | skins=6469,6471,6472,6473 | clips=stand:0,walk:4,run:5
 display | m_raptorP | 14341 | skins=14339,14340,14342 | clips=stand:0,walk:4,run:5
+
+# n_raptor
+mod | n_raptor | 59540 | skins=59538,59537,59539,59541 | clips=stand:0,walk:4,run:5
 
 # m_kodo
 display | m_kodo | 12246 | skins=11641,12240,12241,12242 | clips=stand:0,walk:4,run:5
 display | m_kodoP | 14578 | skins=14348,14349,14579 | clips=stand:0,walk:4,run:5
 
+# n_kodo
+mod | n_kodo | 12247 | skins=12245,12246,12241,12242 | clips=stand:0,walk:4,run:5
+mod | n_kodoP | 63580 | clips=stand:0,walk:4,run:5
+
 # m_mecha
 display | m_mecha | 6569 | skins=9473,9474,9475,10667 | clips=stand:0,walk:4,run:5
 display | m_mechaP | 14373 | skins=14372,14374,14375 | clips=stand:0,walk:4,run:5
+
+# n_mecha
+mod | n_mechaP | 63249 | clips=stand:0,walk:4,run:5
+mod | n_mechaQ | 92759 | clips=stand:0,walk:4,run:5
 
 # m_undead
 display | m_undead | 10671 | skins=5228,10670,10672 | clips=stand:0,walk:4,run:5
 display | m_undeadP | 10720 | skins=10718,10719,10721 | clips=stand:0,walk:4,run:5
 
+# n_undead
+mod | n_undead | 51048 | skins=88759,88760,131461 | clips=stand:0,walk:4,run:5
+mod | n_undeadP | 70474 | skins=70475,70476,70477 | clips=stand:0,walk:4,run:5
+
 # m_night
 display | m_night | 2346 | clips=stand:0,walk:4,run:5
 display | m_nightP | 14554 | skins=14553 | clips=stand:0,walk:4,run:5
+
+# n_night
+mod | n_night | 25159 | clips=stand:0,walk:4,run:5
+mod | n_nightP | 61363 | clips=stand:0,walk:4,run:5
+mod | n_nightQ | 75533 | clips=stand:0,walk:4,run:5
 
 # m_qiraji
 display | m_qiraji | 15681 | skins=15677,15678,15679,15680 | clips=stand:0,walk:4,run:5
@@ -524,8 +571,14 @@ display | m_qiraji | 15681 | skins=15677,15678,15679,15680 | clips=stand:0,walk:
 # m_turtle
 display | m_turtle | 17158 | clips=stand:0,walk:4,run:5
 
+# n_turtle
+mod | n_turtle | 105432 | skins=116674,120280,124518,139099 | clips=stand:0,walk:4,run:5
+
 # m_deer
 display | m_deer | 15902 | clips=stand:0,walk:4,run:5
+
+# n_deer
+mod | n_deer | 93545 | clips=stand:0,walk:4,run:5
 
 # m_mule
 display | m_mule | 14550 | skins=14546,14547,14548,14549 | clips=stand:0,walk:4,run:5
@@ -533,206 +586,252 @@ display | m_mule | 14550 | skins=14546,14547,14548,14549 | clips=stand:0,walk:4,
 # m_tall
 display | m_tall | 38 | skins=178,1220,1221,1281,1961 | clips=stand:0,walk:4,run:5
 
+# n_tall
+mod | n_tall | 38 | skins=178,1220,1221,1281,1961 | clips=stand:0,walk:4,run:5
+
 # m_gryphon
 display | m_gryphon | 1147 | clips=stand:0,walk:4,run:5
+
+# n_gryphon
+mod | n_gryphon | 17703 | skins=24688,28652 | clips=stand:0,walk:4,run:5
+mod | n_gryphonP | 17694 | clips=stand:0,walk:4,run:5
 
 # m_wyvern
 display | m_wyvern | 2157 | skins=11011,11012 | clips=stand:0,walk:4,run:5
 
+# n_wyvern
+mod | n_wyvern | 123105 | clips=stand:0,walk:4,run:5
+mod | n_wyvernP | 17720 | skins=17721,17719,17722 | clips=stand:0,walk:4,run:5
+
 # m_hippo
 display | m_hippo | 6756 | skins=479,3210,3212 | clips=stand:0,walk:4,run:5
+
+# n_hippo
+mod | n_hippo | 63621 | skins=63622 | clips=stand:0,walk:4,run:5
+mod | n_hippoP | 63623 | clips=stand:0,walk:4,run:5
+mod | n_hippoQ | 63624 | clips=stand:0,walk:4,run:5
 
 # m_drake
 display | m_drake | 5145 | skins=5645 | clips=stand:0,walk:4,run:5
 
+# n_drake
+mod | n_drake | 28053 | skins=28044,28045,28041,28040,28043 | clips=stand:0,walk:4,run:5
+
 # m_spider
 display | m_spider | 6891 | skins=5926,6890,6915 | clips=stand:0,walk:4,run:5
+
+# n_spider
+mod | n_spider | 73603 | skins=73601,73602 | clips=stand:0,walk:4,run:5
+mod | n_spiderN | 69276 | clips=stand:0,walk:4,run:5
 
 ; Circuitos nuevos.
 
 # ventormenta
-wmo | v_house | World/wmo/Azeroth/Buildings/HumanTwoStory/HumanTwoStory.wmo
-wmo | v_smith | World/wmo/Azeroth/Buildings/GoldshireBlacksmith/goldshireblacksmith.wmo
-wmo | v_chapel | World/wmo/Azeroth/Buildings/Chapel/Chapel.wmo
-wmo | v_barr | World/wmo/Azeroth/Buildings/Human_Barracks/Human_Barracks.wmo
-wmo | v_abbey | World/wmo/Azeroth/Buildings/NSabbey/NSabbey.wmo
-wmo | v_mage | World/wmo/Azeroth/Buildings/Magetower/magetower.wmo
-wmo | v_guard | World/wmo/Azeroth/Buildings/GuardTower/GuardTower.wmo
+modwmo | v_house | 3566778 | cap=256 | k=1.8018 | centro=1
+modwmo | v_smith | 880026 | cap=256 | k=0.9594 | centro=1
+modwmo | v_chapel | 948630 | cap=256 | k=2.2991 | centro=1
+modwmo | v_barr | 879796 | cap=256 | k=1.7711 | centro=1
+modwmo | v_abbey | 3389421 | cap=256 | k=2.0923 | centro=1
+modwmo | v_mage | 892819 | cap=256 | k=2.0364 | centro=1
+modwmo | v_guard | 852572 | cap=256 | k=1.2280 | centro=1
+modwmo | v_cath | 107550 | cap=256 | centro=1 | suelo=35 | trozos=223
+modwmo | v_magos | 107550 | cap=256 | centro=1 | suelo=3 | trozos=122
+modwmo | v_barrio | 107550 | cap=256 | centro=1 | suelo=3 | trozos=123
+modwmo | v_reloj | 107550 | cap=256 | centro=1 | suelo=19 | trozos=165
+modwmo | v_com1 | 107550 | cap=256 | centro=1 | suelo=-1 | trozos=52
+modwmo | v_mago1 | 107550 | cap=256 | centro=1 | suelo=0 | trozos=119
+modwmo | v_mago2 | 107550 | cap=256 | centro=1 | suelo=7 | trozos=125
+modwmo | v_mago3 | 107550 | cap=256 | centro=1 | suelo=-8 | trozos=120
+modwmo | v_viejo | 107550 | cap=256 | centro=1 | suelo=0 | trozos=22
 wmo | v_wall | World/wmo/Azeroth/Buildings/KeepWall/WallPiece01.wmo
 wmo | v_post | World/wmo/Azeroth/Buildings/KeepWall/WallPost01.wmo
 wmo | v_arch | World/wmo/Azeroth/Buildings/KeepWall/Gate01.wmo
-tex | g_ventormenta | Tileset/Elwynn/ElwynnGrassBase.blp
-tex | d_ventormenta | Tileset/Elwynn/ElwynnCobbleStoneBase.blp
-tex | r_ventormenta | Tileset/Duskwood/DuskwoodCobblestone.blp
-tex | k_ventormenta | Tileset/RedRidge/RedridgeRockBase.blp
-m2 | v_gate | World/Azeroth/Elwynn/Buildings/StormwindEntrance/StormwindGate.m2
-m2 | v_lamp | World/Generic/Human/Passive Doodads/Lamps/StormwindStreetlamp01.m2
-m2 | v_fount | World/Generic/Human/Passive Doodads/Fountains/StormwindFountain01.m2
+modtex | g_ventormenta | 3741067 | cap=512
+modtex | d_ventormenta | 929976 | cap=512
+modtex | r_ventormenta | 897959 | cap=512
+modtex | k_ventormenta | 1087614 | cap=512
+modwmo | v_gate | 1016231 | cap=256 | lod=1 | k=2.8580 | centro=1
+mod | v_lamp | 0 | file=1617303 | cap=256 | k=0.6902
+mod | v_fount | 0 | file=198247 | cap=256
 m2 | v_lion | World/Generic/Human/Passive Doodads/Statues/StatueLion.m2
-m2 | v_uther | World/Generic/Human/Passive Doodads/Statues/StatueTuralyon.m2
+mod | v_uther | 0 | file=383430 | cap=256 | k=1.3229
 m2 | v_khad | World/Generic/Human/Passive Doodads/Statues/StatueKhadgar.m2
-m2 | v_ban | World/Generic/Human/Passive Doodads/Banners/StormwindLionBanner.m2
+mod | v_ban | 0 | file=1021317 | cap=256 | k=1.3174
 m2 | v_plant | World/Generic/Human/Passive Doodads/PlanterBoxes/StormwindPlanter.m2
-m2 | v_stall | World/Generic/Human/Passive Doodads/VendorTents/StormwindVendorTent01.m2
-m2 | v_crate | World/Generic/Human/Passive Doodads/Crates/StormwindCrate01.m2
-m2 | v_bench | World/Generic/Human/Passive Doodads/Benches/StormWindBench01.m2
-m2 | v_fence | World/Azeroth/Elwynn/PassiveDoodads/ElwynnFences/ElwynnStoneFence.m2
-m2 | v_tree1 | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnTreeMid01.m2
-m2 | v_tree2 | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnFirTree01.m2
-m2 | v_tree3 | World/Azeroth/Elwynn/PassiveDoodads/Trees/ElwynnTreeCanopy02.m2
-m2 | v_bush1 | World/Azeroth/Elwynn/PassiveDoodads/Bush/ElwynnBush01.m2
-m2 | v_bush5 | World/Azeroth/Elwynn/PassiveDoodads/Bush/ElwynnBush05.m2
-m2 | v_grass1 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnDetailGrass/ElwynnDetailGrass01.m2
-m2 | v_flow1 | World/Azeroth/Elwynn/PassiveDoodads/Detail/ElwynnDetailFlowers/ElwynnDetailFlowers01.m2
+mod | v_stall | 0 | file=1594541 | cap=256 | k=0.6856
+mod | v_crate | 0 | file=959090 | cap=256 | k=0.6018
+mod | v_bench | 0 | file=2178143 | cap=256 | k=0.4701
+mod | v_fence | 0 | file=1602434 | cap=256 | valla=1
+mod | v_tree1 | 0 | file=978832 | cap=512 | k=0.3343
+mod | v_tree2 | 0 | file=1968401 | cap=512 | k=1.3500
+mod | v_tree3 | 0 | file=968133 | cap=512 | k=1.3496
+mod | v_bush1 | 0 | file=1559761 | cap=256 | k=2.2773
+mod | v_bush5 | 0 | file=1580753 | cap=256 | k=3.2124
+mod | v_grass1 | 0 | file=1686592 | cap=256 | k=0.2108
+mod | v_flow1 | 0 | file=1915347 | cap=256 | k=0.3595
+mod | v_onyxia | 8570 | cap=512 | clips=fly:234,stand:0
+mod | v_draco | 36713 | cap=256 | clips=walk:4,attack:17/16,stand:0
+mod | v_draco2 | 33185 | cap=256 | clips=walk:4,attack:17/16,stand:0
 m2 | v_cannon | World/Generic/Human/Passive Doodads/Cannon/Cannon01.m2
-display | v_horse | 2404 | clips=run:5,stand:0
+mod | v_horse | 2325 | clips=run:5,stand:0
 copy | mus/ventormenta.mp3 | Sound/Music/CityMusic/Stormwind/stormwind04-zone.mp3
 
 # orgrimmar
-wmo | o_hall | World/wmo/Kalimdor/Buildings/OrcGreatHall/OrcGreatHall.wmo
-wmo | o_fort | World/wmo/Kalimdor/Buildings/OrcFortress/OrcFortress.wmo
-wmo | o_barr | World/wmo/Kalimdor/Buildings/OrcBarracks/OrcBarracks.wmo
-wmo | o_smith | World/wmo/Kalimdor/Buildings/OrcBlacksmith/orcblacksmith.wmo
-wmo | o_hut | World/wmo/Kalimdor/Buildings/OrcHut/OrcHut.wmo
-wmo | o_two | World/wmo/Kalimdor/Buildings/OrcTwoStory/OrcTwoStory.wmo
-wmo | o_inn | World/wmo/Kalimdor/Buildings/OrcInn/OrcInn.wmo
-wmo | o_tower | World/wmo/Kalimdor/Buildings/OrcTower/OrcTower.wmo
-wmo | o_mage | World/wmo/Kalimdor/Buildings/OrcMageTower/OrcMageTower.wmo
-wmo | o_zep | World/wmo/Kalimdor/Buildings/OrcZeppelinHouse/OrcZeppelinHouse.wmo
-tex | g_orgrimmar | Tileset/Durotar/DurotarDirtSmooth.blp
-tex | d_orgrimmar | Tileset/Durotar/DurotarDirt.blp
-tex | r_orgrimmar | Tileset/Durotar/DurotarRoad.blp
-tex | k_orgrimmar | Tileset/Durotar/DurotarRock.blp
-m2 | o_fence | World/Generic/Orc/Passive Doodads/OrcFence/OrcFence.m2
-m2 | o_fpost | World/Generic/Orc/Passive Doodads/OrcFence/OrcFencePost.m2
-m2 | o_lamp | World/Generic/Orc/Passive Doodads/LampPosts/OrcBrazierStreetLamp.m2
+modwmo | o_hall | 985381 | cap=256 | lod=1 | k=1.1427 | centro=1
+modwmo | o_fort | 961915 | cap=256 | lod=1 | k=2.5123 | centro=1
+modwmo | o_barr | 1006611 | cap=256 | lod=1 | k=1.9237 | centro=1
+modwmo | o_smith | 962504 | cap=256 | k=0.8809 | centro=1
+modwmo | o_hut | 962202 | cap=256 | k=1.0008 | centro=1
+modwmo | o_two | 1064198 | cap=256 | k=0.7251 | centro=1
+modwmo | o_inn | 1016649 | cap=256 | k=1.4614 | centro=1
+modwmo | o_tower | 950933 | cap=256 | k=1.4813 | centro=1
+modwmo | o_mage | 963174 | cap=256 | lod=1 | k=1.2531 | centro=1
+modwmo | o_torre | 841418 | cap=256 | centro=1 | suelo=95 | trozos=32
+modwmo | o_toldo | 841418 | cap=256 | centro=1 | suelo=9 | trozos=47
+modwmo | o_trol | 841418 | cap=256 | centro=1 | suelo=82 | trozos=45
+modwmo | o_zep | 1103602 | cap=256 | k=1.5524 | centro=1
+modtex | g_orgrimmar | 3566370 | cap=512
+modtex | d_orgrimmar | 3566367 | cap=512
+modtex | r_orgrimmar | 916757 | cap=512
+modtex | k_orgrimmar | 841269 | cap=512
+mod | o_fence | 0 | file=969527 | cap=256 | valla=1
+mod | o_poste | 0 | file=850524 | cap=256
+mod | o_armas | 0 | file=879822 | cap=256
+mod | o_lanzas | 0 | file=962498 | cap=256
+mod | o_proto | 49337 | cap=512 | clips=fly:234,stand:0
+mod | o_felg | 18342 | cap=256 | clips=walk:4,attack:17/16,stand:0
+mod | o_felg2 | 5047 | cap=256 | clips=walk:4,attack:17/16,stand:0
+mod | o_infernal | 70052 | cap=256 | clips=run:5,stand:0
+mod | o_pua | 0 | file=878143 | cap=256
+mod | o_empal | 0 | file=195696 | cap=256
+mod | o_lamp | 0 | file=966212 | cap=256 | k=0.4458
 m2 | o_mano | World/Kalimdor/Orgrimmar/PassiveDoodads/ManarothTree/manerothTree.m2
-m2 | o_fire | World/Kalimdor/Orgrimmar/PassiveDoodads/OrgrimmarBonfire/OrgrimmarBonFire01.m2
+mod | o_fire | 0 | file=851876 | cap=256 | k=0.2875
 m2 | o_fall | World/Kalimdor/Orgrimmar/PassiveDoodads/Waterfalls/Orgrimmar_WaterfallA.m2
 m2 | o_drag | World/Kalimdor/ORGRIMMAR/PASSIVEDOODADS/OnyxiaTrophyPost/HordeOnyxiaTrophyPost.m2
-m2 | o_cliff1 | World/Kalimdor/Durotar/PassiveDoodads/Rocks/DurotarCliffRock01.m2
-m2 | o_cliff3 | World/Kalimdor/Durotar/PassiveDoodads/Rocks/DurotarCliffRock03.m2
-m2 | o_cliff5 | World/Kalimdor/Durotar/PassiveDoodads/Rocks/DurotarCliffRock05.m2
-m2 | o_rock1 | World/Kalimdor/Durotar/PassiveDoodads/Rocks/DurotarRock01.m2
-m2 | o_rock3 | World/Kalimdor/Durotar/PassiveDoodads/Rocks/DurotarRock03.m2
-m2 | o_rock5 | World/Kalimdor/Durotar/PassiveDoodads/Rocks/DurotarRock05.m2
-m2 | o_tree1 | World/Kalimdor/Durotar/PassiveDoodads/Trees/DurotarTree01.m2
-m2 | o_tree3 | World/Kalimdor/Durotar/PassiveDoodads/Trees/DurotarTree03.m2
-m2 | o_palm1 | World/Kalimdor/Durotar/PassiveDoodads/Trees/DurotarPalm01.m2
-m2 | o_palm2 | World/Kalimdor/Durotar/PassiveDoodads/Trees/DurotarPalm02.m2
-m2 | o_bush1 | World/Kalimdor/Durotar/PassiveDoodads/Bushes/DurotarBush01.m2
-m2 | o_bush2 | World/Kalimdor/Durotar/PassiveDoodads/Bushes/DurotarBush02.m2
-m2 | o_bush3 | World/Kalimdor/Durotar/PassiveDoodads/Bushes/DurotarBush03.m2
-m2 | o_tent1 | World/Generic/Orc/Passive Doodads/Tents/DurotarOrcTent01.m2
-m2 | o_crate1 | World/Generic/Orc/Passive Doodads/BarrelsandCrates/OrcCrate01.m2
-m2 | o_crate6 | World/Generic/Orc/Passive Doodads/BarrelsandCrates/OrcCrate06.m2
-m2 | o_ban1 | World/Generic/Orc/Passive Doodads/HordeBanners/HordeBanner01.m2
-m2 | o_ban3 | World/Generic/Orc/Passive Doodads/HordeBanners/HordeBanner03.m2
-m2 | o_skull | World/Generic/Orc/Passive Doodads/AnimalSkulls/CarnosaurSkull.m2
-display | o_wolf | 2328 | clips=run:5,stand:0
+mod | o_cliff1 | 0 | file=851285 | cap=256 | k=2.7070
+mod | o_cliff3 | 0 | file=851287 | cap=256 | k=1.7132
+mod | o_cliff5 | 0 | file=851289 | cap=256 | k=3.0201
+mod | o_rock1 | 0 | file=953073 | cap=256 | k=3.3633
+mod | o_rock3 | 0 | file=953067 | cap=256 | k=6.5969
+mod | o_rock5 | 0 | file=953075 | cap=256 | k=1.2807
+mod | o_tree1 | 0 | file=959939 | cap=512 | k=2.9395
+mod | o_tree3 | 0 | file=959941 | cap=512 | k=2.0995
+mod | o_palm1 | 0 | file=371183 | cap=256 | k=1.1359
+mod | o_palm2 | 0 | file=959653 | cap=512 | k=0.4352
+mod | o_bush1 | 0 | file=960218 | cap=256 | k=1.2931
+mod | o_bush2 | 0 | file=960887 | cap=256 | k=0.5549
+mod | o_bush3 | 0 | file=971936 | cap=256 | k=0.7613
+mod | o_tent1 | 0 | file=875065 | cap=256 | k=1.5997
+mod | o_crate1 | 0 | file=878880 | cap=256 | k=0.5906
+mod | o_crate6 | 0 | file=850848 | cap=256 | k=0.7823
+mod | o_ban1 | 0 | file=999438 | cap=256 | k=1.0955
+mod | o_ban3 | 0 | file=999440 | cap=256 | k=6.0076
+mod | o_skull | 0 | file=1663751 | cap=256 | k=0.0431
+mod | o_wolf | 54130 | clips=run:5,stand:0
 copy | mus/orgrimmar.mp3 | Sound/Music/CityMusic/Orgrimmar/orgrimmar01-zone.mp3
 
 # dunmorogh
-wmo | f_tower | World/wmo/KhazModan/Buildings/Dwarven_SnowTower/Dwarven_SnowTower.wmo
-wmo | f_inn | World/wmo/KhazModan/Buildings/Dwarven_Inn/snow_Inn/Snow_Inn.wmo
-wmo | f_barr | World/wmo/KhazModan/Buildings/Dwarven_Barracks/snow_barracks/snow_dwarfbarracks.wmo
-wmo | f_smith | World/wmo/KhazModan/Buildings/Dwarven_Blacksmith/Snow_Blacksmith/snow_blacksmith.wmo
-wmo | f_tav | World/wmo/KhazModan/Buildings/Dwarven_Tavern/snow_tavern/Snow_Tavern.wmo
-tex | g_dunmorogh | Tileset/IronForge/IronForgeSnow01solid.blp
-tex | d_dunmorogh | Tileset/IronForge/IronForgeSnow04Rock.blp
-tex | r_dunmorogh | Tileset/IronForge/IronForgeRock06road2.blp
-tex | k_dunmorogh | Tileset/IronForge/IronForgeRock07mountain.blp
-m2 | f_pine1 | World/KhazModan/Ironforge/PassiveDoodads/Trees/IronForgePine01.m2
-m2 | f_pine2 | World/KhazModan/Ironforge/PassiveDoodads/Trees/IronForgePine02.m2
-m2 | f_tree1 | World/KhazModan/Ironforge/PassiveDoodads/Trees/IronForgeTree01.m2
-m2 | f_tree3 | World/KhazModan/Ironforge/PassiveDoodads/Trees/IronForgeTree03.m2
-m2 | f_tree5 | World/KhazModan/Ironforge/PassiveDoodads/Trees/IronForgeSnowTree01.m2
-m2 | f_win1 | World/KhazModan/Ironforge/PassiveDoodads/Trees/WinterTree01.m2
-m2 | f_win3 | World/KhazModan/Ironforge/PassiveDoodads/Trees/WinterTree03.m2
-m2 | f_mid1 | World/KhazModan/Ironforge/PassiveDoodads/Trees/WinterMidTree01.m2
-m2 | f_sm1 | World/KhazModan/Ironforge/PassiveDoodads/Trees/WinterSmallTree01.m2
-m2 | f_bush | World/KhazModan/Ironforge/PassiveDoodads/Bush/IronForgeSnowyBush02.m2
+modwmo | f_tower | 852572 | cap=256 | k=1.1517 | centro=1
+modwmo | f_inn | 3566776 | cap=256 | k=1.4962 | centro=1
+modwmo | f_barr | 879796 | cap=256 | k=2.4295 | centro=1
+modwmo | f_smith | 880026 | cap=256 | k=1.0651 | centro=1
+modwmo | f_tav | 3389421 | cap=256 | k=1.3182 | centro=1
+modtex | g_dunmorogh | 794746 | cap=512
+modtex | d_dunmorogh | 1592975 | cap=512
+modtex | r_dunmorogh | 1087617 | cap=512
+modtex | k_dunmorogh | 1087614 | cap=512
+mod | f_pine1 | 0 | file=196027 | cap=512 | k=0.5235
+mod | f_pine2 | 0 | file=196028 | cap=512 | k=1.0183
+mod | f_tree1 | 0 | file=196028 | cap=512 | k=0.4885
+mod | f_tree3 | 0 | file=196028 | cap=512 | k=1.0456
+mod | f_tree5 | 0 | file=1795474 | cap=512 | k=1.7264
+mod | f_win1 | 0 | file=196104 | cap=512 | k=0.5368
+mod | f_win3 | 0 | file=196105 | cap=512 | k=0.4204
+mod | f_mid1 | 0 | file=1795474 | cap=512 | k=2.3706
+mod | f_sm1 | 0 | file=196104 | cap=512 | k=0.0938
+mod | f_bush | 0 | file=4078311 | cap=256 | k=0.4784
 m2 | f_cliff1 | World/KhazModan/Ironforge/PassiveDoodads/Rocks/IronForgeCliff01.m2
-m2 | f_cliff3 | World/KhazModan/Ironforge/PassiveDoodads/Rocks/IronForgeCliff03.m2
-m2 | f_rock1 | World/KhazModan/Ironforge/PassiveDoodads/Rocks/SnowyTowerRock01.m2
-m2 | f_rock2 | World/KhazModan/Ironforge/PassiveDoodads/Rocks/SnowyTowerRock02.m2
+mod | f_cliff3 | 0 | file=194313 | cap=256 | k=0.9007
+mod | f_rock1 | 0 | file=194313 | cap=256 | k=7.7665
+mod | f_rock2 | 0 | file=194313 | cap=256 | k=4.6458
 m2 | f_statue | World/KhazModan/Ironforge/PassiveDoodads/Statues/IronforgeStatue_01.m2
-m2 | f_tank | World/KhazModan/Ironforge/PassiveDoodads/SteamTank/IronForgeSteamTankRuined01.m2
-m2 | f_fence | World/KhazModan/Ironforge/PassiveDoodads/Fences/DunMoroghStoneFence02.m2
-m2 | f_lamp | World/Generic/Dwarf/Passive Doodads/LampPosts/AnvilmarLampPost.m2
-m2 | f_ban | World/Generic/Dwarf/Passive Doodads/Banners/IronForgeBanner01.m2
+mod | f_tank | 0 | file=999918 | cap=256 | k=1.1374
+mod | f_fence | 0 | file=2428719 | cap=256 | valla=1
+mod | f_lamp | 0 | file=1617303 | cap=256 | k=0.3142
+mod | f_ban | 0 | file=1021359 | cap=256 | k=0.8518
 m2 | f_gear | World/KhazModan/Ironforge/PassiveDoodads/GnomeArea/GnomeKingGear.m2
-display | f_yeti | 865 | clips=run:5,stand:0
+mod | f_yeti | 74269 | clips=run:5,stand:0
 copy | mus/dunmorogh.mp3 | Sound/Music/ZoneMusic/Mountain/DayMountain01.mp3
 
 # tanaris
-wmo | t_b1 | World/wmo/Kalimdor/Buildings/GoblinHut/KL_Tanaris_GoblinBld_A.wmo
-wmo | t_b2 | World/wmo/Kalimdor/Buildings/GoblinHut/KL_Tanaris_GoblinBld_B.wmo
-wmo | t_b3 | World/wmo/Kalimdor/Buildings/GoblinHut/KL_Tanaris_GoblinBld_C.wmo
-wmo | t_b4 | World/wmo/Kalimdor/Buildings/GoblinHut/KL_Tanaris_GoblinBld_D.wmo
-tex | g_tanaris | Tileset/Tanaris/TanarisSandBase01.blp
-tex | d_tanaris | Tileset/Tanaris/TanarisSandStones.blp
-tex | r_tanaris | Tileset/Tanaris/TanarisCrackedGround.blp
-tex | k_tanaris | Tileset/Tanaris/TanarisRockBase01.blp
-m2 | t_cact1 | World/Kalimdor/Tanaris/PassiveDoodads/Cacti/TanarisCactus01.m2
-m2 | t_cact2 | World/Kalimdor/Tanaris/PassiveDoodads/Cacti/TanarisCactus02.m2
-m2 | t_cact4 | World/Kalimdor/Tanaris/PassiveDoodads/Cacti/TanarisCactus04.m2
-m2 | t_cact6 | World/Kalimdor/Tanaris/PassiveDoodads/Cacti/TanarisCactus06.m2
-m2 | t_rock1 | World/Kalimdor/Tanaris/PassiveDoodads/Rocks/TanarisRock01.m2
-m2 | t_rock2 | World/Kalimdor/Tanaris/PassiveDoodads/Rocks/TanarisRock02.m2
-m2 | t_rock3 | World/Kalimdor/Tanaris/PassiveDoodads/Rocks/TanarisRock03.m2
-m2 | t_rock5 | World/Kalimdor/Tanaris/PassiveDoodads/Rocks/TanarisRock05.m2
-m2 | t_rock6 | World/Kalimdor/Tanaris/PassiveDoodads/Rocks/TanarisRock06.m2
-m2 | t_rock7 | World/Kalimdor/Tanaris/PassiveDoodads/Rocks/TanarisRock07.m2
+modwmo | t_b1 | 5527962 | cap=256 | lod=1 | k=0.9417 | centro=1
+modwmo | t_b2 | 983931 | cap=256 | lod=1 | k=0.5962 | centro=1
+modwmo | t_b3 | 319102 | cap=256 | k=1.2084 | centro=1
+modwmo | t_b4 | 314816 | cap=256 | k=0.8085 | centro=1
+modtex | g_tanaris | 1088062 | cap=512
+modtex | d_tanaris | 1361968 | cap=512
+modtex | r_tanaris | 987398 | cap=512
+modtex | k_tanaris | 982413 | cap=512
+mod | t_cact1 | 0 | file=841377 | cap=256 | k=1.0221
+mod | t_cact2 | 0 | file=841542 | cap=256 | k=1.3779
+mod | t_cact4 | 0 | file=841544 | cap=256 | k=0.4693
+mod | t_cact6 | 0 | file=904929 | cap=256 | k=0.8589
+mod | t_rock1 | 0 | file=953075 | cap=256 | k=0.4795
+mod | t_rock2 | 0 | file=953069 | cap=256 | k=0.8090
+mod | t_rock3 | 0 | file=953063 | cap=256 | k=0.6919
+mod | t_rock5 | 0 | file=953061 | cap=256 | k=0.4832
+mod | t_rock6 | 0 | file=953065 | cap=256 | k=0.5781
+mod | t_rock7 | 0 | file=1063648 | cap=256 | k=0.5855
 m2 | t_wall | World/Kalimdor/Tanaris/PassiveDoodads/Goblin/TanarisGoblinWall01.m2
 m2 | t_gate | World/Kalimdor/Tanaris/PassiveDoodads/Goblin/TanarisGoblinWallGateBigBits.m2
-m2 | t_wt | World/Kalimdor/Tanaris/PassiveDoodads/WaterTower/TanarisWaterTower.m2
-m2 | t_bone1 | World/Kalimdor/Barrens/PassiveDoodads/Bones/KotoBeastBone01.m2
-m2 | t_bone2 | World/Kalimdor/Barrens/PassiveDoodads/Bones/KotoBeastBone02.m2
-m2 | t_bone3 | World/Kalimdor/Barrens/PassiveDoodads/Bones/KotoBeastBone03.m2
-m2 | t_palm1 | World/Kalimdor/Durotar/PassiveDoodads/Trees/DurotarPalm03.m2
-m2 | t_tent1 | World/Generic/Goblin/PassiveDoodads/GoblinTents/GoblinTent04.m2
-m2 | t_tent2 | World/Generic/Goblin/PassiveDoodads/GoblinTents/GoblinTent06.m2
+modwmo | t_wt | 314508 | cap=256 | k=0.8926 | centro=1
+mod | t_bone1 | 0 | file=1604329 | cap=256 | k=5.3877
+mod | t_bone2 | 0 | file=1604330 | cap=256 | k=3.6798
+mod | t_bone3 | 0 | file=1664285 | cap=256 | k=0.5591
+mod | t_palm1 | 0 | file=371183 | cap=256 | k=1.5577
+mod | t_tent1 | 0 | file=308848 | cap=256 | k=0.9914
+mod | t_tent2 | 0 | file=406642 | cap=256 | k=0.2793
 m2 | t_hay | World/Kalimdor/ThousandNeedles/PassiveDoodads/HayBails/Straightaway03.m2
 display | t_scorp | 2414 | clips=run:5,stand:0
 copy | mus/tanaris.mp3 | Sound/Music/ZoneMusic/Desert/DayDesert01.mp3
 
 # frondavil
-tex | g_frondavil | Tileset/Felwood/FelwoodMoss.blp
-tex | d_frondavil | Tileset/Felwood/FelwoodCorruptSlimeSolid.blp
-tex | r_frondavil | Tileset/Felwood/FelwoodRoad.blp
-tex | k_frondavil | Tileset/Felwood/FelwoodRock.blp
-m2 | l_tree1 | World/Kalimdor/Felwood/PassiveDoodads/Tree/FelwoodTree01.m2
-m2 | l_tree2 | World/Kalimdor/Felwood/PassiveDoodads/Tree/FelwoodTree02.m2
-m2 | l_tree4 | World/Kalimdor/Felwood/PassiveDoodads/Tree/FelwoodTree04.m2
-m2 | l_tree6 | World/Kalimdor/Felwood/PassiveDoodads/Tree/FelwoodTree06.m2
-m2 | l_sub1 | World/Kalimdor/Felwood/PassiveDoodads/Tree/FelwoodTreeSub01.m2
-m2 | l_sub3 | World/Kalimdor/Felwood/PassiveDoodads/Tree/FelwoodTreeSub03.m2
-m2 | l_stump | World/Kalimdor/Felwood/PassiveDoodads/Tree/FelwoodTreeStump01.m2
-m2 | l_bush1 | World/Kalimdor/Felwood/PassiveDoodads/Bush/FelwoodBush01.m2
-m2 | l_bush3 | World/Kalimdor/Felwood/PassiveDoodads/Bush/FelwoodBush03.m2
-m2 | l_mush1 | World/Kalimdor/Felwood/PassiveDoodads/FelwoodMushrooms/FelwoodMushroom01.m2
-m2 | l_mush2 | World/Kalimdor/Felwood/PassiveDoodads/FelwoodMushrooms/FelwoodMushroom02.m2
-m2 | l_root1 | World/Kalimdor/Felwood/PassiveDoodads/Roots/FelwoodRoots01.m2
-m2 | l_root3 | World/Kalimdor/Felwood/PassiveDoodads/Roots/FelwoodRoots03.m2
-m2 | l_lamp | World/Kalimdor/Felwood/PassiveDoodads/Lamp/FelwoodLamp01.m2
-m2 | l_ent | World/Kalimdor/Felwood/PassiveDoodads/TreeEants/PetrifiedTreant01.m2
-m2 | l_ent2 | World/Kalimdor/Felwood/PassiveDoodads/TreeEants/PetrifiedTreant02.m2
+modtex | g_frondavil | 970970 | cap=512
+modtex | d_frondavil | 1121226 | cap=512
+modtex | r_frondavil | 1508651 | cap=512
+modtex | k_frondavil | 1244630 | cap=512
+mod | l_tree1 | 0 | file=968265 | cap=512 | k=1.2481
+mod | l_tree2 | 0 | file=968267 | cap=512 | k=0.3581
+mod | l_tree4 | 0 | file=1102826 | cap=512 | k=1.2829
+mod | l_tree6 | 0 | file=1120416 | cap=512 | k=1.1676
+mod | l_sub1 | 0 | file=1102827 | cap=512 | k=2.1913
+mod | l_sub3 | 0 | file=201915 | cap=256
+mod | l_stump | 0 | file=1102829 | cap=512 | k=1.3378
+mod | l_bush1 | 0 | file=1116197 | cap=256 | k=1.0734
+mod | l_bush3 | 0 | file=1779302 | cap=256 | k=2.0172
+mod | l_mush1 | 0 | file=1102572 | cap=256 | k=0.3672
+mod | l_mush2 | 0 | file=1102573 | cap=256 | k=0.3217
+mod | l_root1 | 0 | file=1127491 | cap=256 | k=1.5043
+mod | l_root3 | 0 | file=1127509 | cap=256 | k=0.3941
+mod | l_lamp | 0 | file=1109540 | cap=512 | k=0.8188
+mod | l_ent | 0 | file=201924 | cap=256
+mod | l_ent2 | 0 | file=201925 | cap=256
 m2 | l_arch | World/Kalimdor/Ashenvale/PassiveDoodads/SatyrRuins/RuinsSatyrArch.m2
-m2 | l_pil1 | World/Kalimdor/Ashenvale/PassiveDoodads/SatyrRuins/RuinsSatyrPillar01.m2
-m2 | l_pil2 | World/Kalimdor/Ashenvale/PassiveDoodads/SatyrRuins/RuinsSatyrPillar02.m2
+mod | l_pil1 | 0 | file=1081010 | cap=256 | k=1.0248
+mod | l_pil2 | 0 | file=1081011 | cap=256 | k=0.6214
 m2 | l_wall1 | World/Kalimdor/Ashenvale/PassiveDoodads/SatyrRuins/RuinsSatyrWall01.m2
-m2 | l_wall3 | World/Kalimdor/Ashenvale/PassiveDoodads/SatyrRuins/RuinsSatyrWall03.m2
+mod | l_wall3 | 0 | file=1398481 | cap=256 | valla=1
 m2 | l_tot1 | World/Kalimdor/Ashenvale/PassiveDoodads/SatyrTotem/AshenSatyrTotem01.m2
 m2 | l_tot3 | World/Kalimdor/Ashenvale/PassiveDoodads/SatyrTotem/AshenSatyrTotem03.m2
-display | l_bear | 820 | clips=run:5,stand:0
+mod | l_bear | 66697 | clips=run:5,stand:0
 copy | mus/frondavil.mp3 | Sound/Music/ZoneMusic/EvilForest/DayEvilForest01.mp3
 
 # ungoro
-tex | g_ungoro | Tileset/UnGoro/UnGoroMossroot.blp
-tex | d_ungoro | Tileset/UnGoro/UnGoroPlants.blp
-tex | r_ungoro | Tileset/UnGoro/UnGoroDirt.blp
-tex | k_ungoro | Tileset/UnGoro/UnGoroRock.blp
+modtex | g_ungoro | 1525695 | cap=512
+modtex | d_ungoro | 1530841 | cap=512
+modtex | r_ungoro | 942266 | cap=512
+modtex | k_ungoro | 1089792 | cap=512
 m2 | u_arch | World/Kalimdor/UnGoro/PassiveDoodads/Archway/UngoroArchway01.m2
 m2 | u_pyl | World/Kalimdor/UnGoro/PassiveDoodads/Crystals/UngoroCrystalPylon01.m2
 m2 | u_cb | World/Kalimdor/UnGoro/PassiveDoodads/Crystals/UngoroCrystal_Blue01.m2
@@ -740,93 +839,93 @@ m2 | u_cg | World/Kalimdor/UnGoro/PassiveDoodads/Crystals/UngoroCrystal_Green01.
 m2 | u_cr | World/Kalimdor/UnGoro/PassiveDoodads/Crystals/UngoroCrystal_Red01.m2
 m2 | u_cy | World/Kalimdor/UnGoro/PassiveDoodads/Crystals/UngoroCrystal_Yellow01.m2
 m2 | u_gey | World/Kalimdor/UnGoro/PassiveDoodads/Geyser/UngoroGeyser01.m2
-m2 | u_rock6 | World/Kalimdor/UnGoro/PassiveDoodads/Rocks/UngoroRock06.m2
-m2 | u_rock8 | World/Kalimdor/UnGoro/PassiveDoodads/Rocks/UngoroRock08.m2
-m2 | u_rock10 | World/Kalimdor/UnGoro/PassiveDoodads/Rocks/UngoroRock10.m2
-m2 | u_rock12 | World/Kalimdor/UnGoro/PassiveDoodads/Rocks/UngoroRock12.m2
-m2 | u_rock14 | World/Kalimdor/UnGoro/PassiveDoodads/Rocks/UngoroRock14.m2
+mod | u_rock6 | 0 | file=1538632 | cap=256 | k=3.4287
+mod | u_rock8 | 0 | file=968809 | cap=256 | k=2.3231
+mod | u_rock10 | 0 | file=1538665 | cap=256 | k=3.1937
+mod | u_rock12 | 0 | file=968811 | cap=256 | k=2.7746
+mod | u_rock14 | 0 | file=1538664 | cap=256 | k=1.1160
 m2 | u_corpse | World/Kalimdor/UnGoro/PassiveDoodads/ThreshadonCorpse/UngoroThreshadonCorpse.m2
-m2 | u_bite | World/Kalimdor/UnGoro/PassiveDoodads/Trees/UngoroTreeBite.m2
-m2 | u_tree1 | World/Azeroth/Stranglethorn/PassiveDoodads/Trees/StranglethornTree01/StranglethornTree01.m2
-m2 | u_tree2 | World/Azeroth/Stranglethorn/PassiveDoodads/Trees/StranglethornTree02/StranglethornTree02.m2
-m2 | u_tree4 | World/Azeroth/Stranglethorn/PassiveDoodads/Trees/StranglethornTree04/StranglethornTree04.m2
-m2 | u_fern5 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornFern05.m2
-m2 | u_fern6 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornFern06.m2
-m2 | u_fern1 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornFern01.m2
-m2 | u_plant2 | World/Azeroth/Stranglethorn/PassiveDoodads/Detail/StrangleThornPlant02.m2
-m2 | u_wall | World/Azeroth/Stranglethorn/PassiveDoodads/Aquaduct/aquaductstone_straight.m2
+mod | u_bite | 0 | file=968133 | cap=512 | k=2.2372
+mod | u_tree1 | 0 | file=978245 | cap=512 | k=0.9869
+mod | u_tree2 | 0 | file=982429 | cap=512 | k=0.4047
+mod | u_tree4 | 0 | file=848997 | cap=512 | k=1.5942
+mod | u_fern5 | 0 | file=1676128 | cap=256 | k=2.6263
+mod | u_fern6 | 0 | file=1090375 | cap=256 | k=2.5717
+mod | u_fern1 | 0 | file=1673145 | cap=256 | k=0.5552
+mod | u_plant2 | 0 | file=1689922 | cap=256 | k=0.3198
+mod | u_wall | 0 | file=1595718 | cap=256 | valla=1
 display | u_rex | 5305 | clips=run:5,stand:0
-display | u_raptor | 787 | clips=run:5,stand:0
+mod | u_raptor | 59540 | clips=run:5,stand:0
 copy | mus/ungoro.mp3 | Sound/Music/ZoneMusic/Jungle/DayJungle03.mp3
 
 # vallefresno
-wmo | h_house | World/wmo/Kalimdor/Buildings/NightElfSmallHouse/NightElfSmallHouse.wmo
-wmo | h_two | World/wmo/Kalimdor/Buildings/NightElf2Story/NightElf2Story.wmo
+modwmo | h_house | 1116401 | cap=256 | k=1.3438 | centro=1
+modwmo | h_two | 1116403 | cap=256 | lod=1 | k=1.2050 | centro=1
 wmo | h_well | World/wmo/Kalimdor/Buildings/NightElfMoonWell/NightElfMoonWellOrnate.wmo
-wmo | h_tower | World/wmo/Kalimdor/Buildings/NightElfGuardTower/NightElfGuardTower.wmo
-wmo | h_temple | World/wmo/Kalimdor/Buildings/ClassicalElfRuins/ClassicalElfTemple.wmo
-wmo | h_ruin1 | World/wmo/Kalimdor/Buildings/ClassicalElfRuins/ClassicalElfRuin01.wmo
-wmo | h_ruin4 | World/wmo/Kalimdor/Buildings/ClassicalElfRuins/ClassicalElfRuin04.wmo
-tex | g_vallefresno | Tileset/Ashenvale/AshenvaleGrass.blp
-tex | d_vallefresno | Tileset/Ashenvale/AshenvaleMossBase.blp
-tex | r_vallefresno | Tileset/Ashenvale/AshenvaleRoad.blp
-tex | k_vallefresno | Tileset/Ashenvale/AshenvaleRock.blp
-m2 | h_tree1 | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleTrees/AshenvaleTree01.m2
-m2 | h_tree2 | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleTrees/AshenvaleTree02.m2
-m2 | h_tree3 | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleTrees/AshenvaleTree03.m2
-m2 | h_tree5 | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleTrees/AshenvaleTree05.m2
+modwmo | h_tower | 1116402 | cap=256 | k=1.7410 | centro=1
+modwmo | h_temple | 1100587 | cap=256 | k=5.5101 | centro=1
+modwmo | h_ruin1 | 1278559 | cap=256 | k=1.0917 | centro=1
+modwmo | h_ruin4 | 1138997 | cap=256 | k=1.3962 | centro=1
+modtex | g_vallefresno | 4034506 | cap=512
+modtex | d_vallefresno | 1093815 | cap=512
+modtex | r_vallefresno | 1380594 | cap=512
+modtex | k_vallefresno | 840218 | cap=512
+mod | h_tree1 | 0 | file=1093845 | cap=512 | k=4.8874
+mod | h_tree2 | 0 | file=1721768 | cap=512 | k=2.6030
+mod | h_tree3 | 0 | file=1721769 | cap=512 | k=1.1312
+mod | h_tree5 | 0 | file=1100379 | cap=512 | k=0.3104
 m2 | h_stump | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleStumps/AshenvaleStump01.m2
-m2 | h_log | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleTreeLogs/AshenvaleTreeLog01.m2
-m2 | h_root1 | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleRoots/AshenvaleRoots01.m2
-m2 | h_rock1 | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleRocks/AshenvaleRock01.m2
-m2 | h_rock3 | World/Kalimdor/Ashenvale/PassiveDoodads/AshenvaleRocks/AshenvaleRock03.m2
-m2 | h_star | World/Kalimdor/Ashenvale/PassiveDoodads/Bush/AshenvalePlantStardust.m2
-m2 | h_shrine | World/Kalimdor/Ashenvale/PassiveDoodads/Shrines/DryadShrine01.m2
+mod | h_log | 0 | file=1246908 | cap=256 | k=0.2910
+mod | h_root1 | 0 | file=1244601 | cap=256 | k=1.0701
+mod | h_rock1 | 0 | file=1100424 | cap=256 | k=0.7285
+mod | h_rock3 | 0 | file=1100423 | cap=256 | k=0.7645
+mod | h_star | 0 | file=1252901 | cap=256 | k=2.8625
+mod | h_shrine | 0 | file=1257800 | cap=256 | k=2.1902
 m2 | h_neshr | World/Kalimdor/Ashenvale/PassiveDoodads/Shrines/NEShrine.m2
-m2 | h_lamp | World/Generic/NightElf/Passive Doodads/Lamps/KalidarStreetLamp01.m2
-m2 | h_gate | World/Generic/NightElf/Passive Doodads/Gates/KalidarMoonGate.m2
-m2 | h_owl | World/Generic/NightElf/Passive Doodads/Banners/NightElfOwlBanner01.m2
-m2 | h_pries | World/Generic/NightElf/Passive Doodads/Statues/StatueNEPriestess.m2
-m2 | h_bush | World/Kalimdor/Felwood/PassiveDoodads/Bush/FelwoodBush02.m2
-m2 | h_fence | World/Azeroth/Elwynn/PassiveDoodads/ElwynnFences/ElwynnWoodFence01.m2
-display | h_bear | 865 | clips=run:5,stand:0
+mod | h_lamp | 0 | file=2430796 | cap=512 | k=0.8516
+mod | h_gate | 0 | file=1247980 | cap=256 | k=0.8456
+mod | h_owl | 0 | file=1096751 | cap=256 | k=0.6926
+mod | h_pries | 0 | file=1117410 | cap=256 | k=2.7250
+mod | h_bush | 0 | file=1094429 | cap=256 | k=1.1016
+mod | h_fence | 0 | file=1379080 | cap=256 | valla=1
+mod | h_bear | 147805 | clips=run:5,stand:0
 copy | mus/vallefresno.mp3 | Sound/Music/ZoneMusic/EnchantedForest/EnchantedForest01.mp3
 
 # ocaso
-wmo | c_house | World/wmo/Azeroth/Buildings/Duskwood_HumanTwoStory/Duskwood_HumanTwoStory.wmo
-wmo | c_inn | World/wmo/Azeroth/Buildings/Duskwood_Inn/Duskwood_Inn.wmo
-wmo | c_chapel | World/wmo/Azeroth/Buildings/Chapel/DuskwoodChapel.wmo
-wmo | c_barn | World/wmo/Azeroth/Buildings/DuskwoodAbandoned_Barn/DuskwoodAbandoned_Barn.wmo
-wmo | c_mage | World/wmo/Azeroth/Buildings/Duskwood_MageTower/Duskwood_MageTower.wmo
-tex | g_ocaso | Tileset/Duskwood/DUSKWOODGRASSBASE.blp
-tex | d_ocaso | Tileset/Duskwood/DuskwoodDirt.blp
-tex | r_ocaso | Tileset/Duskwood/DuskwoodCobblestone2.blp
-tex | k_ocaso | Tileset/Duskwood/DuskwoodRock.blp
-m2 | c_spook1 | World/Azeroth/Duskwood/PassiveDoodads/Trees/DuskwoodSpookyTree01.m2
-m2 | c_spook2 | World/Azeroth/Duskwood/PassiveDoodads/Trees/DuskwoodSpookyTree02.m2
-m2 | c_spook3 | World/Azeroth/Duskwood/PassiveDoodads/Trees/DuskwoodSpookyTree03.m2
-m2 | c_tree6 | World/Azeroth/Duskwood/PassiveDoodads/Trees/DuskwoodTree06.m2
-m2 | c_tree7 | World/Azeroth/Duskwood/PassiveDoodads/Trees/DuskwoodTree07.m2
-m2 | c_can1 | World/Azeroth/Duskwood/PassiveDoodads/Trees/DuskwoodTreeCanopy01.m2
-m2 | c_can2 | World/Azeroth/Duskwood/PassiveDoodads/Trees/DuskwoodTreeCanopy02.m2
-m2 | c_white | World/Azeroth/Duskwood/PassiveDoodads/Trees/DuskwoodWhiteTree.m2
-m2 | c_bush1 | World/Azeroth/Duskwood/PassiveDoodads/Bush/DuskwoodBush01.m2
-m2 | c_bush4 | World/Azeroth/Duskwood/PassiveDoodads/Bush/DuskwoodBush04.m2
-m2 | c_pump | World/Azeroth/Duskwood/PassiveDoodads/Bush/Pumpkin01.m2
-m2 | c_patch | World/Azeroth/Duskwood/PassiveDoodads/Bush/PumpkinPatch01.m2
+modwmo | c_house | 255414 | cap=256 | k=0.8535 | centro=1
+modwmo | c_inn | 1114531 | cap=256 | k=0.9322 | centro=1
+modwmo | c_chapel | 317380 | cap=256 | k=1.0293 | centro=1
+modwmo | c_barn | 308349 | cap=256 | k=1.4710 | centro=1
+modwmo | c_mage | 364542 | cap=256 | k=2.7286 | centro=1
+modtex | g_ocaso | 920748 | cap=512
+modtex | d_ocaso | 904775 | cap=512
+modtex | r_ocaso | 1711473 | cap=512
+modtex | k_ocaso | 1089586 | cap=512
+mod | c_spook1 | 0 | file=1623721 | cap=512 | k=1.1169
+mod | c_spook2 | 0 | file=1624737 | cap=512 | k=0.7970
+mod | c_spook3 | 0 | file=1623721 | cap=512 | k=0.8022
+mod | c_tree6 | 0 | file=1675299 | cap=512 | k=1.7512
+mod | c_tree7 | 0 | file=1723803 | cap=512 | k=0.8208
+mod | c_can1 | 0 | file=1081518 | cap=512 | k=4.7629
+mod | c_can2 | 0 | file=2166233 | cap=512 | k=0.6094
+mod | c_white | 0 | file=1624162 | cap=512 | k=0.6572
+mod | c_bush1 | 0 | file=1722378 | cap=256 | k=4.0563
+mod | c_bush4 | 0 | file=1659598 | cap=256 | k=1.6188
+mod | c_pump | 0 | file=916535 | cap=256 | k=1.3755
+mod | c_patch | 0 | file=916539 | cap=256 | k=0.9792
 m2 | c_crow | World/Azeroth/Duskwood/PassiveDoodads/DuskwoodScarecrow/DuskScarecrow.m2
 m2 | c_hearse | World/Azeroth/Duskwood/PassiveDoodads/DuskwoodHearse/DuskwoodHearse.m2
-m2 | c_maus | World/Azeroth/Duskwood/PassiveDoodads/Mausoleum/DuskwoodMausoleum.m2
-m2 | c_tomb5 | World/Azeroth/Duskwood/PassiveDoodads/Tombs/TombStone05.m2
-m2 | c_tomb7 | World/Azeroth/Duskwood/PassiveDoodads/Tombs/TombStone07.m2
-m2 | c_monu | World/Azeroth/Duskwood/PassiveDoodads/Tombs/TombStoneMonument02.m2
-m2 | c_cross | World/Azeroth/Duskwood/PassiveDoodads/Tombs/WoodCross01.m2
+modwmo | c_maus | 3009170 | cap=256 | k=1.2711 | centro=1
+mod | c_tomb5 | 0 | file=1694544 | cap=256 | k=0.9065
+mod | c_tomb7 | 0 | file=1694548 | cap=256 | k=1.0970
+mod | c_monu | 0 | file=1694550 | cap=256 | k=1.8215
+mod | c_cross | 0 | file=1694535 | cap=256 | k=1.4382
 m2 | c_gate | World/Azeroth/Duskwood/PassiveDoodads/Gates/DuskWoodTallCemetaryGate.m2
-m2 | c_rock1 | World/Azeroth/Duskwood/PassiveDoodads/Rocks/DuskwoodBoulder01.m2
-m2 | c_rock3 | World/Azeroth/Duskwood/PassiveDoodads/Rocks/DuskwoodBoulder03.m2
-m2 | c_fence | World/Azeroth/Duskwood/PassiveDoodads/IronGate/GateSegment01.m2
-m2 | c_lamp | World/Generic/Human/Passive Doodads/LampPosts/DuskwoodLamppost.m2
-m2 | c_grass | World/Azeroth/Duskwood/PassiveDoodads/Detail/DuskwoodGrass01/DuskwoodGrass01.m2
+mod | c_rock1 | 0 | file=1574744 | cap=256 | k=1.9850
+mod | c_rock3 | 0 | file=1574744 | cap=256 | k=2.8975
+mod | c_fence | 0 | file=1611738 | cap=256 | valla=1
+mod | c_lamp | 0 | file=2835378 | cap=256 | k=0.4867
+mod | c_grass | 0 | file=2203740 | cap=256 | k=0.2826
 display | c_ghoul | 547 | clips=run:5,stand:0
 copy | mus/ocaso.mp3 | Sound/Music/Musical Moments/haunted/haunted01.mp3
 
@@ -839,7 +938,7 @@ m2 | x_crate2 | World/Generic/PassiveDoodads/Crate02/Crate02.m2
 m2 | x_mine | World/Goober/LandMineAlteracValley.m2
 m2 | x_axe | Item/ObjectComponents/Weapon/Axe_2H_Horde_D_01.m2 | tex=Item/ObjectComponents/Weapon/Axe_2H_Horde_D_01Black.blp
 m2 | x_trunk | World/Generic/Human/Passive Doodads/CatapultRuins/CatapultTrunk01.m2
-m2 | x_totem | Creature/Spells/AirElementalTotem.m2
+mod | x_totem | 0 | file=125990 | cap=256
 m2 | x_totem2 | World/Kalimdor/Winterspring/PassiveDoodads/FurbolgTotems/FurbolgTotemSnow01.m2
 m2 | x_cannon | World/Generic/Human/Passive Doodads/Cannon/Cannon01.m2
 icon | cohete | Interface/Icons/INV_Gizmo_RocketBoot_01.blp
@@ -862,6 +961,15 @@ icon | grifo | Interface/Icons/Ability_Hunter_EagleEye.blp
 icon | gigante | Interface/Icons/Ability_Racial_Avatar.blp
 icon | encoger | Interface/Icons/INV_Gizmo_08.blp
 icon | guja | Interface/Icons/Ability_UpgradeMoonGlaive.blp
+icon | vale | Interface/Icons/INV_Misc_Ticket_Darkmoon_01.blp
+icon | cb_dragon | Interface/Icons/INV_Misc_Head_Dragon_01.blp
+icon | cb_murloc | Interface/Icons/INV_Misc_Head_Murloc_01.blp
+icon | cb_cerveza | Interface/Icons/INV_Drink_05.blp
+icon | cb_kobold | Interface/Icons/INV_Misc_Head_Kobold_01.blp
+icon | cb_horda | Interface/Icons/INV_BannerPVP_01.blp
+icon | cb_alianza | Interface/Icons/INV_BannerPVP_02.blp
+icon | cb_calavera | Interface/Icons/INV_Misc_Bone_HumanSkull_01.blp
+icon | cb_corona | Interface/Icons/INV_Crown_01.blp
 icon | fuego | Interface/Icons/Spell_Fire_FlameBolt.blp
 icon | estatica | Interface/Icons/Spell_Nature_LightningShield.blp
 icon | luz | Interface/Icons/Spell_Holy_HolyBolt.blp
@@ -908,14 +1016,14 @@ icon | n_duelo | Interface/Icons/Ability_DualWield.blp
 ; Jefes nuevos del modo roguelike.
 
 # jefes
-display | arugal | 2353 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | termochufe | 6980 | clips=stand:0,cast:16,wound:8,cheer:16
+mod | arugal | 2353 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8,laugh:70 | sin=1701
+mod | termochufe | 36563 | clips=stand:0,cast:53/16,wound:8/9,cheer:68/16
 display | rivendare | 10729 | clips=mount:91,stand:0,cheer:68,cast:53,wound:8,laugh:70
-display | hakkar | 15295 | clips=stand:0,cast:53,wound:8,cheer:16
-display | kazzak | 12449 | clips=stand:0,cast:53,wound:8,cheer:16
-display | nefarian | 11380 | clips=stand:0,cast:53,wound:8,cheer:16
+mod | hakkar | 95484 | clips=stand:0,cast:53/16,wound:8/9,cheer:68/16
+mod | kazzak | 64119 | clips=stand:0,cast:53/16,wound:8/9,cheer:68/16
+mod | nefarian | 38458 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
 
-# Ciudades enteras por las que pasan dos circuitos (el recorrido sale de js/ciudades.js).
+## Ciudades enteras 1:1 (exportar desde tools/export, por las rutas). El juego las ensancha al doble, todo por igual (js/ciudades.js)
 # ciudad_sw
 ciudad | sw | World\wmo\Azeroth\Buildings\Stormwind\Stormwind.wmo | map=Azeroth | mundo=-8900,600 | margen=150 | campo=90 | ruta=ruta_sw.txt
 
@@ -941,3 +1049,163 @@ bucle | agua | Sound\Creature\WaterElemental\WaterElementalLoop.wav
 bucle | zancudo | Sound\Creature\MechaStrider\MechaStriderLoop.wav
 bucle | arana | Sound\Creature\GnomeSpiderTank\GnomeSpiderTankLoop.wav
 bucle | viento | Sound\Spells\EnvelopingWindLoop.wav
+
+## Vehículos modernos independientes (z_), versiones modernas de los clásicos (w_) y personajes míticos.
+# modernos
+mod | z_delve | 118919 | cap=256
+mod | z_delve2 | 122995 | cap=256
+mod | z_delve3 | 126177 | cap=256
+mod | z_zepe | 77298 | cap=256
+mod | z_storm | 77297 | cap=256
+mod | z_luna | 78105 | cap=256
+mod | z_mogul | 80864 | cap=256
+mod | z_rueda | 91633 | skins=91634 | cap=256
+mod | z_inf | 114787 | cap=256
+mod | z_chop | 25870 | cap=256
+mod | z_trike | 35250 | cap=256
+mod | z_trike2 | 35249 | cap=256
+mod | z_moto | 147632 | cap=256
+mod | z_mill | 122858 | skins=122859 | cap=256
+mod | z_ano | 124223 | cap=256
+mod | z_turbo | 144151 | skins=144159 | cap=256
+mod | z_trono | 126568 | cap=256
+mod | z_r21 | 92730 | cap=256
+mod | z_tank | 126003 | cap=256
+mod | z_horda | 0 | file=1012932 | cap=256
+mod | z_ali | 0 | file=1016630 | cap=256
+mod | z_dark | 0 | file=944005 | cap=256
+mod | z_gilneas | 0 | file=382487 | cap=256
+mod | z_brew | 0 | file=659674 | cap=256
+
+# versiones
+mod | w_goblin | 0 | file=646574 | cap=256
+mod | w_ballista | 0 | file=974215 | cap=256
+mod | w_gem | 0 | file=603231 | cap=256
+mod | w_mine | 0 | file=660414 | cap=256
+mod | w_fly | 22720 | cap=256
+mod | w_tnt | 0 | file=309933 | cap=256
+mod | w_meat | 0 | file=3036634 | cap=256
+mod | w_tank | 0 | file=243642 | cap=256
+mod | w_carni | 0 | file=2357397 | cap=256
+mod | w_glaive | 29642 | cap=256
+mod | w_newagon | 0 | file=1116308 | cap=256
+mod | w_hay | 0 | file=1720737 | cap=256
+mod | w_plague | 0 | file=194848 | cap=256
+mod | w_barrel | 0 | file=2965289 | cap=256
+mod | w_kodo | 0 | file=344223 | cap=256
+mod | w_rocket2 | 0 | file=367918 | cap=256
+mod | w_orc | 0 | file=340133 | cap=256
+mod | w_tauren | 0 | file=2319502 | cap=256
+mod | w_boat | 0 | file=3857145 | cap=256
+mod | w_gypsy | 0 | file=942931 | cap=256
+mod | w_troll | 0 | file=124234 | cap=256
+mod | w_gyro | 22719 | cap=256
+mod | w_canoe | 0 | file=333243 | cap=256
+mod | w_barrow | 0 | file=526041 | cap=256
+mod | w_catapult | 0 | file=878871 | cap=256
+mod | w_bomb | 0 | file=838807 | cap=256
+
+# miticos
+mod | varian | 70626 | item1=6:1501711:0:1 | item2=5:1501712:0:1 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | anduin | 115995 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | arthas | 21976 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | lich | 22217 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | carcelero | 100456 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | illidan | 71990 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | garrosh | 49585 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | uther | 101125 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+
+
+## Personaje nuevo: Gul’dan (brujo orco moderno; su modelo propio, 1046305, no viene en esta instalación).
+# legion
+mod | guldan | 141398 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+
+## Feria de la Luna Negra: decorado del gachapón.
+# feria
+mod | f_entrada | 0 | file=532853 | cap=256
+mod | f_carro | 0 | file=2345310 | cap=256
+mod | f_carro2 | 0 | file=2357397 | cap=256
+mod | f_murloc | 0 | file=2339774 | cap=256
+mod | f_lobo | 0 | file=2339775 | cap=256
+mod | f_caballo | 0 | file=2339773 | cap=256
+mod | f_poste | 0 | file=534209 | cap=256
+mod | f_banda | 0 | file=571875 | cap=256
+mod | f_luces | 0 | file=534702 | cap=256
+mod | f_zep | 0 | file=1097698 | cap=256
+mod | f_maq1 | 0 | file=315224 | cap=256
+mod | f_maq4 | 0 | file=314504 | cap=256
+mod | f_maq3 | 0 | file=309721 | cap=256
+
+## Mascotas que acompañan al kart (cosmético).
+# mascotas
+mod | p_murloc | 72660 | cap=128 | clips=run:5/4,stand:0
+mod | p_murloc2 | 100676 | cap=128 | clips=run:5/4,stand:0
+mod | p_ragnaros | 37541 | cap=128 | clips=run:5/4,stand:0
+mod | p_lich | 30507 | cap=128 | clips=run:5/4,stand:0
+mod | p_lechu | 37526 | cap=128 | clips=run:5/4,stand:0
+mod | p_corgi | 58570 | cap=128 | clips=run:5/4,stand:0
+mod | p_nucleo | 30462 | cap=128 | clips=run:5/4,stand:0
+mod | p_fenix | 23574 | cap=128 | clips=run:5/4,stand:0
+mod | p_leon | 38359 | cap=128 | clips=run:5/4,stand:0
+mod | p_tyrael | 25900 | cap=128 | clips=run:5/4,stand:0
+mod | p_diablo | 38803 | cap=128 | clips=run:5/4,stand:0
+mod | p_onyxia | 30356 | cap=128 | clips=run:5/4,stand:0
+mod | p_zorro | 93744 | cap=128 | clips=run:5/4,stand:0
+mod | p_sable | 64588 | cap=128 | clips=run:5/4,stand:0
+mod | p_atracador | 19357 | cap=128 | clips=run:5/4,stand:0
+mod | p_pollo | 22903 | cap=128 | clips=run:5/4,stand:0
+mod | p_arana | 74513 | cap=128 | clips=run:5/4,stand:0
+mod | p_naxx | 74514 | cap=128 | clips=run:5/4,stand:0
+mod | p_buho | 105429 | cap=128 | clips=run:5/4,stand:0
+mod | p_tesoro | 51994 | cap=128 | clips=run:5/4,stand:0
+mod | p_robot | 58770 | cap=128 | clips=run:5/4,stand:0
+mod | p_cromatico | 40019 | cap=128 | clips=run:5/4,stand:0
+
+## Atuendos (cosmético): un paquete por corredor, a_<corredor>.
+# a_varian
+mod | a_varian1 | 28127 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+# a_anduin
+mod | a_anduin1 | 65199 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | a_anduin2 | 74878 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | a_anduin3 | 82047 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | a_anduin4 | 99092 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+# a_guldan
+mod | a_guldan1 | 115905 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | a_guldan2 | 123162 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | a_guldan3 | 124895 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+# a_thrall
+mod | a_thrall1 | 59173 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+# a_sylvanas
+mod | a_sylvanas1 | 28213 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | a_sylvanas2 | 95032 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+# a_jaina
+mod | a_jaina1 | 30863 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+# a_tyrande
+mod | a_tyrande1 | 39617 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | a_tyrande2 | 88865 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+# a_voljin
+mod | a_voljin1 | 46581 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+# a_cairne
+mod | a_cairne1 | 30272 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+# a_illidan
+mod | a_illidan1 | 21135 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | a_illidan2 | 71592 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | a_illidan3 | 71593 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+# a_garrosh
+mod | a_garrosh1 | 32898 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | a_garrosh2 | 51061 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+# a_arthas
+mod | a_arthas1 | 22235 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+# a_forestal
+mod | a_forestal1 | 78130 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | a_forestal2 | 129430 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+# a_murloc
+mod | a_murloc1 | 51990 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | a_murloc2 | 73351 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+mod | a_murloc3 | 73352 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+# a_kelthuzad
+mod | a_kelthuzad1 | 15945 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+# a_goblin
+mod | a_goblin1 | 82817 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70
+# a_huargen
+mod | a_huargen1 | 62093 | clips=mount:91/97,stand:0,cheer:68/16,cast:53/16,wound:8/9,laugh:70

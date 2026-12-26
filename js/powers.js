@@ -58,7 +58,7 @@ Object.assign(Race.prototype, {
   dodgeLane(k, want) {
     const T = this.track, N = T.N, L = [], near = p => (p.i - k.i + N) % N; if (k.fly > 0 || k.rocket > 0) return want;
     for (const h of T.hazards) for (const p of h.pts) if ((p.on || p.soon) && near(p) < 19) L.push(p); for (const t of this.traps) if (t.owner !== k && near(t) < 15 && t.kind !== 'totem') L.push({ i: t.i, lat: t.lat, r: t.kind === 'oil' ? 5 : 2.6 }); for (const s of this.strikes) if (near(s) < 19) L.push(s);
-    if (!L.length) return want; let best = want, cost = 1e9; for (const lane of [want, -9, -6, -3, 0, 3, 6, 9]) { let c = Math.abs(lane - want) * .12 + Math.abs(lane - k.lat) * .1; for (const p of L) { const gap = Math.abs(p.lat - lane) - p.r - 1.4; if (gap < 0) c += (4 - gap) * (p.eff === 'slip' ? .4 : 1); } if (c < cost) { cost = c; best = lane; } } return best;
+    if (!L.length) return want; let best = want, cost = 1e9; for (const lane of [want, ...[-9, -6, -3, 0, 3, 6, 9].map(l => l * this.track.wide)]) { let c = Math.abs(lane - want) * .12 + Math.abs(lane - k.lat) * .1; for (const p of L) { const gap = Math.abs(p.lat - lane) - p.r - 1.4; if (gap < 0) c += (4 - gap) * (p.eff === 'slip' ? .4 : 1); } if (c < cost) { cost = c; best = lane; } } return best;
   },
   // Algo que estaba en la pista alcanza a un kart.
   spring(t, k) {

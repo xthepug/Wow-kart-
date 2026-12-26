@@ -1,10 +1,10 @@
 <!DOCTYPE html><meta charset="utf-8"><title>garaje</title><style>body{margin:0;background:#567;font:12px sans-serif;color:#fff}canvas{display:block}div{position:absolute}</style>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><base href="../">
-<script src="js/util.js"></script><script src="js/wow.js"></script><script src="js/racers.js"></script><script src="js/setups.js"></script>
+<script src="js/util.js"></script><script src="js/wow.js"></script><script src="js/racers.js"></script><script src="js/cosmeticos.js"></script><script src="js/setups.js"></script>
 <script>
-// Hoja de contactos. ?que=vehiculos | monturas | tiro | corredores | corredoresm, y yaw, cols, h, ids, racer, marcas=0, v (velocidad para la animación).
+// Hoja de contactos. ?que=vehiculos | formas (otras versiones) | monturas | tiro | corredores | corredoresm, y yaw, cols, h, ids, racer, marcas=0, v (velocidad para la animación).
 (async()=>{ const q=new URLSearchParams(location.search), que=q.get('que')||'vehiculos', yaw=+(q.get('yaw')??.7), rr=q.get('racer')||'thrall';
- let L={ vehiculos:()=>VEHICLES.map(v=>[v.name,setupFor(rr,{veh:v.id})]), tiro:()=>VEHICLES.map((v,i)=>[v.name,setupFor(rr,{mode:'vm',veh:v.id,mount:MOUNTS[i%MOUNTS.length].id})]), monturas:()=>MOUNTS.map(m=>[m.name,setupFor(rr,{mode:'m',mount:m.id})]), colores:()=>MOUNTS.flatMap(m=>m.skins.map((k,i)=>[m.name+' '+k[2],setupFor(rr,{mode:'m',mount:m.id,skin:i})])),
+ let L={ vehiculos:()=>VEHICLES.map(v=>[v.name,setupFor(rr,{veh:v.id})]), formas:()=>VEHICLES.flatMap(v=>(v.forms||[]).map((f,i)=>[v.name+' '+f.name,setupFor(rr,{veh:v.id,form:i+1})])), tiro:()=>VEHICLES.map((v,i)=>[v.name,setupFor(rr,{mode:'vm',veh:v.id,mount:MOUNTS[i%MOUNTS.length].id})]), monturas:()=>MOUNTS.map(m=>[m.name,setupFor(rr,{mode:'m',mount:m.id})]), colores:()=>MOUNTS.flatMap(m=>m.skins.map((k,i)=>[m.name+' '+k[2],setupFor(rr,{mode:'m',mount:m.id,skin:i})])),
   corredores:()=>RACERS.map(r=>[r.name,setupFor(r.id)]), corredoresm:()=>RACERS.map((r,i)=>[r.name,setupFor(r.id,{mode:'m',mount:MOUNTS[i%6].id})]) }[que]();
  if(q.get('ids')){ const w=q.get('ids').split(','); L=L.filter(([,s])=>w.includes(que.startsWith('corredores')?s.racer:que==='monturas'||que==='colores'?s.mount:s.veh)); }
  const n=L.length, C=Math.min(+(q.get('cols')||5),n), W=innerWidth, H=Math.ceil(n/C)*(q.get('h')||180), D=+(q.get('d')||15);

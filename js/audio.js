@@ -10,6 +10,7 @@ const MOTORS = {
 };
 const MOTOR_OF = {
   orco: 'pesado', cuadriga: 'muerto', baldios: 'tauren', vudu: 'cohete', cartel: 'cohete', balista: 'pesado', gemas: 'rieles', mina: 'rieles', lunar: 'elfo', voladora: 'helice', bomba: 'mecha', dinamita: 'mecha', despojos: 'muerto', catapulta: 'lava', barca: 'agua', carretilla: 'ligero', vapor: 'tanque', giro: 'helice', gitano: 'carro', feria: 'carro', gujas: 'elfo', elfico: 'elfo', gnomeran: 'gnomo', gigante: 'tren', heno: 'carro', peste: 'muerto', barrica: 'barril', caravana: 'tauren', canoa: 'agua', minero: 'cohete',
+  zepelin: 'helice', cazacielos: 'helice', dirigible: 'cohete', explorador: 'helice', mecamogul: 'helice', mecaciclo: 'gnomo', infernal: 'gnomo', chopper: 'gnomo', horda: 'gnomo', alianza: 'gnomo', triciclo: 'gnomo', motocross: 'gnomo', goblinair: 'cohete', cohetelunar: 'cohete', extremo: 'cohete', trono: 'cohete', r21: 'cohete', triturador: 'arana', hierronegro: 'tanque', diligencia: 'carro', cervecero: 'barril',
 };
 // Pasos de las monturas: los demás llevan cascos.
 const STEPS = { wolf: 'paw', saber: 'paw', raptor: 'paw', tall: 'paw', kodo: 'big', turtle: 'big', qiraji: 'big', mecha: 'metal', spider: 'metal', gryphon: 'flap', wyvern: 'flap', hippo: 'flap', drake: 'flap' };
